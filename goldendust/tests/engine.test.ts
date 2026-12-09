@@ -51,6 +51,22 @@ test("margin is shown separately and equals 7% of the subtotal", () => {
   assert.equal(q.priced.margin, round(q.totals.subtotal * 0.07));
 });
 
+test("tiered margin: 7% below the tier price, 5% from it up (price with 5% margin decides)", () => {
+  const tiered = (from: number): Config => ({ ...cfg, settings: { ...cfg.settings, marginPct: 7, marginTierFrom: from, marginPctAbove: 5 } });
+  const flat = quote(cfg, trip(), TODAY);
+  const at5 = round(round(flat.totals.subtotal * 1.05) + flat.totals.extrasTotal); // this trip's price with a 5% margin
+  const hi = quote(tiered(at5), trip(), TODAY); // price with 5% reaches the tier: 5%
+  assert.equal(hi.totals.marginPct, 5);
+  assert.equal(hi.totals.margin, round(hi.totals.subtotal * 0.05));
+  assert.equal(hi.totals.total, at5);
+  const lo = quote(tiered(at5 + 0.01), trip(), TODAY); // just short of it: 7%
+  assert.equal(lo.totals.marginPct, 7);
+  assert.equal(lo.totals.margin, round(lo.totals.subtotal * 0.07));
+  assert.equal(quote(tiered(0), trip(), TODAY).totals.marginPct, 7, "tier 0 = one margin for all");
+  assert.equal(defaultConfig.settings.marginTierFrom, 4500);
+  assert.equal(defaultConfig.settings.marginPctAbove, 5);
+});
+
 test("airport pick-up and drop-off is $80 per booking, whatever the group size", () => {
   assert.equal(sumOf(quote(cfg, trip(), TODAY), /Airport/), 80);
   assert.equal(sumOf(quote(cfg, trip({ adults: 9, childAges: [] }), TODAY), /Airport/), 80);

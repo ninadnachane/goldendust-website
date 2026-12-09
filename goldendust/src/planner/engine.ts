@@ -44,7 +44,9 @@ export type Settings = {
   firstLunchAdult: number; // first-day lunch, per adult
   firstLunchChild: number; // first-day lunch, per child (5-15)
   adminPct: number; // added to everything except park fees
-  marginPct: number; // added to the total after admin fees
+  marginPct: number; // added to the total after admin fees (below marginTierFrom, when a tier is set)
+  marginTierFrom?: number; // tiered margin: from this total price ($) up, marginPctAbove applies (0/unset = one margin for all)
+  marginPctAbove?: number; // margin % for prices from marginTierFrom up
   leadDays: number; // guests cannot start within this many days
   childMinAge: number; // under this age = infant (free)
   childMaxAge: number; // above this age = adult
@@ -154,7 +156,7 @@ export type Quote = {
   people: { adults: number; children: number; infants: number; total: number; vehicles: number; guides: number };
   totals: {
     park: number; transport: number; accommodation: number; meals: number; extras: number; addonFee: number; extrasTotal: number;
-    others: number; adminFee: number; subtotal: number; margin: number; total: number; perPerson: number;
+    others: number; adminFee: number; subtotal: number; marginPct: number; margin: number; total: number; perPerson: number;
   };
   // What a guest sees: each category with admin fees baked in, margin shown separately.
   priced: { park: number; transport: number; accommodation: number; meals: number; extras: number; margin: number; total: number };
@@ -326,7 +328,7 @@ export function quote(cfg: Config, q: QuoteRequest, today?: string): Quote {
   const vehicles = Math.max(1, Math.ceil(total / s.maxPerVehicle));
   const people = { adults, children, infants, total, vehicles, guides: vehicles };
   const lines: Line[] = [];
-  const blank = { park: 0, transport: 0, accommodation: 0, meals: 0, extras: 0, addonFee: 0, extrasTotal: 0, others: 0, adminFee: 0, subtotal: 0, margin: 0, total: 0, perPerson: 0 };
+  const blank = { park: 0, transport: 0, accommodation: 0, meals: 0, extras: 0, addonFee: 0, extrasTotal: 0, others: 0, adminFee: 0, subtotal: 0, marginPct: 0, margin: 0, total: 0, perPerson: 0 };
   if (errors.length) return { ok: false, errors, lines, people, totals: blank, priced: { park: 0, transport: 0, accommodation: 0, meals: 0, extras: 0, margin: 0, total: 0 } };
 
   // Accommodation, night by night
@@ -420,9 +422,12 @@ export function quote(cfg: Config, q: QuoteRequest, today?: string): Quote {
   const others = r2(transport + accommodation + meals);
   const adminFee = r2(others * s.adminPct / 100);
   const subtotal = r2(park + others + adminFee);
-  const margin = r2(subtotal * s.marginPct / 100);
   const addonFee = r2(addonFeeBase * (s.addonAdminPct ?? 2) / 100);
   const extrasTotal = r2(extras + addonFee);
+  // Tiered margin: the lower "above" margin applies when the price WITH that margin reaches the tier price.
+  const tierFrom = s.marginTierFrom ?? 0, pctAbove = s.marginPctAbove ?? s.marginPct;
+  const marginPct = tierFrom > 0 && r2(subtotal * (1 + pctAbove / 100) + extrasTotal) >= tierFrom ? pctAbove : s.marginPct;
+  const margin = r2(subtotal * marginPct / 100);
   const grand = r2(subtotal + margin + extrasTotal);
   const k = 1 + s.adminPct / 100;
   const priced = { park, transport: r2(transport * k), accommodation: r2(accommodation * k), meals: r2(meals * k), extras: extrasTotal, margin, total: grand };
@@ -430,7 +435,7 @@ export function quote(cfg: Config, q: QuoteRequest, today?: string): Quote {
   priced.accommodation = r2(grand - priced.park - priced.transport - priced.meals - priced.extras - priced.margin);
   return {
     ok: errors.length === 0, errors, lines, people,
-    totals: { park, transport, accommodation, meals, extras, addonFee, extrasTotal, others, adminFee, subtotal, margin, total: grand, perPerson: r2(grand / Math.max(1, adults + children)) },
+    totals: { park, transport, accommodation, meals, extras, addonFee, extrasTotal, others, adminFee, subtotal, marginPct, margin, total: grand, perPerson: r2(grand / Math.max(1, adults + children)) },
     priced,
   };
 }

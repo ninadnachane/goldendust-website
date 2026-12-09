@@ -218,7 +218,9 @@
         ["firstLunchAdult", "First-day lunch, per adult ($)", "0.01"],
         ["firstLunchChild", "First-day lunch, per child ($)", "0.01"],
         ["adminPct", "Admin fee % (on everything except park fees)", "0.1"],
-        ["marginPct", "Margin % (on the total incl. admin fee, not on add-ons)", "0.1"],
+        ["marginPct", "Margin % (on the total incl. admin fee, not on add-ons; below the tier price if one is set)", "0.1"],
+        ["marginTierFrom", "Margin tier: from this total price ($) the lower margin applies (0 = no tier)", "1"],
+        ["marginPctAbove", "Margin % from the tier price up", "0.1"],
         ["addonAdminPct", "Add-on admin fee % (add-ons get no margin)", "0.1"],
         ["leadDays", "Guests can't arrive within this many days", "1"],
         ["childMinAge", "Children pay from age (younger = free)", "1"],
@@ -228,7 +230,7 @@
         ["maxGuests", "Maximum guests in the online planner", "1"],
       ];
       const host = $("[data-settings]");
-      host.innerHTML = fields.map(([k, label, step]) => `<label class="card">${esc(label)}<input type="number" min="0" step="${step}" data-s="${k}" value="${cfg.settings[k]}"></label>`).join("");
+      host.innerHTML = fields.map(([k, label, step]) => `<label class="card">${esc(label)}<input type="number" min="0" step="${step}" data-s="${k}" value="${cfg.settings[k] ?? 0}"></label>`).join("");
       host.querySelectorAll<HTMLInputElement>("[data-s]").forEach((el) => el.addEventListener("change", () => { (cfg.settings as any)[el.dataset.s!] = Number(el.value) || 0; markDirty(); }));
 
       const ncaSel = document.createElement("label");
@@ -470,7 +472,7 @@
           <tr><td>Everything else</td><td class="calc">${money(t.transport)} vehicle &amp; guide + ${money(t.accommodation)} accommodation + ${money(t.meals)} meals</td><td class="n">${money(t.others)}</td></tr>
           <tr><td>Admin fee ${s.adminPct}%</td><td class="calc">${money(t.others)} × ${s.adminPct}%</td><td class="n">${money(t.adminFee)}</td></tr>
           <tr class="line"><td>Subtotal</td><td class="calc">${money(t.park)} + ${money(t.others)} + ${money(t.adminFee)}</td><td class="n">${money(t.subtotal)}</td></tr>
-          <tr><td>Margin ${s.marginPct}%</td><td class="calc">${money(t.subtotal)} × ${s.marginPct}%</td><td class="n">${money(t.margin)}</td></tr>
+          <tr><td>Margin ${t.marginPct}%${(s.marginTierFrom ?? 0) > 0 ? ` (${t.marginPct === s.marginPct ? "below" : "from"} ${money(s.marginTierFrom!)})` : ""}</td><td class="calc">${money(t.subtotal)} × ${t.marginPct}%</td><td class="n">${money(t.margin)}</td></tr>
           ${t.extras ? `<tr><td>Add-ons (no margin)</td><td class="calc">${money(t.extras)} + admin fee ${s.addonAdminPct ?? 2}% ${money(t.addonFee)} (park-fee add-ons excluded)</td><td class="n">${money(t.extrasTotal)}</td></tr>` : ""}
           <tr class="total"><td>Price to guest</td><td class="calc">${money(t.perPerson)} per paying person (${p.adults + p.children})</td><td class="n">${money(t.total)}</td></tr>
         </table>

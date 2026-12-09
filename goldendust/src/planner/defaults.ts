@@ -24,7 +24,7 @@ export const defaultConfig: Config = {
   settings: {
     guideDay: 40, vehicleDay: 180, maxPerVehicle: 7, vehicleDaysExtra: 1,
     firstLunchAdult: 15, firstLunchChild: 10,
-    adminPct: 10, marginPct: 7, leadDays: 20,
+    adminPct: 10, marginPct: 7, marginTierFrom: 4500, marginPctAbove: 5, leadDays: 20,
     childMinAge: 5, childMaxAge: 15,
     minTotalNights: 2, maxTotalNights: 21, maxGuests: 21,
     craterFee: 295, ncaZoneId: "ncaa", airportTransfer: 80, addonAdminPct: 2, arushaNightAdult: 55, arushaNightChild: 55, // Arusha hotel, first night: fixed rate per person (assumed $55, Oct 2026)
