@@ -5,7 +5,7 @@
 // Secrets (Cloudflare → Worker → Settings → Variables and Secrets):
 //   STAFF_PASSWORD  - one shared staff password, at least 12 characters. Without it /team stays locked.
 //   GEMINI_API_KEY  - Google AI Studio key. Without it everything works except "Ask AI".
-// Plain var (wrangler.jsonc): GEMINI_MODEL, e.g. gemini-4-argon.
+// Plain var (wrangler.jsonc): GEMINI_MODEL, e.g. gemini-3.8-flash.
 // What Gemini knows about Golden Dust (route rules, seasons, child policies, writing style) is in
 // ai/proposal-guide.md: edit it in plain words, the build turns it into worker/aiGuide.gen.ts.
 //
@@ -194,7 +194,7 @@ async function askAi(req: Request, env: TeamEnv, load: Loader): Promise<Response
   const prev = cleanDraft(b?.draft);
   const { config } = await load.live();
   const input = { planner: plannerFacts(config), proposal: prev, instruction };
-  const model = (env.GEMINI_MODEL || "gemini-4-argon").replace(/[^a-z0-9.\-]/gi, "");
+  const model = (env.GEMINI_MODEL || "gemini-3.8-flash").replace(/[^a-z0-9.\-]/gi, "");
   let text = "";
   try {
     const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {

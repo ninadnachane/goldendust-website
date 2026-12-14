@@ -93,7 +93,7 @@ test("Ask AI: the answer is cleaned, invented prices are removed, and the price 
   const r = await call(req("/api/team/ai", { method: "POST", cookie, json: { draft: draft(), instruction: "Use Lemala Ewanjan in the Serengeti, $520 pp sharing. Add Christmas dinner $60 pp." } }));
   const d = await r.json() as any;
   assert.equal(r.status, 200, d.error);
-  assert.match(sent.url, /models\/gemini-4-argon:generateContent$/);
+  assert.match(sent.url, /models\/gemini-3\.8-flash:generateContent$/);
   assert.equal(sent.key, "test-key");
   assert.match(sent.body.systemInstruction.parts[0].text, /Golden Dust guide[\s\S]*Karatu/, "the Golden Dust guide is sent");
   assert.equal(JSON.stringify(sent.body).includes('"double":'), false, "no admin rates are sent to Gemini");

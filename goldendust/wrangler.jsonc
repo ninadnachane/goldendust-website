@@ -26,8 +26,9 @@
     "MAIL_FROM": "Golden Dust admin <onboarding@resend.dev>",
     // Staff portal /team: secrets STAFF_PASSWORD (12+ characters) and GEMINI_API_KEY are set in the dashboard.
     // Gemini only turns staff instructions into changes (the engine does the prices), guided by ai/proposal-guide.md.
-    // Cheaper options: "gemini-3.8-flash", "gemini-3.5-flash-lite".
-    "GEMINI_MODEL": "gemini-4-argon"
+    // Gemini 3.8 Flash: Google's strongest generally available model for the Gemini API (Dec 2026).
+    // Gemini 4 Argon isn't open on the API yet (404). Cheaper option: "gemini-3.5-flash-lite".
+    "GEMINI_MODEL": "gemini-3.8-flash"
   },
   "observability": { "enabled": true }
 }
