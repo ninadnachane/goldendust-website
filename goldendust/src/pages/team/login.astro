@@ -1,0 +1,59 @@
+---
+// Staff sign-in for /team: one shared staff password (STAFF_PASSWORD secret), see worker/team.ts.
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Sign in | Golden Dust team</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <main class="box">
+    <img src="/images/logo-header.webp" alt="Golden Dust Safaris" width="180" height="88" />
+    <h1>Team proposals</h1>
+    <form data-login autocomplete="on">
+      <input type="text" name="username" value="team" autocomplete="username" hidden />
+      <label>Staff password<input type="password" name="password" autocomplete="current-password" required minlength="12" /></label>
+      <button type="submit">Sign in</button>
+    </form>
+    <p class="err" role="alert" data-err></p>
+  </main>
+
+  <script>
+    const f = document.querySelector<HTMLFormElement>("[data-login]")!;
+    const err = document.querySelector<HTMLElement>("[data-err]")!;
+    f.addEventListener("submit", async (e) => {
+      e.preventDefault(); err.textContent = "";
+      const btn = f.querySelector("button")!; btn.disabled = true;
+      const r = await fetch("/api/team/login", { method: "POST", headers: { "content-type": "application/json" }, credentials: "same-origin",
+        body: JSON.stringify({ password: (f.elements.namedItem("password") as HTMLInputElement).value }) });
+      const d = await r.json().catch(() => ({}));
+      btn.disabled = false;
+      if (r.ok) { location.replace("/team"); return; }
+      err.textContent = d.error || "Something went wrong.";
+    });
+  </script>
+
+  <style is:global>
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #f8f3ea; font-family: Montserrat, system-ui, sans-serif; color: #2b2118; padding: 1rem; }
+    .box { width: min(24rem, 100%); background: #fff; border: 1px solid #e6dccb; border-radius: 16px; padding: 1.8rem 1.6rem; box-shadow: 0 24px 48px -32px rgba(46, 36, 27, 0.5); text-align: center; }
+    .box img { height: 70px; width: auto; }
+    h1 { font-size: 1.2rem; font-weight: 600; margin: 0.6rem 0 1.2rem; }
+    form { display: grid; gap: 0.9rem; text-align: left; }
+    form[hidden] { display: none; }
+    label { display: grid; gap: 0.35rem; font-weight: 500; font-size: 0.92rem; }
+    input { font: inherit; padding: 0.7rem 0.8rem; border: 1px solid #e6dccb; border-radius: 10px; }
+    input[name="code"] { font-size: 1.4rem; letter-spacing: 0.3em; text-align: center; }
+    input:focus { outline: 2px solid #c89a4b; outline-offset: 0; }
+    button { font: inherit; font-weight: 600; padding: 0.75rem; border-radius: 999px; border: 0; background: #c89a4b; color: #2e241b; cursor: pointer; }
+    button:disabled { opacity: 0.5; cursor: default; }
+    button.link { background: none; color: #8a4b2e; font-weight: 500; padding: 0.2rem; }
+    .msg { margin: 0; color: #6b5d4f; font-size: 0.92rem; }
+    .err { color: #a8321e; min-height: 1.2em; margin: 1rem 0 0; font-size: 0.92rem; }
+  </style>
+</body>
+</html>

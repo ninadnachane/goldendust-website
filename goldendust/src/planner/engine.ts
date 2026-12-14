@@ -75,7 +75,9 @@ export type FeeZone = {
 };
 
 // Where an area sits on the road from Arusha: driving between "east" and "west" crosses the Ngorongoro Conservation Area.
-export type Side = "east" | "nca" | "west";
+// "away" (staff proposals only): a fly-in place off the safari route, e.g. Zanzibar: no safari vehicle or guide there,
+// and getting there doesn't cross the Ngorongoro Conservation Area by road.
+export type Side = "east" | "nca" | "west" | "away";
 
 export type Area = {
   id: string; name: string; feeZoneId: string;
@@ -142,10 +144,23 @@ export type QuoteRequest = {
   childAges: number[];
   category?: Category; // old requests only; the style now comes from the chosen lodges
   totalNights: number; // incl. the Arusha arrival night
-  stops: { areaId: string; nights: number; lodgeId: string }[];
+  stops: { areaId: string; nights: number; lodgeId: string; rate?: StopRate }[]; // rate: staff proposals only
   crater?: boolean; // old requests: Ngorongoro Crater as a yes/no (now the "crater" add-on)
   addons?: string[]; // ids of chosen add-ons (Costs & rules → Add-ons)
+  // Staff proposals only (/team). The public planner never passes these: its request parser drops them.
+  extraLines?: ExtraLine[];
 };
+
+// A rate a staff member typed in for one stop (e.g. the camp has no rate for those dates yet). USD per person per
+// night, full board; double/triple = per person sharing. Replaces the camp's own rate for every night of the stop.
+export type StopRate = { single: number; double: number; triple: number; child: number };
+// A cost the planner doesn't know (flight, Christmas dinner, holiday supplement, Zanzibar transfer …), typed in by staff.
+// group decides the fees, exactly like the planner's own lines:
+//   park → no admin fee, with margin · transport / accommodation / meals → admin fee + margin · extras → add-on admin fee, no margin
+// per: "person" (adult price × adults + child price × children 5–15), "vehicle", "booking". times: e.g. nights (default 1).
+export type ExtraLine = { group: Group; label: string; per: "person" | "vehicle" | "booking"; price: number; childPrice: number; times?: number };
+// Staff proposals may relax the guest-facing limits (lead time, group size, trip length, area minimum nights, repeat areas).
+export type QuoteOptions = { staff?: boolean };
 
 export type Group = "park" | "transport" | "accommodation" | "meals" | "extras";
 export type Line = { group: Group; label: string; calc: string; cost: number };
@@ -281,17 +296,18 @@ export function chosenAddons(cfg: Config, q: QuoteRequest): Addon[] {
   return (cfg.addons || []).filter((a) => a.active && ids.has(a.id));
 }
 
-export function validate(cfg: Config, q: QuoteRequest, today = new Date().toISOString().slice(0, 10)): string[] {
+export function validate(cfg: Config, q: QuoteRequest, today = new Date().toISOString().slice(0, 10), opts: QuoteOptions = {}): string[] {
   const s = cfg.settings;
+  const staff = !!opts.staff;
   const e: string[] = [];
   const earliest = addDays(today, s.leadDays + 1);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(q.startDate || "")) e.push("Choose your arrival date.");
-  else if (q.startDate < earliest) e.push(`The earliest arrival date is ${earliest} (we need at least ${s.leadDays} days to arrange your safari).`);
+  else if (!staff && q.startDate < earliest) e.push(`The earliest arrival date is ${earliest} (we need at least ${s.leadDays} days to arrange your safari).`);
   if (!(q.adults >= 1)) e.push("At least one adult must travel.");
-  if (q.adults + q.childAges.length > s.maxGuests) e.push(`For more than ${s.maxGuests} guests, please message us directly.`);
+  if (!staff && q.adults + q.childAges.length > s.maxGuests) e.push(`For more than ${s.maxGuests} guests, please message us directly.`);
   if (q.childAges.some((a) => !(a >= 0 && a <= s.childMaxAge))) e.push(`Children's ages must be between 0 and ${s.childMaxAge}.`);
-  if (!(q.totalNights >= s.minTotalNights && q.totalNights <= s.maxTotalNights))
-    e.push(`Choose between ${s.minTotalNights} and ${s.maxTotalNights} nights.`);
+  if (staff ? !(q.totalNights >= 1 && q.totalNights <= 60) : !(q.totalNights >= s.minTotalNights && q.totalNights <= s.maxTotalNights))
+    e.push(staff ? "Choose between 1 and 60 nights." : `Choose between ${s.minTotalNights} and ${s.maxTotalNights} nights.`);
   if (!q.stops.length) e.push("Choose at least one area to visit.");
   const safariNights = q.totalNights - 1;
   const used = q.stops.reduce((a, st) => a + (st.nights || 0), 0);
@@ -300,15 +316,15 @@ export function validate(cfg: Config, q: QuoteRequest, today = new Date().toISOS
   for (const [si, st] of q.stops.entries()) {
     const area = cfg.areas.find((a) => a.id === st.areaId && a.active);
     if (!area) { e.push("One of the chosen areas is no longer available."); continue; }
-    if (seen.has(area.id)) e.push(`${area.name} is listed twice.`);
+    if (!staff && seen.has(area.id)) e.push(`${area.name} is listed twice.`);
     seen.add(area.id);
-    if (!(st.nights >= area.minNights)) e.push(`${area.name} needs at least ${area.minNights} night${area.minNights > 1 ? "s" : ""}.`);
+    if (staff ? !(st.nights >= 1) : !(st.nights >= area.minNights)) e.push(`${area.name} needs at least ${area.minNights} night${area.minNights > 1 ? "s" : ""}.`);
     const lodge = cfg.lodges.find((l) => l.id === st.lodgeId && l.active);
     if (!lodge) e.push(`Choose where to stay in ${area.name}.`);
     else if (lodge.areaId !== area.id) e.push(`${lodge.name} isn't in ${area.name}.`);
-    else { const why = lodgeProblem(lodge, nightsOf[si], q.childAges); if (why) e.push(`${why} Choose another place to stay in ${area.name}.`); }
+    else if (!(staff && st.rate)) { const why = lodgeProblem(lodge, nightsOf[si], q.childAges); if (why) e.push(`${why} ${staff ? "Enter the camp's rate for this stop" : "Choose another place to stay"} in ${area.name}.`); }
   }
-  const minNeeded = q.stops.reduce((a, st) => a + (cfg.areas.find((x) => x.id === st.areaId)?.minNights ?? 1), 0);
+  const minNeeded = q.stops.reduce((a, st) => a + (staff ? 1 : cfg.areas.find((x) => x.id === st.areaId)?.minNights ?? 1), 0);
   if (q.stops.length && minNeeded > safariNights)
     e.push(`These areas need at least ${minNeeded + 1} nights in total (${minNeeded} on safari + 1 in Arusha). Add nights or remove an area.`);
   else if (q.stops.length && used !== safariNights)
@@ -317,9 +333,9 @@ export function validate(cfg: Config, q: QuoteRequest, today = new Date().toISOS
   return e;
 }
 
-export function quote(cfg: Config, q: QuoteRequest, today?: string): Quote {
+export function quote(cfg: Config, q: QuoteRequest, today?: string, opts: QuoteOptions = {}): Quote {
   const s = cfg.settings;
-  const errors = validate(cfg, q, today);
+  const errors = validate(cfg, q, today, opts);
   const childAgesPaying = q.childAges.filter((a) => a >= s.childMinAge && a <= s.childMaxAge);
   const children = childAgesPaying.length;
   const infants = q.childAges.filter((a) => a < s.childMinAge).length;
@@ -332,10 +348,10 @@ export function quote(cfg: Config, q: QuoteRequest, today?: string): Quote {
   if (errors.length) return { ok: false, errors, lines, people, totals: blank, priced: { park: 0, transport: 0, accommodation: 0, meals: 0, extras: 0, margin: 0, total: 0 } };
 
   // Accommodation, night by night
-  const stayAt = (lodgeId: string, nightIndex: number, label: string) => {
+  const stayAt = (lodgeId: string, nightIndex: number, label: string, rate?: StopRate) => {
     const lodge = cfg.lodges.find((l) => l.id === lodgeId)!;
     const date = addDays(q.startDate, nightIndex);
-    const p = periodFor(lodge, date);
+    const p = opts.staff && rate ? { season: "rate entered by staff", from: "01-01", to: "12-31", ...rate } : periodFor(lodge, date);
     if (!p) { errors.push(`${lodge.name} has no rate for the night of ${date}.`); return; }
     // Children: the lodge's age bands (rate sheet) set the child price as a % of the double rate per person;
     // a child in no band pays the adult rate and shares the adults' rooms. No bands → the period's child rate.
@@ -373,7 +389,7 @@ export function quote(cfg: Config, q: QuoteRequest, today?: string): Quote {
     const area = cfg.areas.find((a) => a.id === st.areaId)!;
     const lodge = cfg.lodges.find((l) => l.id === st.lodgeId);
     const zone = cfg.feeZones.find((z) => z.id === (lodge?.feeZoneId || area.feeZoneId));
-    for (let k = 0; k < st.nights; k++) { stayAt(st.lodgeId, night, `Night ${night + 1} ${area.name}`); night++; }
+    for (let k = 0; k < st.nights; k++) { stayAt(st.lodgeId, night, `Night ${night + 1} ${area.name}`, st.rate); night++; }
     if (!zone) { if (area.feeZoneId) errors.push(`${area.name} has no park fee zone.`); continue; } // "" = outside the parks (e.g. Karatu)
     const n = st.nights;
     // Rule 1: entry fee for each day in the park
@@ -388,7 +404,10 @@ export function quote(cfg: Config, q: QuoteRequest, today?: string): Quote {
     if (zone.vehicleDay > 0) lines.push({ group: "park", label: `${zone.name} vehicle entry: ${area.name}, ${times(n, "day")}`, calc: `${vehicles} vehicle${vehicles > 1 ? "s" : ""} × ${money(zone.vehicleDay)} × ${times(n, "day")}`, cost: r2(vehicles * zone.vehicleDay * n) });
   }
   // Rule 3: Ngorongoro Conservation Area transit — one NCA day for each drive between east and west without a night in the NCA
-  const sides: Side[] = ["east", ...q.stops.map((st) => stopSide(cfg, st)), "east"];
+  // Fly-in places (staff proposals) are off the road: skipped here, and a trip that ends there doesn't drive back to Arusha.
+  const away = (st: { areaId: string; lodgeId: string }) => stopSide(cfg, st) === "away";
+  const endsAway = q.stops.length > 0 && away(q.stops[q.stops.length - 1]);
+  const sides: Side[] = ["east", ...q.stops.filter((st) => !away(st)).map((st) => stopSide(cfg, st)), ...(endsAway ? [] : ["east" as Side])];
   let crossings = 0;
   for (let i = 1; i < sides.length; i++) if ((sides[i - 1] === "east" && sides[i] === "west") || (sides[i - 1] === "west" && sides[i] === "east")) crossings++;
   const ncaDay = (label: string, days: number, group: Group = "park") => {
@@ -410,9 +429,19 @@ export function quote(cfg: Config, q: QuoteRequest, today?: string): Quote {
     if (!ad.parkFee) addonFeeBase += lines.slice(n0).reduce((a, l) => a + l.cost, 0);
   }
 
-  const safariNights = q.totalNights - 1;
+  // Staff-entered costs (only on staff quotes). Same fee rules as the group they're filed under.
+  for (const x of opts.staff ? q.extraLines || [] : []) {
+    const n = Math.max(1, Math.round(x.times || 1));
+    const unit = x.per === "person" ? pp(x.price, x.childPrice) : x.per === "vehicle" ? vehicles * x.price : x.price;
+    const calc = (x.per === "person" ? ppCalc(x.price, x.childPrice) : x.per === "vehicle" ? `${vehicles} vehicle${vehicles > 1 ? "s" : ""} × ${money(x.price)}` : `${money(x.price)} per booking`) + (n > 1 ? ` × ${n}` : "");
+    lines.push({ group: x.group, label: `${x.label} (entered by staff)`, calc, cost: r2(unit * n) });
+    if (x.group === "extras") addonFeeBase += r2(unit * n);
+  }
+
+  const awayNights = q.stops.filter(away).reduce((a, st) => a + (st.nights || 0), 0);
+  const safariNights = q.totalNights - 1 - awayNights;
   const days = safariNights + s.vehicleDaysExtra;
-  lines.push({ group: "transport", label: `Safari vehicle, ${days} days`, calc: `${vehicles} × ${money(s.vehicleDay)} × ${days} days (${safariNights} safari nights + ${s.vehicleDaysExtra})`, cost: r2(vehicles * s.vehicleDay * days) });
+  lines.push({ group: "transport", label: `Safari vehicle, ${days} days`, calc: `${vehicles} × ${money(s.vehicleDay)} × ${days} days (${safariNights} safari nights + ${s.vehicleDaysExtra}${awayNights ? `; ${awayNights} fly-in nights without vehicle` : ""})`, cost: r2(vehicles * s.vehicleDay * days) });
   lines.push({ group: "transport", label: `Guide, ${days} days`, calc: `${vehicles} × ${money(s.guideDay)} × ${days} days`, cost: r2(vehicles * s.guideDay * days) });
   if ((s.airportTransfer ?? 0) > 0) lines.push({ group: "transport", label: "Airport pick-up and drop-off", calc: `${money(s.airportTransfer)} per booking`, cost: r2(s.airportTransfer) });
   lines.push({ group: "meals", label: "First-day lunch", calc: `${adults} × ${money(s.firstLunchAdult)}${children ? ` + ${children} × ${money(s.firstLunchChild)}` : ""}`, cost: r2(adults * s.firstLunchAdult + children * s.firstLunchChild) });

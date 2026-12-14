@@ -30,11 +30,11 @@ const MIN_PASSWORD = 12;
 
 const enc = new TextEncoder();
 const hex = (b: ArrayBuffer) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join("");
-const sha256 = async (s: string) => hex(await crypto.subtle.digest("SHA-256", enc.encode(s)));
-const randomHex = (bytes = 32) => hex(crypto.getRandomValues(new Uint8Array(bytes)).buffer);
-const now = () => Math.floor(Date.now() / 1000);
+export const sha256 = async (s: string) => hex(await crypto.subtle.digest("SHA-256", enc.encode(s)));
+export const randomHex = (bytes = 32) => hex(crypto.getRandomValues(new Uint8Array(bytes)).buffer);
+export const now = () => Math.floor(Date.now() / 1000);
 
-async function sameSecret(a: string, b: string) {
+export async function sameSecret(a: string, b: string) {
   const [x, y] = await Promise.all([sha256("cmp:" + a), sha256("cmp:" + b)]);
   let d = 0;
   for (let i = 0; i < x.length; i++) d |= x.charCodeAt(i) ^ y.charCodeAt(i);
@@ -57,16 +57,16 @@ async function pepper(env: AuthEnv) {
   return (await env.DB.prepare("SELECT value FROM app_secrets WHERE name = 'pepper'").first<{ value: string }>())!.value;
 }
 
-const ipOf = (req: Request) => req.headers.get("cf-connecting-ip") || "local";
+export const ipOf = (req: Request) => req.headers.get("cf-connecting-ip") || "local";
 const isLocal = (req: Request) => /^(localhost|127\.0\.0\.1)$/.test(new URL(req.url).hostname);
 const allowedEmails = (env: AuthEnv) => (env.ADMIN_EMAILS || "").split(",").map((e) => e.trim().toLowerCase()).filter(Boolean);
 
-function cookie(req: Request, name: string) {
+export function cookie(req: Request, name: string) {
   const m = (req.headers.get("cookie") || "").match(new RegExp(`(?:^|;\\s*)${name.replace(/[-_]/g, "\\$&")}=([^;]+)`));
   return m ? m[1] : "";
 }
 
-const jsonRes = (data: unknown, status = 200, headers: Record<string, string> = {}) =>
+export const jsonRes = (data: unknown, status = 200, headers: Record<string, string> = {}) =>
   new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...headers } });
 
 export function configured(env: AuthEnv) {
@@ -83,13 +83,13 @@ export async function sessionEmail(req: Request, env: AuthEnv): Promise<string |
   return allowedEmails(env).includes(row.email) ? row.email : null;
 }
 
-async function tooManyFailures(env: AuthEnv, ip: string) {
+export async function tooManyFailures(env: AuthEnv, ip: string) {
   const t = now();
   const r = await env.DB.prepare(
     `SELECT
        SUM(CASE WHEN ok = 0 AND ip = ?1 AND at > ?2 THEN 1 ELSE 0 END) AS mine,
        SUM(CASE WHEN ok = 0 AND at > ?3 THEN 1 ELSE 0 END) AS total,
-       SUM(CASE WHEN ok = 1 AND kind = 'code' AND ip = ?1 AND at > ?4 THEN 1 ELSE 0 END) AS known
+       SUM(CASE WHEN ok = 1 AND kind IN ('code', 'staff') AND ip = ?1 AND at > ?4 THEN 1 ELSE 0 END) AS known
      FROM login_attempts WHERE at > ?4`,
   ).bind(ip, t - 15 * 60, t - 60 * 60, t - KNOWN_IP_DAYS * 86400).first<{ mine: number | null; total: number | null; known: number | null }>();
   if ((r?.mine || 0) >= PW_FAILS_PER_IP) return true;
@@ -98,7 +98,7 @@ async function tooManyFailures(env: AuthEnv, ip: string) {
   return (r?.total || 0) >= PW_FAILS_TOTAL && !(r?.known || 0);
 }
 
-const record = (env: AuthEnv, ip: string, kind: string, ok: boolean) =>
+export const record = (env: AuthEnv, ip: string, kind: string, ok: boolean) =>
   env.DB.prepare("INSERT INTO login_attempts (ip, kind, ok, at) VALUES (?, ?, ?, ?)").bind(ip, kind, ok ? 1 : 0, now()).run();
 
 async function sendCode(env: AuthEnv, to: string, code: string, ip: string) {
@@ -170,7 +170,7 @@ async function verify(req: Request, env: AuthEnv) {
   await env.DB.prepare("INSERT INTO sessions (token_hash, email, created_at, expires_at, ip, user_agent) VALUES (?, ?, ?, ?, ?, ?)")
     .bind(await sha256("s:" + token), ch.email, t, t + SESSION_HOURS * 3600, ip, (req.headers.get("user-agent") || "").slice(0, 300)).run();
   // keep failures for a week; keep successful sign-ins longer, they mark known IPs
-  await env.DB.prepare("DELETE FROM login_attempts WHERE at < ? AND NOT (ok = 1 AND kind = 'code' AND at > ?)").bind(t - 7 * 86400, t - KNOWN_IP_DAYS * 86400).run();
+  await env.DB.prepare("DELETE FROM login_attempts WHERE at < ? AND NOT (ok = 1 AND kind IN ('code', 'staff') AND at > ?)").bind(t - 7 * 86400, t - KNOWN_IP_DAYS * 86400).run();
   return jsonRes({ ok: true }, 200, { "set-cookie": `${COOKIE}=${token}; Path=/; Max-Age=${SESSION_HOURS * 3600}; HttpOnly; Secure; SameSite=Strict` });
 }
 

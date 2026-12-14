@@ -7,7 +7,7 @@ const must = (cond, msg) => { if (!cond) fails.push(msg); };
 const sitemap0 = () => readdirSync("dist").filter((f) => f.startsWith("sitemap")).map((f) => read(`dist/${f}`)).join("");
 const read = (f) => (existsSync(f) ? readFileSync(f, "utf8") : "");
 
-for (const page of ["index", "about", "how-it-works", "blog", "planner", "admin", "admin/login", "itinerary", "404", "tanzania-safari-packages"])
+for (const page of ["index", "about", "how-it-works", "blog", "planner", "admin", "admin/login", "team", "team/login", "itinerary", "404", "tanzania-safari-packages"])
   must(existsSync(`dist/${page}.html`), `missing page: /${page}`);
 for (const f of readdirSync("src/content/blog").filter((x) => x.endsWith(".md")))
   must(existsSync(`dist/post/${f.replace(/\.md$/, "")}.html`), `missing blog post: ${f}`);
@@ -20,9 +20,9 @@ must(sitemap0().includes("goldendustsafaris.com/planner<"), "sitemap must list /
 
 const sitemap = readdirSync("dist").filter((f) => f.startsWith("sitemap")).map((f) => read(`dist/${f}`)).join("");
 must(sitemap.includes("goldendustsafaris.com"), "sitemap missing");
-for (const p of ["/admin", "/itinerary"]) must(!sitemap.includes(`goldendustsafaris.com${p}<`) && !sitemap.includes(`goldendustsafaris.com${p}.html`), `sitemap must not list ${p}`);
+for (const p of ["/admin", "/team", "/itinerary"]) must(!sitemap.includes(`goldendustsafaris.com${p}<`) && !sitemap.includes(`goldendustsafaris.com${p}.html`), `sitemap must not list ${p}`);
 
-for (const p of ["admin", "admin/login"]) {
+for (const p of ["admin", "admin/login", "team", "team/login"]) {
   const html = read(`dist/${p}.html`);
   must(!/<script(?![^>]*\bsrc=)[^>]*>/.test(html), `/${p} has an inline script (blocked by the admin security policy)`);
   must(html.includes('name="robots" content="noindex'), `/${p} must be noindex`);
@@ -33,7 +33,7 @@ must(existsSync("dist/_redirects"), "missing _redirects (old Wix links would bre
 // ---- languages: every English page has a Dutch, German, French, Italian and Spanish copy that is really in that language ----
 const LANGS = ["nl", "de", "fr", "it", "es"];
 const walkHtml = (d, out = []) => { for (const f of readdirSync(d, { withFileTypes: true })) { const p = `${d}/${f.name}`; if (f.isDirectory()) { if (!(d === "dist" && LANGS.includes(f.name))) walkHtml(p, out); } else if (f.name.endsWith(".html")) out.push(p); } return out; };
-const english = walkHtml("dist").map((f) => f.slice(5, -5)).filter((p) => !/^(admin|404|sitemap)/.test(p) && !LANGS.includes(p));
+const english = walkHtml("dist").map((f) => f.slice(5, -5)).filter((p) => !/^(admin|team|404|sitemap)/.test(p) && !LANGS.includes(p));
 const langOfHtml = (html) => html.match(/<html[^>]*\blang="([a-z-]+)"/)?.[1];
 for (const p of english) {
   const en = read(`dist/${p}.html`);

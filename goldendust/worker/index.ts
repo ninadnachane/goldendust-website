@@ -1,6 +1,7 @@
 // Cloudflare Worker: serves the static site and the itinerary planner API.
 // Public:  GET /api/planner/options, POST /api/planner/quote, GET /media/<id> (lodge photos)
 // Admin:   /admin (page) and /api/admin/*
+// Staff:   /team (page) and /api/team/*, see worker/team.ts
 //
 // New leads: an email to LEAD_EMAILS (or ADMIN_EMAILS) through Resend, see notifyLead().
 //
@@ -9,8 +10,9 @@
 import { authApi, sessionEmail, logoutEverywhere, type AuthEnv } from "./auth";
 import { quote, publicOptions, checkConfig, upgradeConfig, tripCategories, chosenAddons, CATEGORIES, type Config, type QuoteRequest } from "../src/planner/engine";
 import { defaultConfig } from "../src/planner/defaults";
+import { teamAuthApi, teamSession, teamApi, type TeamEnv, type Loader } from "./team";
 
-interface Env extends AuthEnv {
+interface Env extends AuthEnv, TeamEnv {
   ASSETS: Fetcher;
   LEAD_EMAILS?: string; // who gets the new-lead email (comma-separated); defaults to ADMIN_EMAILS
 }
@@ -52,6 +54,14 @@ async function loadConfig(env: Env): Promise<{ config: Config; version: number |
   }
   return { config: defaultConfig, version: null, savedAt: null, note: "Sample data (nothing saved yet)" };
 }
+
+// A saved admin version (staff proposals keep the rates they were priced with).
+async function loadVersion(env: Env, id: number | null): Promise<{ config: Config; version: number | null }> {
+  if (id == null) return loadConfig(env);
+  const row = await env.DB.prepare("SELECT id, data FROM config_versions WHERE id = ?").bind(id).first<{ id: number; data: string }>();
+  return row ? { config: normalise(JSON.parse(row.data)), version: row.id } : loadConfig(env);
+}
+const loader = (env: Env): Loader => ({ live: () => loadConfig(env), version: (id) => loadVersion(env, id) });
 
 function toRequest(b: any): QuoteRequest {
   return {
@@ -105,6 +115,31 @@ export default {
     if (p === "/admin/login" || p === "/admin/login.html") {
       if (await sessionEmail(req, env)) return Response.redirect(new URL("/admin", url).href, 302);
       return withAdminHeaders(await env.ASSETS.fetch(new Request(new URL("/admin/login", url), req)));
+    }
+
+    // ---- staff portal
+    const teamAuth = await teamAuthApi(req, env, p);
+    if (teamAuth) return teamAuth;
+    if (p === "/team/login" || p === "/team/login.html") {
+      if (await teamSession(req, env)) return Response.redirect(new URL("/team", url).href, 302);
+      return withAdminHeaders(await env.ASSETS.fetch(new Request(new URL("/team/login", url), req)));
+    }
+    if (p === "/team" || p.startsWith("/team.") || p.startsWith("/team/") || p.startsWith("/api/team/")) {
+      const who = await teamSession(req, env);
+      if (!who) {
+        if (p.startsWith("/api/")) return json({ error: "Signed out. Sign in again." }, 401);
+        return Response.redirect(new URL("/team/login", url).href, 302);
+      }
+      if (p.startsWith("/api/team/")) {
+        if (req.method !== "GET") {
+          const origin = req.headers.get("origin");
+          if (!origin || origin !== url.origin) return json({ error: "Bad origin" }, 403);
+        }
+        const res = await teamApi(req, env, p, who, loader(env));
+        res.headers.set("x-content-type-options", "nosniff");
+        return res;
+      }
+      return withAdminHeaders(await env.ASSETS.fetch(new Request(new URL("/team", url), req)));
     }
 
     // ---- admin (signed in only)

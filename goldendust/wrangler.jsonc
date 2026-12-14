@@ -8,7 +8,7 @@
     "directory": "./dist",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/api/*", "/media/*", "/admin", "/admin.*", "/admin/*"]
+    "run_worker_first": ["/api/*", "/media/*", "/admin", "/admin.*", "/admin/*", "/team", "/team.*", "/team/*"]
   },
   "d1_databases": [
     {
@@ -23,7 +23,10 @@
     // Only these emails can sign in to /admin. Secrets ADMIN_PASSWORD and RESEND_API_KEY
     // are set in the Cloudflare dashboard; until both exist the admin stays locked.
     "ADMIN_EMAILS": "hello@goldendustsafaris.com",
-    "MAIL_FROM": "Golden Dust admin <onboarding@resend.dev>"
+    "MAIL_FROM": "Golden Dust admin <onboarding@resend.dev>",
+    // Staff portal /team: secrets STAFF_PASSWORD (12+ characters) and GEMINI_API_KEY are set in the dashboard.
+    // A cheap Gemini model is enough: it only turns staff instructions into changes, the engine does the prices.
+    "GEMINI_MODEL": "gemini-3.1-flash-lite"
   },
   "observability": { "enabled": true }
 }

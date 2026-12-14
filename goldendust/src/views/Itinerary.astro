@@ -2,6 +2,7 @@
 // Printable itinerary in the Golden Dust proposal style (design A), 5+ A4 pages (save as PDF from the browser).
 //   /itinerary#lead=12      admin, from the Leads tab (needs to be signed in)
 //   /itinerary#ref=GD-1001&k=<token>   guest, private link created when they leave their name and mobile number
+//   /itinerary#proposal=12  staff proposal from /team (signed in as staff or admin); the language prefix picks the language
 import { site } from "../lib/site";
 import { langOf, lp, LOCALE } from "../i18n";
 import { ITIN_TEXT, DOC_TEXT, AREA_TEXT, CATEGORY_TEXT, ADDON_TEXT } from "../i18n/planner";
@@ -56,7 +57,9 @@ const i18n = JSON.stringify({ lang, locale: LOCALE[lang], t: X, doc: lang === "e
     const fmt = (iso: string, o: Intl.DateTimeFormatOptions) => new Date(iso + "T00:00:00Z").toLocaleDateString(LOC, { ...o, timeZone: "UTC" });
     const long = (iso: string) => fmt(iso, { day: "numeric", month: "long", year: "numeric" });
 
-    function render(o: Opt, t: Trip, priced: Priced | null, perPerson: number, guest: { name?: string; ref?: string }) {
+    // Staff proposals: the guide's own postcard text, a day text per stop and extra price-page notes.
+    type Custom = { letter?: string[]; notes?: string[]; stopText?: string[]; lastDay?: { title: string; text: string } | null };
+    function render(o: Opt, t: Trip, priced: Priced | null, perPerson: number, guest: { name?: string; ref?: string }, custom: Custom = {}) {
       const picked = new Set([...(t.addons || []), ...(t.crater ? ["crater"] : [])]);
       const crater = picked.has("crater") && (o.addons || []).some((a) => a.id === "crater");
       const extras = (o.addons || []).filter((a) => a.id !== "crater" && picked.has(a.id));
@@ -86,7 +89,7 @@ const i18n = JSON.stringify({ lang, locale: LOCALE[lang], t: X, doc: lang === "e
       const why = [1, 2, 3, 4].map((i) => `<div><h3>${esc(tr("w" + i + "h"))}</h3><p>${esc(tr("w" + i + "p"))}</p></div>`).join("");
       const postcard = `<div class="pg pc"><img class="bg" src="/images/pdf/postcard.webp" alt="">
           <div class="pcb"><p class="pcb__to">${esc(guest.name ? tr("dear", { n: guest.name.split(" ")[0] }) : tr("dearAnon"))}</p>
-            <p>${esc(tr("pc1"))}</p><p>${esc(tr("pc2"))}</p>
+            ${(custom.letter?.length ? custom.letter : custom.stopText ? [tr("sc1"), tr("sc2")] : [tr("pc1"), tr("pc2")]).map((x) => `<p>${esc(x)}</p>`).join("")}
             <p class="pcb__sig">Joshua Joseph<span>${esc(tr("sigSub"))}</span></p>
             <div class="pst"><b>TANZANIA</b><i>${esc(stamp)}</i><span>ARUSHA</span><small>Golden Dust Safaris</small></div></div>
           <div class="pc__band"><p class="pc__q">${esc(tr("knowMe"))}</p><div class="pc__why">${why}</div></div>${foot()}</div>`;
@@ -96,15 +99,15 @@ const i18n = JSON.stringify({ lang, locale: LOCALE[lang], t: X, doc: lang === "e
           <div><h3>${esc(h)}</h3><p>${esc(p)}</p>${stay ? `<p class="d__s">${esc(stay)}</p>` : ""}</div></div>`;
       const rows: string[] = [day(t.startDate, undefined, o.arrivalName, `${tr("firstNight")} ${tr("welcome")}`, arrival?.name ?? o.arrivalName)];
       let d = 1;
-      for (const s of t.stops) {
+      for (const [si, s] of t.stops.entries()) {
         const a = o.areas.find((x) => x.id === s.areaId);
         const l = o.lodges.find((x) => x.id === s.lodgeId);
         const from = addDays(t.startDate, d), to = s.nights > 1 ? addDays(t.startDate, d + s.nights - 1) : undefined;
-        const blurb = a?.blurb ? tx(I.areas, a.id, "blurb", a.blurb) : tr("gameDrivesIn", { a: areaName(s.areaId) });
+        const blurb = custom.stopText?.[si] || (a?.blurb ? tx(I.areas, a.id, "blurb", a.blurb) : tr("gameDrivesIn", { a: areaName(s.areaId) }));
         rows.push(day(from, to, `${areaName(s.areaId)} · ${tr("nights", { n: s.nights })}`, blurb, l?.name));
         d += s.nights;
       }
-      rows.push(day(end, undefined, crater ? tr("craterThen", { a: o.arrivalName }) : tr("backTo", { a: o.arrivalName }), crater ? tr("craterP") : tr("backP")));
+      rows.push(custom.lastDay ? day(end, undefined, custom.lastDay.title, custom.lastDay.text) : day(end, undefined, crater ? tr("craterThen", { a: o.arrivalName }) : tr("backTo", { a: o.arrivalName }), crater ? tr("craterP") : tr("backP")));
       if (extras.length) rows.push(`<div class="d"><div class="d__n">+<small>${esc(tr("extras"))}</small></div><div><h3>${extras.map((a) => esc(tx(I.addons, a.id, "name", a.name))).join(" · ")}</h3><p>${extras.map((a) => (a.blurb ? esc(tx(I.addons, a.id, "blurb", a.blurb)) : "")).filter(Boolean).join(" ")} ${esc(tr(extras.length > 1 ? "fitMany" : "fitOne"))}</p></div></div>`);
       const days = `<div class="pg dy${rows.length > 6 ? " dy--many" : ""}" data-frost="/images/pdf/days-frost.webp"><img class="bg" src="/images/pdf/days.webp" alt="">
           <div class="dy__in fz"><h2>${esc(tr("dayByDay"))}</h2>${rows.join("")}</div>${foot()}</div>`;
@@ -139,7 +142,7 @@ const i18n = JSON.stringify({ lang, locale: LOCALE[lang], t: X, doc: lang === "e
               <div class="ie fz"><div><h3>${esc(tr("included"))}</h3><ul class="ok">${doc.included.map((x) => `<li>${esc(dtx(x))}</li>`).join("")}</ul></div>
                 <div><h3>${esc(tr("notIncluded"))}</h3><ul class="no">${doc.excluded.map((x) => `<li>${esc(dtx(x))}</li>`).join("")}</ul></div></div></div>
             <div class="bk"><h3>${esc(tr("howBook"))}</h3><ol><li>${esc(tr("b1"))}</li><li>${esc(tr("b2"))}</li><li>${esc(tr("b3"))}</li></ol>
-              <div class="bk__nt">${doc.payment ? `<p>${esc(dtx(doc.payment))}</p>` : ""}${doc.notes.map((x) => `<p>${esc(dtx(x))}</p>`).join("")}${guest.ref ? `<p>${esc(tr("ref", { r: guest.ref }))} · ${esc(tr("issued", { d: long(new Date().toISOString().slice(0, 10)) }))}</p>` : ""}</div></div></div>${foot()}</div>`;
+              <div class="bk__nt">${doc.payment ? `<p>${esc(dtx(doc.payment))}</p>` : ""}${doc.notes.map((x) => `<p>${esc(dtx(x))}</p>`).join("")}${(custom.notes || []).map((x) => `<p>${esc(x)}</p>`).join("")}${guest.ref ? `<p>${esc(tr("ref", { r: guest.ref }))} · ${esc(tr("issued", { d: long(new Date().toISOString().slice(0, 10)) }))}</p>` : ""}</div></div></div>${foot()}</div>`;
 
       docEl.innerHTML = cover + postcard + days + camps + price;
       frost(); fit();
@@ -187,6 +190,14 @@ const i18n = JSON.stringify({ lang, locale: LOCALE[lang], t: X, doc: lang === "e
         if (!r.ok) return fail(tr("errLead"));
         const d = await r.json();
         return render(d.options, d.trip, d.ok ? d.priced : null, d.perPerson, { name: d.guest.name, ref: d.guest.ref });
+      }
+      if (h.get("proposal")) {
+        document.querySelector<HTMLAnchorElement>("[data-back]")!.href = "/team";
+        const r = await fetch(`/api/team/proposals/${encodeURIComponent(h.get("proposal")!)}/doc`);
+        if (r.status === 401) return fail("Sign in at /team first, then open the PDF again.");
+        if (!r.ok) return fail(tr("errWrong"));
+        const d = await r.json();
+        return render(d.options, d.trip, d.ok ? d.priced : null, d.perPerson, { name: d.guest.name, ref: d.guest.ref }, d.custom);
       }
       const ref = h.get("ref"), k = h.get("k");
       if (!ref || !k) return fail(tr("errBuild"));
