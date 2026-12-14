@@ -5,7 +5,7 @@
 // Secrets (Cloudflare → Worker → Settings → Variables and Secrets):
 //   STAFF_PASSWORD  - one shared staff password, at least 12 characters. Without it /team stays locked.
 //   GEMINI_API_KEY  - Google AI Studio key. Without it everything works except "Ask AI".
-// Plain var (wrangler.jsonc): GEMINI_MODEL, e.g. gemini-3.1-flash-lite.
+// Plain var (wrangler.jsonc): GEMINI_MODEL, e.g. gemini-3.5-flash-lite.
 //
 // Sign-in: password only (no email code), same lockouts as /admin (5 wrong passwords per IP per 15 minutes).
 // Sessions: random token in the __Host-gd_team cookie, 12 hours. A signed-in admin can use /team too.
@@ -186,7 +186,7 @@ async function askAi(req: Request, env: TeamEnv, load: Loader): Promise<Response
   const prev = cleanDraft(b?.draft);
   const { config } = await load.live();
   const input = { planner: plannerFacts(config), proposal: prev, instruction };
-  const model = (env.GEMINI_MODEL || "gemini-3.1-flash-lite").replace(/[^a-z0-9.\-]/gi, "");
+  const model = (env.GEMINI_MODEL || "gemini-3.5-flash-lite").replace(/[^a-z0-9.\-]/gi, "");
   let text = "";
   try {
     const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
