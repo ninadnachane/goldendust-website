@@ -1,6 +1,7 @@
 ---
-// Staff proposals: build a client itinerary in four simple steps from the live planner rates, ask the AI for what the
-// planner can't do (or add it by hand), save versions and open the PDF.
+// Staff proposals: build a client itinerary in four simple steps from the live planner rates, add what the planner
+// can't do by hand (camps, places, costs), save versions and open the PDF.
+// (The "Ask AI" box was removed at the owner's request, Dec 2026; the API for it, /api/team/ai, is still in worker/team.ts.)
 // Protected by the Worker (staff password, see worker/team.ts). No rates are baked into this page.
 ---
 <!doctype html>
@@ -33,23 +34,6 @@
     <p class="status" data-ref>New proposal</p>
     <div data-versions></div>
     <div data-form><p class="hint">Loading…</p></div>
-
-    <section class="step">
-      <h2><span class="num">4</span> Anything the planner can't do?</h2>
-      <p class="hint">Write it in your own words and the AI changes the trip. Always give the prices: the AI never makes them up.</p>
-      <div class="chips" data-examples>
-        <button type="button" class="chip" data-ex="Use [camp name] in [area] for [number] nights, $[price] per person sharing, child $[price].">Camp not listed</button>
-        <button type="button" class="chip" data-ex="[Camp] has no rate for these dates. Use $[price] per person sharing, child $[price].">Camp has no rate</button>
-        <button type="button" class="chip" data-ex="Add a flight from [place] to [place], $[price] per person.">Flight</button>
-        <button type="button" class="chip" data-ex="Add a holiday supplement at [camp] on [dates], $[price] per person per night.">Holiday supplement</button>
-        <button type="button" class="chip" data-ex="Add a Christmas dinner on 25 December, $[price] per adult, $[price] per child.">Christmas dinner</button>
-        <button type="button" class="chip" data-ex="They want a Spanish-speaking guide.">Spanish guide</button>
-        <button type="button" class="chip" data-ex="Build the trip from this client message:&#10;">From a client message</button>
-      </div>
-      <textarea data-ai rows="4" placeholder="Replace the Serengeti camp with Lemala Ewanjan, $520 per person sharing, child $260."></textarea>
-      <button type="button" class="btn btn--gold wide" data-ai-go>Change the trip</button>
-      <div class="ai__out" data-ai-out></div>
-    </section>
 
     <div data-more></div>
 
@@ -104,7 +88,6 @@
     let D: Draft;
     let cur: { id: number | null; ref: string | null; version: number | null } = { id: null, ref: null, version: null };
     let dirty = false;
-    let undo: Draft | null = null;
     const openBoxes = new Set<string>(); // which fold-outs are open (kept across re-renders)
 
     const blank = (): Draft => ({ client: "", lang: "en", trip: { startDate: "", adults: 2, childAges: [], totalNights: 1, stops: [], addons: [], extraLines: [] }, customAreas: [], customLodges: [], letter: [], notes: [], lastDay: { title: "", text: "" } });
@@ -232,13 +215,15 @@
           </div>
           <div class="rates">${money(`trip.extraLines.${i}.price`, x.price, x.per === "person" ? "Per adult" : "Price")}${x.per === "person" ? money(`trip.extraLines.${i}.childPrice`, x.childPrice, "Per child") : ""}<label>Times (e.g. nights) ${stepper(`trip.extraLines.${i}.times`, x.times || 1, "Times")}</label></div>
         </div>`).join("");
-      const byHand = `<p class="hint">Usually easier with the AI box above. Everything the AI adds shows up here too, so you can check it.</p>
-          <h3>Camps not in admin</h3>${camps}<button type="button" class="btn sm" data-addcamp>+ Add a camp</button>
-          <h3>Places not in admin</h3><p class="hint sm">Add the place, then a camp in it, then a stop in step 2.</p>${places}<button type="button" class="btn sm" data-addplace>+ Add a place</button>
-          <h3>Extra costs</h3><p class="hint sm">Admin fee and margin are added the same way as in admin.</p>${extras}<button type="button" class="btn sm" data-addx>+ Add a cost</button>`;
-      const nCustom = D.customLodges.length + D.customAreas.length + t.extraLines.length;
-      $("[data-more]").innerHTML = fold("words", "Text on the PDF", "Optional: postcard, day texts, notes", words)
-        + fold("hand", "Add by hand", nCustom ? `${nCustom} item${nCustom > 1 ? "s" : ""} added` : "Camps, places and costs not in admin", byHand);
+      const step4 = `<section class="step"><h2><span class="num">4</span> Not in the planner?</h2>
+          <p class="hint">Only if you need it. Admin fee and margin are added automatically.</p>
+          ${extras}${camps}${places}
+          <div class="adds">
+            <button type="button" class="btn" data-addx>+ Extra cost<small>Flight, supplement, dinner…</small></button>
+            <button type="button" class="btn" data-addcamp>+ Camp not listed<small>Then pick it in step 2</small></button>
+            <button type="button" class="btn" data-addplace>+ Place not listed<small>E.g. Lake Natron</small></button>
+          </div></section>`;
+      $("[data-more]").innerHTML = step4 + fold("words", "Text on the PDF", "Optional: postcard, day texts, notes", words);
     }
 
     // ---- edits
@@ -292,15 +277,14 @@
       else if (d.down && +d.down < t.stops.length - 1) t.stops.splice(+d.down + 1, 0, t.stops.splice(+d.down, 1)[0]);
       else if (d.addrate) t.stops[+d.addrate].rate = zeroRate();
       else if (d.rmrate) delete t.stops[+d.rmrate].rate;
-      else if ("addcamp" in d) { D.customLodges.push({ id: `x-camp-${Date.now().toString(36)}`, name: "", areaId: "", category: "comfort", insidePark: false, description: "", images: [], rate: zeroRate() }); openBoxes.add("hand"); }
+      else if ("addcamp" in d) D.customLodges.push({ id: `x-camp-${Date.now().toString(36)}`, name: "", areaId: "", category: "comfort", insidePark: false, description: "", images: [], rate: zeroRate() });
       else if (d.rmcamp) { const id = D.customLodges[+d.rmcamp].id; D.customLodges.splice(+d.rmcamp, 1); t.stops.forEach((s) => { if (s.lodgeId === id) s.lodgeId = ""; }); }
-      else if ("addplace" in d) { D.customAreas.push({ id: `x-place-${Date.now().toString(36)}`, name: "", feeZoneId: "", side: "east", blurb: "" }); openBoxes.add("hand"); }
+      else if ("addplace" in d) D.customAreas.push({ id: `x-place-${Date.now().toString(36)}`, name: "", feeZoneId: "", side: "east", blurb: "" });
       else if (d.rmplace) { const id = D.customAreas[+d.rmplace].id; D.customAreas.splice(+d.rmplace, 1); t.stops.forEach((s) => { if (s.areaId === id) { s.areaId = ""; s.lodgeId = ""; } }); }
-      else if ("addx" in d) { t.extraLines.push({ group: "accommodation", label: "", per: "person", price: 0, childPrice: 0, times: 1 }); openBoxes.add("hand"); }
+      else if ("addx" in d) t.extraLines.push({ group: "accommodation", label: "", per: "person", price: 0, childPrice: 0, times: 1 });
       else if (d.rmx) t.extraLines.splice(+d.rmx, 1);
       else if (d.rmpic) { const [i, j] = d.rmpic.split(":").map(Number); D.customLodges[i].images.splice(j, 1); }
       else if (d.mainpic) { const [i, j] = d.mainpic.split(":").map(Number); const im = D.customLodges[i].images; im.unshift(im.splice(j, 1)[0]); }
-      else if (d.ex) { const ta = $<HTMLTextAreaElement>("[data-ai]"); ta.value = (ta.value.trim() ? ta.value.trim() + "\n" : "") + d.ex; ta.focus(); const at = ta.value.indexOf("["); if (at >= 0) ta.setSelectionRange(at, ta.value.indexOf("]", at) + 1); return; }
       else return;
       changed(true);
     });
@@ -381,8 +365,7 @@
     async function open(id: number) {
       if (dirty && !confirm("Leave this proposal without saving your changes?")) return;
       const r = await loadVersions(id);
-      D = r.draft; cur = { id: r.id, ref: r.ref, version: r.version }; dirty = false; undo = null;
-      $("[data-ai-out]").innerHTML = "";
+      D = r.draft; cur = { id: r.id, ref: r.ref, version: r.version }; dirty = false;
       const newest = Math.max(...r.versions.map((v: any) => v.version));
       $("[data-savemsg]").textContent = r.version !== newest ? `This is an older version (${r.version} of ${newest}). Saving makes it the newest.` : "Each save is a new version; older versions stay.";
       showList(false); renderForm(); showPrice(r.price); showSaved(); window.scrollTo(0, 0);
@@ -402,42 +385,15 @@
     $("[data-q]").addEventListener("input", drawRows);
     $("[data-new]").addEventListener("click", () => {
       if (dirty && !confirm("Start a new proposal without saving your changes?")) return;
-      D = blank(); cur = { id: null, ref: null, version: null }; dirty = false; undo = null; openBoxes.clear();
-      $("[data-versions]").innerHTML = ""; $("[data-ai-out]").innerHTML = ""; $<HTMLTextAreaElement>("[data-ai]").value = ""; history.replaceState(null, "", "#");
+      D = blank(); cur = { id: null, ref: null, version: null }; dirty = false; openBoxes.clear();
+      $("[data-versions]").innerHTML = ""; history.replaceState(null, "", "#");
       showList(false); renderForm(); price(); showSaved(); window.scrollTo(0, 0);
     });
     $("[data-logout]").addEventListener("click", async () => { await fetch("/api/team/logout", { method: "POST", credentials: "same-origin" }); location.href = "/team/login"; });
     window.addEventListener("beforeunload", (e) => { if (dirty) e.preventDefault(); });
 
-    // ---- AI
-    $("[data-ai-go]").addEventListener("click", async () => {
-      const ta = $<HTMLTextAreaElement>("[data-ai]"), b = $<HTMLButtonElement>("[data-ai-go]"), out = $("[data-ai-out]");
-      if (ta.value.trim().length < 3) { out.innerHTML = `<p class="warn">Write what you'd like to change first.</p>`; return; }
-      if (/\[[^\]]*\]/.test(ta.value)) { out.innerHTML = `<p class="warn">Fill in the parts in [brackets] first.</p>`; return; }
-      b.disabled = true; b.textContent = "Working on it… (up to a minute)"; out.innerHTML = "";
-      try {
-        const r = await api("/api/team/ai", { method: "POST", json: { draft: D, instruction: ta.value } });
-        undo = JSON.parse(JSON.stringify(D));
-        D = r.draft; dirty = true;
-        renderForm(); showPrice(r.price); showSaved();
-        const checks = [...r.warnings, ...r.checks];
-        out.innerHTML = `<div class="done"><p><b>Done.</b> ${esc(r.summary)}</p>
-          ${checks.length ? `<p><b>Please check:</b></p><ul>${checks.map((x: string) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
-          <p class="hint sm">Look over the steps above, then Save. <button type="button" class="linkbtn" data-undo>Undo this change</button></p></div>`;
-        ta.value = "";
-      } catch (e) { out.innerHTML = `<p class="warn">${esc((e as Error).message)}</p>`; }
-      b.disabled = false; b.textContent = "Change the trip";
-    });
-    $("[data-ai-out]").addEventListener("click", (e) => {
-      if (!(e.target as HTMLElement).closest("[data-undo]") || !undo) return;
-      D = undo; undo = null; renderForm(); schedulePrice();
-      $("[data-ai-out]").innerHTML = `<p class="hint">The change was undone.</p>`;
-    });
-
     async function start() {
-      const [me, opts] = await Promise.all([api("/api/team/me"), api("/api/team/options")]);
-      O = opts; D = blank();
-      if (!me.ai) { $("[data-ai-go]").setAttribute("disabled", ""); $("[data-ai-out]").innerHTML = `<p class="hint sm">The AI is switched off until the GEMINI_API_KEY secret is set in Cloudflare. You can still add things by hand below.</p>`; }
+      O = await api("/api/team/options"); D = blank();
       const m = location.hash.match(/^#p=(\d+)$/);
       if (m) await open(Number(m[1])); else { renderForm(); price(); showSaved(); }
     }
@@ -516,10 +472,9 @@
     .pic img { width: 6.5rem; height: 4.8rem; object-fit: cover; border-radius: 8px; }
     .pic button { position: absolute; top: 3px; right: 3px; background: #fff; border: 0; border-radius: 4px; cursor: pointer; }
     .pic .pic__main { position: static; background: none; color: var(--rust); text-decoration: underline; }
-    .ai__out { margin-top: 0.8rem; }
-    .done { background: #eef4e6; border-radius: 10px; padding: 0.8rem 0.9rem; }
-    .done p { margin: 0 0 0.4rem; }
-    .done ul { margin: 0 0 0.4rem; padding-left: 1.2rem; }
+    .adds { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 0.6rem; }
+    .adds .btn { flex-direction: column; border-radius: 12px; border-width: 1px; border-style: dashed; padding: 0.7rem; }
+    .adds small { font-weight: 400; color: var(--ink-2); font-size: 0.8rem; }
     .probs { color: var(--red); padding-left: 1.2rem; margin: 0; display: grid; gap: 0.3rem; }
     .brk { width: 100%; border-collapse: collapse; }
     .brk td { padding: 0.4rem 0; border-bottom: 1px solid var(--line); }
