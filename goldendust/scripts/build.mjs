@@ -5,6 +5,7 @@
 import { spawnSync } from "node:child_process";
 
 const steps = [
+  ["AI guide for the staff portal", "node", ["scripts/gen-ai-guide.mjs"]],
   ["Tests", "npm", ["test"]],
   ["Download images", "node", ["scripts/fetch-images.mjs"]],
   ["Build site", "npx", ["astro", "build"]],

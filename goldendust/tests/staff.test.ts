@@ -113,3 +113,12 @@ test("a fly-in place (Zanzibar) has no vehicle or guide days and no road transit
   const transit = (q: typeof fly) => q.lines.filter((l) => /transit/.test(l.label) && !/vehicle/.test(l.label)).reduce((a, l) => a + l.cost, 0);
   assert.ok(transit(fly) < transit(road), "flying out of the Serengeti doesn't drive back through the NCA");
 });
+
+test("prices from the guide's Known prices section are allowed without being typed", () => {
+  const prev = draft();
+  const next = draft({ trip: { extraLines: [{ group: "transport", label: "Spanish-speaking guide", per: "booking", price: 50, childPrice: 0, times: 6 }] } });
+  assert.equal(guardPrices(next, prev, "they want a Spanish-speaking guide").warnings.length, 1, "not allowed without the known price");
+  const { draft: d, warnings } = guardPrices(next, prev, "they want a Spanish-speaking guide", [50]);
+  assert.deepEqual(warnings, []);
+  assert.equal(d.trip.extraLines[0].price, 50);
+});

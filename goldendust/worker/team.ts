@@ -5,7 +5,9 @@
 // Secrets (Cloudflare → Worker → Settings → Variables and Secrets):
 //   STAFF_PASSWORD  - one shared staff password, at least 12 characters. Without it /team stays locked.
 //   GEMINI_API_KEY  - Google AI Studio key. Without it everything works except "Ask AI".
-// Plain var (wrangler.jsonc): GEMINI_MODEL, e.g. gemini-3.5-flash-lite.
+// Plain var (wrangler.jsonc): GEMINI_MODEL, e.g. gemini-4-argon.
+// What Gemini knows about Golden Dust (route rules, seasons, child policies, writing style) is in
+// ai/proposal-guide.md: edit it in plain words, the build turns it into worker/aiGuide.gen.ts.
 //
 // Sign-in: password only (no email code), same lockouts as /admin (5 wrong passwords per IP per 15 minutes).
 // Sessions: random token in the __Host-gd_team cookie, 12 hours. A signed-in admin can use /team too.
@@ -14,6 +16,7 @@ import { type AuthEnv, sessionEmail, sha256, randomHex, now, sameSecret, ipOf, c
 import { type Config } from "../src/planner/engine";
 import { cleanDraft, proposalQuote, proposalOptions, plannerFacts, guardPrices, draftProblems, type Draft } from "../src/planner/staff";
 import { publicOptions } from "../src/planner/engine";
+import { AI_GUIDE, KNOWN_PRICES } from "./aiGuide.gen";
 
 export interface TeamEnv extends AuthEnv {
   STAFF_PASSWORD?: string;
@@ -167,10 +170,15 @@ Rules:
 2. PRICES: use only figures the staff wrote. Never estimate, never use your own knowledge of prices. If staff give no figure for something that costs money, put 0 and add a line to "checks" asking for it.
 3. Rates are US dollars per person per night, full board. double = per person sharing a double room. single = one person alone in a room. triple = per person sharing a room for three. child = per child per night. If staff give a price per room for two, divide by 2. If a listed camp has no rate on the trip dates (see rateDates, MM-DD ranges) and staff give a rate, put it in that stop's "rate".
 4. extraLines are costs the planner doesn't know: {group, label, per:"person"|"vehicle"|"booking", price, childPrice, times}. group: "park" for park or conservation fees, "transport" for flights, transfers and vehicles, "accommodation" for room supplements or hotel nights, "meals" for special meals, "extras" for optional activities (balloon, walking safari). price = per adult, childPrice = per child 5-15. times = how many times it applies (e.g. nights), default 1.
-5. Write any text (stop.text, blurb, description, letter, notes) in the proposal's language (lang: en, nl, de, fr, it or es). Keep it short, plain and warm. No superlatives, no clichés, no facts that staff didn't give you. Never mention room setups (doubles, triples, who shares). Only write a letter when staff ask for one.
+5. Write any text (stop.text, blurb, description, letter, notes) in the proposal's language (lang: en, nl, de, fr, it or es), following the writing rules in the Golden Dust guide below.
 6. Change only what staff asked for. Keep everything else exactly as it is.
+7. Follow the Golden Dust guide below: it is how the owner builds proposals. planner.areas[].dayText and planner.lodges[].about are the planner's own texts; you may use them.
 
-Answer with JSON only: {"proposal": <the whole proposal>, "summary": "<one or two sentences in English: what you changed>", "checks": ["<things staff must confirm or fill in>"]}`;
+Answer with JSON only: {"proposal": <the whole proposal>, "summary": "<one or two sentences in English: what you changed>", "checks": ["<things staff must confirm or fill in>"]}
+
+# The Golden Dust guide
+
+${AI_GUIDE}`;
 
 async function askAi(req: Request, env: TeamEnv, load: Loader): Promise<Response> {
   if (!env.GEMINI_API_KEY) return jsonRes({ error: "Ask AI isn't set up yet: add the GEMINI_API_KEY secret in Cloudflare." }, 503);
@@ -180,13 +188,13 @@ async function askAi(req: Request, env: TeamEnv, load: Loader): Promise<Response
   const t = now();
   const used = await env.DB.prepare("SELECT COUNT(*) AS n FROM ai_calls WHERE at > ?").bind(t - 3600).first<{ n: number }>();
   if ((used?.n || 0) >= AI_PER_HOUR) return jsonRes({ error: `The AI limit is ${AI_PER_HOUR} requests an hour. Try again later.` }, 429);
-  await env.DB.prepare("INSERT INTO ai_calls (at) VALUES (?)").bind(t).run();
-  await env.DB.prepare("DELETE FROM ai_calls WHERE at < ?").bind(t - 7 * 86400).run();
+  const callId = Number((await env.DB.prepare("INSERT INTO ai_calls (at) VALUES (?)").bind(t).run()).meta.last_row_id);
+  await env.DB.prepare("DELETE FROM ai_calls WHERE at < ?").bind(t - 365 * 86400).run();
 
   const prev = cleanDraft(b?.draft);
   const { config } = await load.live();
   const input = { planner: plannerFacts(config), proposal: prev, instruction };
-  const model = (env.GEMINI_MODEL || "gemini-3.5-flash-lite").replace(/[^a-z0-9.\-]/gi, "");
+  const model = (env.GEMINI_MODEL || "gemini-4-argon").replace(/[^a-z0-9.\-]/gi, "");
   let text = "";
   try {
     const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
@@ -203,7 +211,10 @@ async function askAi(req: Request, env: TeamEnv, load: Loader): Promise<Response
       return jsonRes({ error: r.status === 429 ? "Gemini is busy or out of quota. Try again in a minute." : `Gemini didn't answer (error ${r.status}). Check the API key and model name.` }, 502);
     }
     const out = await r.json<any>();
-    text = (out?.candidates?.[0]?.content?.parts || []).map((x: any) => x?.text || "").join("");
+    text = (out?.candidates?.[0]?.content?.parts || []).filter((x: any) => !x?.thought).map((x: any) => x?.text || "").join("");
+    const u = out?.usageMetadata || {};
+    await env.DB.prepare("UPDATE ai_calls SET model = ?, tokens_in = ?, tokens_out = ? WHERE id = ?")
+      .bind(model, Number(u.promptTokenCount) || 0, (Number(u.candidatesTokenCount) || 0) + (Number(u.thoughtsTokenCount) || 0), callId).run();
   } catch (e) {
     console.log("gemini error", String(e));
     return jsonRes({ error: "Couldn't reach Gemini. Try again." }, 502);
@@ -211,7 +222,7 @@ async function askAi(req: Request, env: TeamEnv, load: Loader): Promise<Response
   let parsed: any;
   try { parsed = JSON.parse(text.replace(/^```(?:json)?\s*|\s*```$/g, "")); } catch { return jsonRes({ error: "The AI's answer couldn't be read. Try again or say it differently." }, 502); }
   const next = cleanDraft({ ...prev, ...(parsed?.proposal || {}), client: prev.client, lang: prev.lang });
-  const { draft, warnings } = guardPrices(next, prev, instruction);
+  const { draft, warnings } = guardPrices(next, prev, instruction, KNOWN_PRICES);
   // ids the AI made up that point nowhere
   const cfg2 = proposalOptions(config, draft);
   for (const s of draft.trip.stops) {

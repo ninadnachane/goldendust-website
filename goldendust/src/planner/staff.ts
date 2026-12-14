@@ -116,8 +116,8 @@ export function proposalOptions(cfg: Config, d: Draft) {
 export function plannerFacts(cfg: Config) {
   return {
     feeZones: cfg.feeZones.map((z) => ({ id: z.id, name: z.name })),
-    areas: cfg.areas.filter((a) => a.active).map((a) => ({ id: a.id, name: a.name, side: a.side, feeZoneId: a.feeZoneId })),
-    lodges: cfg.lodges.filter((l) => l.active).map((l) => ({ id: l.id, name: l.name, areaId: l.areaId, category: l.category, rateDates: (l.periods || []).map((p) => `${p.from}..${p.to}`) })),
+    areas: cfg.areas.filter((a) => a.active).map((a) => ({ id: a.id, name: a.name, side: a.side, feeZoneId: a.feeZoneId, minNights: a.minNights, dayText: a.blurb || "" })),
+    lodges: cfg.lodges.filter((l) => l.active).map((l) => ({ id: l.id, name: l.name, areaId: l.areaId, category: l.category, insidePark: !!l.insidePark, about: l.description || "", rateDates: (l.periods || []).map((p) => `${p.from}..${p.to}`) })),
     addons: (cfg.addons || []).filter((a) => a.active).map((a) => ({ id: a.id, name: a.name })),
   };
 }
@@ -125,9 +125,11 @@ export function plannerFacts(cfg: Config) {
 // Every price Gemini puts in must come from the staff member: a number in their instruction or already in the
 // proposal (also half or a third of one, for per-room rates turned into per-person ones). Anything else is set to 0
 // and reported, so the staff member types the real figure. A cheap model can't slip an invented rate into a quote.
-export function guardPrices(next: Draft, prev: Draft, instruction: string): { draft: Draft; warnings: string[] } {
+// known: Golden Dust's fixed prices from the "Known prices" section of ai/proposal-guide.md.
+export function guardPrices(next: Draft, prev: Draft, instruction: string, known: number[] = []): { draft: Draft; warnings: string[] } {
   const allowed = new Set<number>();
   const add = (n: number) => { if (n > 0) for (const v of [n, n / 2, n / 3]) allowed.add(Math.round(v * 100) / 100); };
+  known.forEach(add);
   for (const m of instruction.replace(/(\d),(\d{3})\b/g, "$1$2").matchAll(/\d+(?:\.\d+)?/g)) add(Number(m[0]));
   const prevNums = (d: Draft) => [
     ...d.customLodges.flatMap((l) => Object.values(l.rate)),

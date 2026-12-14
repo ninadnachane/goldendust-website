@@ -44,7 +44,7 @@
       <div class="card ai">
         <h3>Ask AI to change the trip</h3>
         <p class="hint sm">For what the planner can't do: a camp that isn't listed, a rate for dates the camp has no rate for, Zanzibar, flights, supplements, a special dinner, a different text. Give every price yourself: the AI never makes up prices.</p>
-        <textarea data-ai rows="5" placeholder="e.g. Replace the 2 Serengeti nights with Lemala Ewanjan, $520 pp sharing, child $260. Add a Christmas dinner on 25 Dec, $60 per adult, $30 per child. Add 3 nights Zanzibar at Baraza, $480 pp sharing, plus a flight Seronera–Zanzibar $395 pp."></textarea>
+        <textarea data-ai rows="5" placeholder="e.g. Replace the 2 Serengeti nights with Lemala Ewanjan, $520 pp sharing, child $260. Add a Christmas dinner on 25 Dec, $60 per adult, $30 per child. They want a Spanish-speaking guide. Or paste the client's WhatsApp message and ask for a trip."></textarea>
         <button type="button" class="btn btn--gold" data-ai-go>Ask AI</button>
         <div class="ai__out" data-ai-out></div>
       </div>
@@ -360,7 +360,7 @@
     $("[data-ai-go]").addEventListener("click", async () => {
       const ta = $<HTMLTextAreaElement>("[data-ai]"), b = $<HTMLButtonElement>("[data-ai-go]"), out = $("[data-ai-out]");
       if (ta.value.trim().length < 3) { out.innerHTML = `<p class="warn">Write what you want to change.</p>`; return; }
-      b.disabled = true; out.innerHTML = `<p class="hint">Asking the AI… (10–30 seconds)</p>`;
+      b.disabled = true; out.innerHTML = `<p class="hint">Asking the AI… (can take up to a minute)</p>`;
       try {
         const r = await api("/api/team/ai", { method: "POST", json: { draft: D, instruction: ta.value } });
         undo = JSON.parse(JSON.stringify(D));

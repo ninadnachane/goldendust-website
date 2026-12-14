@@ -13,5 +13,5 @@ CREATE TABLE IF NOT EXISTS proposals (
   data TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS proposals_ref ON proposals (ref);
--- One row per Gemini request from /team (for the hourly cap).
-CREATE TABLE IF NOT EXISTS ai_calls (id INTEGER PRIMARY KEY AUTOINCREMENT, at INTEGER NOT NULL, ok INTEGER NOT NULL DEFAULT 1);
+-- One row per Gemini request from /team: for the hourly cap and to see what it costs (tokens in/out, incl. thinking).
+CREATE TABLE IF NOT EXISTS ai_calls (id INTEGER PRIMARY KEY AUTOINCREMENT, at INTEGER NOT NULL, model TEXT, tokens_in INTEGER, tokens_out INTEGER);
