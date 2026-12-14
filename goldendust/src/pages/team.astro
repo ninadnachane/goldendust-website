@@ -1,6 +1,6 @@
 ---
-// Staff proposals: build a client itinerary from the live planner rates, add what the planner can't do
-// (camps, places, rates and costs typed in by staff, or via "Ask AI"), save versions and open the PDF.
+// Staff proposals: build a client itinerary in four simple steps from the live planner rates, ask the AI for what the
+// planner can't do (or add it by hand), save versions and open the PDF.
 // Protected by the Worker (staff password, see worker/team.ts). No rates are baked into this page.
 ---
 <!doctype html>
@@ -9,46 +9,68 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Team proposals | Golden Dust Safaris</title>
+  <title>Proposals | Golden Dust Safaris</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet" />
 </head>
 <body>
   <header class="top">
-    <div class="top__brand"><img src="/images/logo-header.webp" alt="" width="104" height="51" /><span>Team proposals</span></div>
-    <label class="top__by">Prepared by <input type="text" data-by placeholder="Your name" maxlength="60" /></label>
-    <div class="top__right"><button type="button" class="btn sm" data-list>All proposals</button> <button type="button" class="btn sm btn--gold" data-new>New proposal</button> <button type="button" class="linkbtn" data-logout>Sign out</button></div>
+    <a class="top__brand" href="/team"><img src="/images/logo-header.webp" alt="Golden Dust Safaris" width="90" height="44" /><span>Proposals</span></a>
+    <nav class="top__nav">
+      <button type="button" class="btn sm" data-list>Saved</button>
+      <button type="button" class="btn sm btn--gold" data-new>+ New</button>
+      <button type="button" class="linkbtn" data-logout>Sign out</button>
+    </nav>
   </header>
 
-  <section class="list" data-listpane hidden>
-    <div class="list__bar"><h2>Saved proposals</h2><input type="search" data-q placeholder="Search client or ref" aria-label="Search" /></div>
-    <div class="tbl"><table><thead><tr><th>Ref</th><th>Client</th><th>Version</th><th>Saved</th><th>By</th><th>Total</th></tr></thead><tbody data-rows></tbody></table></div>
+  <section class="page" data-listpane hidden>
+    <h1>Saved proposals</h1>
+    <input type="search" class="search" data-q placeholder="Search by client or GDP number" aria-label="Search" />
+    <div class="cards" data-rows></div>
   </section>
 
-  <div class="wrap" data-editor>
-    <main class="ed" data-form><p class="hint">Loading…</p></main>
-    <aside class="side">
-      <div class="card">
-        <p class="side__ref" data-ref>New proposal (not saved)</p>
-        <p class="tot" data-total>–</p>
-        <p class="pp" data-pp></p>
-        <table class="brk" data-brk></table>
-        <ul class="probs" data-probs></ul>
-        <div class="side__btns">
-          <button type="button" class="btn btn--gold" data-save>Save as new version</button>
-          <a class="btn" data-pdf aria-disabled="true" target="_blank" rel="noopener">Open PDF</a>
-        </div>
-        <p class="hint sm" data-savemsg>Prices use the live admin rates; admin fee and margin come from Costs &amp; rules. A saved version keeps the rates it was priced with.</p>
-        <div class="versions" data-versions></div>
+  <div class="page" data-editor>
+    <p class="status" data-ref>New proposal</p>
+    <div data-versions></div>
+    <div data-form><p class="hint">Loading…</p></div>
+
+    <section class="step">
+      <h2><span class="num">4</span> Anything the planner can't do?</h2>
+      <p class="hint">Write it in your own words and the AI changes the trip. Always give the prices: the AI never makes them up.</p>
+      <div class="chips" data-examples>
+        <button type="button" class="chip" data-ex="Use [camp name] in [area] for [number] nights, $[price] per person sharing, child $[price].">Camp not listed</button>
+        <button type="button" class="chip" data-ex="[Camp] has no rate for these dates. Use $[price] per person sharing, child $[price].">Camp has no rate</button>
+        <button type="button" class="chip" data-ex="Add a flight from [place] to [place], $[price] per person.">Flight</button>
+        <button type="button" class="chip" data-ex="Add a holiday supplement at [camp] on [dates], $[price] per person per night.">Holiday supplement</button>
+        <button type="button" class="chip" data-ex="Add a Christmas dinner on 25 December, $[price] per adult, $[price] per child.">Christmas dinner</button>
+        <button type="button" class="chip" data-ex="They want a Spanish-speaking guide.">Spanish guide</button>
+        <button type="button" class="chip" data-ex="Build the trip from this client message:&#10;">From a client message</button>
       </div>
-      <div class="card ai">
-        <h3>Ask AI to change the trip</h3>
-        <p class="hint sm">For what the planner can't do: a camp that isn't listed, a rate for dates the camp has no rate for, Zanzibar, flights, supplements, a special dinner, a different text. Give every price yourself: the AI never makes up prices.</p>
-        <textarea data-ai rows="5" placeholder="e.g. Replace the 2 Serengeti nights with Lemala Ewanjan, $520 pp sharing, child $260. Add a Christmas dinner on 25 Dec, $60 per adult, $30 per child. They want a Spanish-speaking guide. Or paste the client's WhatsApp message and ask for a trip."></textarea>
-        <button type="button" class="btn btn--gold" data-ai-go>Ask AI</button>
-        <div class="ai__out" data-ai-out></div>
-      </div>
-    </aside>
+      <textarea data-ai rows="4" placeholder="Replace the Serengeti camp with Lemala Ewanjan, $520 per person sharing, child $260."></textarea>
+      <button type="button" class="btn btn--gold wide" data-ai-go>Change the trip</button>
+      <div class="ai__out" data-ai-out></div>
+    </section>
+
+    <div data-more></div>
+
+    <section class="step" data-checkbox hidden>
+      <h2>Before the price is ready</h2>
+      <ul class="probs" data-probs></ul>
+    </section>
+
+    <section class="step">
+      <h2>Price</h2>
+      <table class="brk" data-brk></table>
+      <p class="hint sm" data-savemsg>Prices come from the admin rates. Admin fee and margin are added automatically. Each save is a new version; older versions stay.</p>
+    </section>
+  </div>
+
+  <div class="bar" data-bar>
+    <div class="bar__price"><b data-total>–</b><span data-pp>Fill in the steps to see the price</span></div>
+    <div class="bar__btns">
+      <button type="button" class="btn btn--gold" data-save>Save</button>
+      <a class="btn" data-pdf aria-disabled="true" target="_blank" rel="noopener">PDF</a>
+    </div>
   </div>
 
   <script>
@@ -62,7 +84,6 @@
     type Opts = {
       version: number | null;
       settings: { childMinAge: number; childMaxAge: number };
-      areas: { id: string; name: string }[];
       areasAll: { id: string; name: string; side: string; feeZoneId: string }[];
       lodges: { id: string; name: string; areaId: string; category: string; open: { from: string; to: string }[] }[];
       addons: { id: string; name: string; per: string }[];
@@ -73,16 +94,18 @@
     const esc = (s: unknown) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
     const usd = (n: number) => "$" + Math.round(n).toLocaleString("en-US");
     const addDays = (iso: string, d: number) => { const x = new Date(iso + "T00:00:00Z"); x.setUTCDate(x.getUTCDate() + d); return x.toISOString().slice(0, 10); };
+    const day = (iso: string) => new Date(iso + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
     const LANGS: [string, string][] = [["en", "English"], ["nl", "Dutch"], ["de", "German"], ["fr", "French"], ["it", "Italian"], ["es", "Spanish"]];
-    const GROUPS: [string, string][] = [["accommodation", "Accommodation / supplement"], ["transport", "Transport / flight / transfer"], ["meals", "Meal"], ["park", "Park or conservation fee"], ["extras", "Optional activity (add-on)"]];
-    const PERS: [string, string][] = [["person", "per person"], ["vehicle", "per vehicle"], ["booking", "per booking"]];
-    const SIDES: [string, string][] = [["east", "By road, east (Arusha side, e.g. Lake Natron, Eyasi)"], ["nca", "By road, Ngorongoro area"], ["west", "By road, Serengeti"], ["away", "Fly-in, off the safari route (e.g. Zanzibar): no vehicle or guide there"]];
+    const GROUPS: [string, string][] = [["accommodation", "Stay or supplement"], ["transport", "Flight or transfer"], ["meals", "Meal"], ["park", "Park fee"], ["extras", "Optional activity"]];
+    const PERS: [string, string][] = [["person", "per person"], ["vehicle", "per vehicle"], ["booking", "for the group"]];
+    const SIDES: [string, string][] = [["east", "By road, Arusha side (e.g. Lake Natron)"], ["nca", "By road, Ngorongoro area"], ["west", "By road, Serengeti"], ["away", "By plane (e.g. Zanzibar): no safari car there"]];
 
     let O: Opts;
     let D: Draft;
     let cur: { id: number | null; ref: string | null; version: number | null } = { id: null, ref: null, version: null };
     let dirty = false;
     let undo: Draft | null = null;
+    const openBoxes = new Set<string>(); // which fold-outs are open (kept across re-renders)
 
     const blank = (): Draft => ({ client: "", lang: "en", trip: { startDate: "", adults: 2, childAges: [], totalNights: 1, stops: [], addons: [], extraLines: [] }, customAreas: [], customLodges: [], letter: [], notes: [], lastDay: { title: "", text: "" } });
     const zeroRate = (): Rate => ({ single: 0, double: 0, triple: 0, child: 0 });
@@ -94,164 +117,190 @@
       return d;
     };
 
-    // ---- helpers for the form
-    const allAreas = () => [...O.areasAll.map((a) => ({ id: a.id, name: a.name })), ...D.customAreas.map((a) => ({ id: a.id, name: `${a.name} (added)` }))];
-    const areaName = (id: string) => allAreas().find((a) => a.id === id)?.name ?? id;
+    // ---- helpers
+    const allAreas = () => [...O.areasAll.map((a) => ({ id: a.id, name: a.name })), ...D.customAreas.filter((a) => a.name).map((a) => ({ id: a.id, name: a.name }))];
+    const areaName = (id: string) => allAreas().find((a) => a.id === id)?.name ?? "";
     const lodgesIn = (areaId: string) => [
       ...O.lodges.filter((l) => l.areaId === areaId).map((l) => ({ id: l.id, name: l.name, category: l.category, open: l.open, custom: false })),
-      ...D.customLodges.filter((l) => l.areaId === areaId).map((l) => ({ id: l.id, name: l.name, category: l.category, open: [{ from: "01-01", to: "12-31" }], custom: true })),
+      ...D.customLodges.filter((l) => l.areaId === areaId && l.name).map((l) => ({ id: l.id, name: l.name, category: l.category, open: [{ from: "01-01", to: "12-31" }], custom: true })),
     ];
-    const stopDates = (i: number) => {
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(D.trip.startDate)) return [];
-      const before = 1 + D.trip.stops.slice(0, i).reduce((a, s) => a + s.nights, 0);
-      return Array.from({ length: D.trip.stops[i].nights }, (_, k) => addDays(D.trip.startDate, before + k));
-    };
+    const catName = (c: string) => CATEGORIES.find((x) => x.id === c)?.name ?? c;
+    const firstNight = (i: number) => 1 + D.trip.stops.slice(0, i).reduce((a, s) => a + s.nights, 0);
+    const stopDates = (i: number) => (/^\d{4}-\d{2}-\d{2}$/.test(D.trip.startDate) ? Array.from({ length: D.trip.stops[i].nights }, (_, k) => addDays(D.trip.startDate, firstNight(i) + k)) : []);
     const missingRate = (open: { from: string; to: string }[], dates: string[]) => dates.some((d) => !open.some((r) => inRange(d.slice(5), r)));
     const sel = (opts: [string, string][], v: string, attrs: string) => `<select ${attrs}>${opts.map(([k, n]) => `<option value="${esc(k)}"${k === v ? " selected" : ""}>${esc(n)}</option>`).join("")}</select>`;
-    const rateInputs = (base: string, r: Rate) => `<div class="rates">
-        <label>Per person sharing (double) $<input type="number" min="0" step="1" data-k="${base}.double" data-t="num" value="${r.double || ""}"></label>
-        <label>Single room $<input type="number" min="0" step="1" data-k="${base}.single" data-t="num" value="${r.single || ""}"></label>
-        <label>Per person in a triple $<input type="number" min="0" step="1" data-k="${base}.triple" data-t="num" value="${r.triple || ""}"></label>
-        <label>Per child $<input type="number" min="0" step="1" data-k="${base}.child" data-t="num" value="${r.child || ""}"></label></div>`;
+    const stepper = (path: string, v: number, label: string, min = 1) => `<div class="stepper" role="group" aria-label="${esc(label)}"><button type="button" data-inc="${path}" data-d="-1" data-min="${min}" aria-label="Fewer">−</button><span>${v}</span><button type="button" data-inc="${path}" data-d="1" data-min="${min}" aria-label="More">+</button></div>`;
+    const money = (path: string, v: number, label: string) => `<label class="money">${esc(label)}<span><i>$</i><input type="number" inputmode="decimal" min="0" step="1" data-k="${path}" data-t="num" value="${v || ""}"></span></label>`;
+    const rateInputs = (base: string, r: Rate) => `<div class="rates">${money(`${base}.double`, r.double, "Per person sharing")}${money(`${base}.child`, r.child, "Per child")}${money(`${base}.single`, r.single, "Single room")}${money(`${base}.triple`, r.triple, "Per person, room of 3")}</div>
+      <p class="hint sm">US dollars per night, full board, from the camp's rate sheet. "Per person sharing" is needed; the rest only if you have it.</p>`;
+    const fold = (id: string, title: string, sub: string, body: string) => `<details class="fold" data-fold="${id}"${openBoxes.has(id) ? " open" : ""}><summary><b>${esc(title)}</b><span>${esc(sub)}</span></summary><div class="fold__in">${body}</div></details>`;
     const bandsTxt = (b?: { from: number; to: number; pct?: number }[]) => (b || []).map((x) => `${x.from}-${x.to}${x.pct != null ? `: ${x.pct}%` : ""}`).join(", ");
     const parseBands = (txt: string) => txt.split(/[,;]/).map((p) => p.trim().match(/^(\d{1,2})\s*[-–]\s*(\d{1,2})\s*(?::\s*(\d+(?:\.\d+)?)\s*%?)?$/)).filter(Boolean).map((m) => ({ from: +m![1], to: +m![2], ...(m![3] != null ? { pct: +m![3] } : {}) }));
 
     function renderForm() {
       const t = D.trip;
       t.totalNights = 1 + t.stops.reduce((a, s) => a + (s.nights || 0), 0);
+      const dated = /^\d{4}-\d{2}-\d{2}$/.test(t.startDate);
+
+      // step 1
+      const kids = t.childAges.map((a, i) => `<span class="pill">Child, ${a} <button type="button" data-rmkid="${i}" aria-label="Remove child">✕</button></span>`).join("");
+      const step1 = `<section class="step"><h2><span class="num">1</span> Who's travelling</h2>
+        <div class="grid">
+          <label>Client name <input type="text" data-k="client" data-t="str" value="${esc(D.client)}" placeholder="Anna Rossi" autocomplete="off"></label>
+          <label>Arrival in Arusha <input type="date" data-k="trip.startDate" data-t="str" data-re value="${esc(t.startDate)}"></label>
+          <label>Adults ${stepper("trip.adults", t.adults, "Adults")}</label>
+          <label>PDF language ${sel(LANGS, D.lang, `data-k="lang" data-t="str"`)}</label>
+        </div>
+        <div class="kids">${kids}<label class="addkid">${sel([["", "+ Add a child"], ...Array.from({ length: 18 }, (_, a) => [String(a), `Age ${a}`] as [string, string])], "", `data-addkid aria-label="Add a child"`)}</label></div>
+        <label class="by">Your name <input type="text" data-by placeholder="Shown on the saved versions" maxlength="60"></label></section>`;
+
+      // step 2
       const stops = t.stops.map((s, i) => {
         const dates = stopDates(i);
         const camps = lodgesIn(s.areaId);
         const lodge = camps.find((c) => c.id === s.lodgeId);
         const noRate = !!lodge && !lodge.custom && missingRate(lodge.open, dates);
-        const when = dates.length ? `${dates[0]}${dates.length > 1 ? ` – ${dates[dates.length - 1]}` : ""} (nights ${dates.length ? 1 + t.stops.slice(0, i).reduce((a, x) => a + x.nights, 0) + 1 : ""}${dates.length > 1 ? "–" + (t.stops.slice(0, i + 1).reduce((a, x) => a + x.nights, 0) + 1) : ""})` : "";
+        const when = dates.length ? `${day(dates[0])}${dates.length > 1 ? ` – ${day(dates[dates.length - 1])}` : ""}` : `Stop ${i + 1}`;
         return `<div class="stop">
-          <div class="stop__top"><b>${i + 1}</b>
-            <label>Area ${sel([["", "Choose…"], ...allAreas().map((a) => [a.id, a.name] as [string, string])], s.areaId, `data-k="trip.stops.${i}.areaId" data-t="str" data-re`)}</label>
-            <label>Nights <input type="number" min="1" max="30" data-k="trip.stops.${i}.nights" data-t="int" data-re value="${s.nights}"></label>
-            <label class="grow">Camp ${sel([["", camps.length ? "Choose…" : "No camps here yet: add one below"], ...camps.map((c) => [c.id, `${c.name} · ${CATEGORIES.find((x) => x.id === c.category)?.name ?? c.category}${c.custom ? " (added)" : missingRate(c.open, dates) ? " · no rate on these dates" : ""}`] as [string, string])], s.lodgeId, `data-k="trip.stops.${i}.lodgeId" data-t="str" data-re`)}</label>
-            <span class="mv"><button type="button" data-up="${i}" title="Move up">↑</button><button type="button" data-down="${i}" title="Move down">↓</button></span>
-            <button type="button" class="del" data-rmstop="${i}" title="Remove stop">✕</button>
+          <div class="stop__top"><b>${esc(when)}</b>
+            <span class="icons"><button type="button" data-up="${i}" aria-label="Move up"${i ? "" : " hidden"}>↑</button><button type="button" data-down="${i}" aria-label="Move down"${i < t.stops.length - 1 ? "" : " hidden"}>↓</button><button type="button" data-rmstop="${i}" aria-label="Remove">✕</button></span></div>
+          <div class="stop__row">
+            <label class="grow">Where ${sel([["", "Choose an area"], ...allAreas().map((a) => [a.id, a.name] as [string, string])], s.areaId, `data-k="trip.stops.${i}.areaId" data-t="str" data-re`)}</label>
+            <label>Nights ${stepper(`trip.stops.${i}.nights`, s.nights, "Nights")}</label>
           </div>
-          <p class="hint sm">${esc(when)}</p>
-          ${noRate && !s.rate ? `<p class="warn">This camp has no admin rate for these dates. <button type="button" class="linkbtn" data-addrate="${i}">Enter the camp's rate</button></p>` : ""}
-          ${s.rate ? `<div class="sub"><p class="sub__h">Rate typed in for this stop (USD per night, full board) <button type="button" class="linkbtn" data-rmrate="${i}">use the admin rate</button></p>${rateInputs(`trip.stops.${i}.rate`, s.rate)}</div>` : !noRate && lodge && !lodge.custom ? `<p class="hint sm"><button type="button" class="linkbtn" data-addrate="${i}">Enter a different rate for this stop</button></p>` : ""}
-          <label class="full">Day text on the PDF (optional, replaces the standard line) <textarea rows="2" data-k="trip.stops.${i}.text" data-t="str">${esc(s.text || "")}</textarea></label>
+          ${s.areaId ? `<label>Stay at ${sel([["", camps.length ? "Choose a camp" : "No camps here yet"], ...camps.map((c) => [c.id, `${c.name} · ${catName(c.category)}${!c.custom && missingRate(c.open, dates) ? " · no rate on these dates" : ""}`] as [string, string])], s.lodgeId, `data-k="trip.stops.${i}.lodgeId" data-t="str" data-re`)}</label>` : ""}
+          ${noRate && !s.rate ? `<p class="warn">This camp has no rate for these dates in admin. <button type="button" class="linkbtn" data-addrate="${i}">Type in its rate</button></p>` : ""}
+          ${s.rate ? `<div class="sub"><p class="sub__h">Rate for this stop <button type="button" class="linkbtn" data-rmrate="${i}">${noRate ? "Remove" : "Use the admin rate"}</button></p>${rateInputs(`trip.stops.${i}.rate`, s.rate)}</div>` : ""}
         </div>`;
       }).join("");
+      const end = dated ? addDays(t.startDate, t.totalNights) : "";
+      const step2 = `<section class="step"><h2><span class="num">2</span> Where they stay</h2>
+        <div class="fixed">${dated ? `${esc(day(t.startDate))} · ` : ""}Arrive in Arusha, rest day</div>
+        ${stops}
+        <button type="button" class="btn wide" data-addstop>+ Add a stop</button>
+        <div class="fixed">${dated ? `${esc(day(end))} · ` : ""}${D.lastDay.title ? esc(D.lastDay.title) : "Back to Arusha, flight home"}</div>
+        <p class="hint sm">${t.totalNights} night${t.totalNights === 1 ? "" : "s"} in total.</p></section>`;
+
+      // step 3
+      const step3 = `<section class="step"><h2><span class="num">3</span> Extras</h2>
+        <div class="chips">${O.addons.map((a) => `<label class="chip chip--tick"><input type="checkbox" data-addon="${esc(a.id)}"${t.addons.includes(a.id) ? " checked" : ""}> ${esc(a.name)}</label>`).join("") || `<span class="hint">None set up in admin.</span>`}</div>
+        <p class="hint sm">A night on the Ngorongoro crater rim always includes the crater drive.</p></section>`;
+      $("[data-form]").innerHTML = step1 + step2 + step3;
+      const by = $<HTMLInputElement>("[data-by]");
+      try { by.value = localStorage.getItem("gd_team_by") || ""; } catch {}
+
+      // fold-outs below the AI box
+      const dayTexts = t.stops.map((s, i) => `<label>${esc(areaName(s.areaId) || `Stop ${i + 1}`)}<textarea rows="2" data-k="trip.stops.${i}.text" data-t="str" placeholder="Leave empty for the standard text">${esc(s.text || "")}</textarea></label>`).join("");
+      const words = `<div class="col">
+          <label>Postcard from Joshua, first paragraph<textarea rows="3" data-k="letter.0" data-t="str" placeholder="Leave empty for the standard text">${esc(D.letter[0] || "")}</textarea></label>
+          <label>Postcard, second paragraph<textarea rows="2" data-k="letter.1" data-t="str">${esc(D.letter[1] || "")}</textarea></label>
+          ${dayTexts}
+          <label>Last day heading<input type="text" data-k="lastDay.title" data-t="str" data-re value="${esc(D.lastDay.title)}" placeholder="Back to Arusha"></label>
+          <label>Last day text<textarea rows="2" data-k="lastDay.text" data-t="str">${esc(D.lastDay.text)}</textarea></label>
+          <label>Extra notes on the price page, one per line<textarea rows="3" data-k="notes" data-t="lines">${esc(D.notes.join("\n"))}</textarea></label></div>`;
 
       const camps = D.customLodges.map((l, i) => `<div class="stop">
-          <div class="stop__top"><label class="grow">Name <input type="text" data-k="customLodges.${i}.name" data-t="str" data-re value="${esc(l.name)}"></label>
-            <label>Area ${sel([["", "Choose…"], ...allAreas().map((a) => [a.id, a.name] as [string, string])], l.areaId, `data-k="customLodges.${i}.areaId" data-t="str" data-re`)}</label>
-            <label>Style ${sel(CATEGORIES.map((c) => [c.id, c.name] as [string, string]), l.category, `data-k="customLodges.${i}.category" data-t="str"`)}</label>
-            <button type="button" class="del" data-rmcamp="${i}" title="Remove camp">✕</button></div>
-          ${rateInputs(`customLodges.${i}.rate`, l.rate)}
-          <div class="row2">
-            <label>Child ages and % of the double rate <input type="text" data-k="customLodges.${i}.childBands" data-t="bands" value="${esc(bandsTxt(l.childBands))}" placeholder="e.g. 5-12: 50%, 13-15: 75%"></label>
-            <label class="chk"><input type="checkbox" data-k="customLodges.${i}.insidePark" data-t="bool"${l.insidePark ? " checked" : ""}> Inside the park (concession fee per night)</label>
-            <label>Park fees for this camp ${sel([["", "Same as its area"], ...O.feeZones.map((z) => [z.id, z.name] as [string, string])], l.feeZoneId || "", `data-k="customLodges.${i}.feeZoneId" data-t="str"`)}</label>
-          </div>
-          <p class="hint sm">Leave child ages empty to use the "Per child" rate for every child aged ${O.settings.childMinAge}–${O.settings.childMaxAge}. Children outside the ages you list pay the adult rate.</p>
-          <label class="full">One line about the camp for the PDF <textarea rows="2" data-k="customLodges.${i}.description" data-t="str">${esc(l.description)}</textarea></label>
-          <div class="pics">${l.images.map((im, j) => `<span class="pic"><img src="/media/${esc(im)}" alt=""><button type="button" data-rmpic="${i}:${j}" title="Remove photo">✕</button>${j ? `<button type="button" class="pic__main" data-mainpic="${i}:${j}">Make main</button>` : `<em>Main</em>`}</span>`).join("")}
-            <label class="btn sm">Add photos<input type="file" accept="image/*" multiple data-pics="${i}" hidden></label><span class="hint sm" data-picmsg="${i}"></span></div>
-        </div>`).join("");
-
-      const places = D.customAreas.map((a, i) => `<div class="stop">
-          <div class="stop__top"><label class="grow">Name <input type="text" data-k="customAreas.${i}.name" data-t="str" data-re value="${esc(a.name)}"></label>
-            <label>Park fees ${sel([["", "None"], ...O.feeZones.map((z) => [z.id, z.name] as [string, string])], a.feeZoneId, `data-k="customAreas.${i}.feeZoneId" data-t="str"`)}</label>
-            <label>Where ${sel(SIDES, a.side, `data-k="customAreas.${i}.side" data-t="str"`)}</label>
-            <button type="button" class="del" data-rmplace="${i}" title="Remove place">✕</button></div>
-          <label class="full">Day text for the PDF <textarea rows="2" data-k="customAreas.${i}.blurb" data-t="str">${esc(a.blurb)}</textarea></label>
-        </div>`).join("");
-
-      const extras = t.extraLines.map((x, i) => `<div class="xrow">
-          <input type="text" data-k="trip.extraLines.${i}.label" data-t="str" value="${esc(x.label)}" placeholder="What (shown in the price breakdown)" aria-label="What">
-          ${sel(GROUPS, x.group, `data-k="trip.extraLines.${i}.group" data-t="str" aria-label="Type"`)}
-          ${sel(PERS, x.per, `data-k="trip.extraLines.${i}.per" data-t="str" data-re aria-label="Per"`)}
-          <label>${x.per === "person" ? "Adult" : "Price"} $<input type="number" min="0" data-k="trip.extraLines.${i}.price" data-t="num" value="${x.price || ""}"></label>
-          ${x.per === "person" ? `<label>Child $<input type="number" min="0" data-k="trip.extraLines.${i}.childPrice" data-t="num" value="${x.childPrice || ""}"></label>` : ""}
-          <label>× <input type="number" min="1" max="60" class="xs" data-k="trip.extraLines.${i}.times" data-t="int" value="${x.times || 1}" title="How many times (e.g. nights)"></label>
-          <button type="button" class="del" data-rmx="${i}" title="Remove">✕</button></div>`).join("");
-
-      $("[data-form]").innerHTML = `
-        <section><h2>Client and trip</h2>
+          <div class="stop__top"><b>${esc(l.name || "New camp")}</b><span class="icons"><button type="button" data-rmcamp="${i}" aria-label="Remove camp">✕</button></span></div>
           <div class="grid">
-            <label>Client name <input type="text" data-k="client" data-t="str" value="${esc(D.client)}" placeholder="As on the proposal"></label>
-            <label>Language of the PDF ${sel(LANGS, D.lang, `data-k="lang" data-t="str"`)}</label>
-            <label>Arrival in Arusha <input type="date" data-k="trip.startDate" data-t="str" data-re value="${esc(t.startDate)}"></label>
-            <label>Adults <input type="number" min="1" max="60" data-k="trip.adults" data-t="int" value="${t.adults}"></label>
-            <label>Children's ages <input type="text" data-k="trip.childAges" data-t="ages" value="${esc(t.childAges.join(", "))}" placeholder="e.g. 8, 13"></label>
+            <label>Name <input type="text" data-k="customLodges.${i}.name" data-t="str" data-re value="${esc(l.name)}"></label>
+            <label>Area ${sel([["", "Choose an area"], ...allAreas().map((a) => [a.id, a.name] as [string, string])], l.areaId, `data-k="customLodges.${i}.areaId" data-t="str" data-re`)}</label>
+            <label>Style ${sel(CATEGORIES.filter((c) => c.id !== "budget").map((c) => [c.id, c.name] as [string, string]), l.category, `data-k="customLodges.${i}.category" data-t="str"`)}</label>
           </div>
-          <p class="hint sm">Night 1 is the arrival night in Arusha (fixed rate). Total: <b>${t.totalNights} night${t.totalNights === 1 ? "" : "s"}</b>${t.startDate ? `, back in Arusha on ${addDays(t.startDate, t.totalNights)}` : ""}.</p>
-        </section>
-        <section><h2>Route, after the Arusha night</h2>${stops || `<p class="hint">No stops yet.</p>`}<button type="button" class="btn sm" data-addstop>+ Add a stop</button></section>
-        <section><h2>Add-ons from admin</h2><div class="chips">${O.addons.map((a) => `<label class="chk"><input type="checkbox" data-addon="${esc(a.id)}"${t.addons.includes(a.id) ? " checked" : ""}> ${esc(a.name)}</label>`).join("") || `<span class="hint">None set up.</span>`}</div>
-          <p class="hint sm">A night on the Ngorongoro rim always includes the crater drive.</p></section>
-        <section><h2>Camps not in admin</h2><p class="hint sm">For a camp that isn't in the planner. Type the camp's rates from its rate sheet (USD per night, full board). Admin fee and margin are added automatically.</p>${camps}<button type="button" class="btn sm" data-addcamp>+ Add a camp</button></section>
-        <section><h2>Places not in admin</h2><p class="hint sm">For somewhere the planner doesn't go (e.g. Zanzibar, Lake Natron). Add the place here, then add a camp in it and a stop. For a fly-in place, add the flight as an extra cost.</p>${places}<button type="button" class="btn sm" data-addplace>+ Add a place</button></section>
-        <section><h2>Extra costs</h2><p class="hint sm">Flights, holiday supplements, a Christmas dinner… The type decides the fees: park fees get the margin but no admin fee, optional activities get the add-on fee only, everything else gets admin fee and margin (as in admin).</p>${extras}<button type="button" class="btn sm" data-addx>+ Add a cost</button></section>
-        <section><h2>Words on the PDF</h2>
-          <label class="full">Postcard from Joshua (optional; one paragraph per box, empty = standard text)
-            <textarea rows="3" data-k="letter.0" data-t="str">${esc(D.letter[0] || "")}</textarea><textarea rows="3" data-k="letter.1" data-t="str">${esc(D.letter[1] || "")}</textarea></label>
-          <div class="row2"><label>Last day heading (optional, replaces "Back to Arusha") <input type="text" data-k="lastDay.title" data-t="str" value="${esc(D.lastDay?.title || "")}" placeholder="e.g. Fly home from Zanzibar"></label></div>
-          <label class="full">Last day text <textarea rows="2" data-k="lastDay.text" data-t="str">${esc(D.lastDay?.text || "")}</textarea></label>
-          <label class="full">Extra notes on the price page (one per line) <textarea rows="3" data-k="notes" data-t="lines">${esc(D.notes.join("\n"))}</textarea></label>
-        </section>`;
+          ${rateInputs(`customLodges.${i}.rate`, l.rate)}
+          <label class="chk"><input type="checkbox" data-k="customLodges.${i}.insidePark" data-t="bool"${l.insidePark ? " checked" : ""}> Inside the national park</label>
+          <label>Child rule from the rate sheet (optional) <input type="text" data-k="customLodges.${i}.childBands" data-t="bands" value="${esc(bandsTxt(l.childBands))}" placeholder="5-12: 50%, 13-15: 75%"></label>
+          <label>One line about the camp<textarea rows="2" data-k="customLodges.${i}.description" data-t="str">${esc(l.description)}</textarea></label>
+          <div class="pics">${l.images.map((im, j) => `<span class="pic"><img src="/media/${esc(im)}" alt=""><button type="button" data-rmpic="${i}:${j}" aria-label="Remove photo">✕</button>${j ? `<button type="button" class="pic__main" data-mainpic="${i}:${j}">Main photo</button>` : `<em>Main photo</em>`}</span>`).join("")}
+            <label class="btn sm">+ Photos<input type="file" accept="image/*" multiple data-pics="${i}" hidden></label><span class="hint sm" data-picmsg="${i}"></span></div>
+          <p class="hint sm">Without photos the camp isn't shown on the PDF's camps page.</p>
+        </div>`).join("");
+      const places = D.customAreas.map((a, i) => `<div class="stop">
+          <div class="stop__top"><b>${esc(a.name || "New place")}</b><span class="icons"><button type="button" data-rmplace="${i}" aria-label="Remove place">✕</button></span></div>
+          <div class="grid">
+            <label>Name <input type="text" data-k="customAreas.${i}.name" data-t="str" data-re value="${esc(a.name)}"></label>
+            <label>How they get there ${sel(SIDES, a.side, `data-k="customAreas.${i}.side" data-t="str"`)}</label>
+            <label>Park fees ${sel([["", "None"], ...O.feeZones.map((z) => [z.id, z.name] as [string, string])], a.feeZoneId, `data-k="customAreas.${i}.feeZoneId" data-t="str"`)}</label>
+          </div>
+          <label>Day text for the PDF<textarea rows="2" data-k="customAreas.${i}.blurb" data-t="str">${esc(a.blurb)}</textarea></label>
+        </div>`).join("");
+      const extras = t.extraLines.map((x, i) => `<div class="stop">
+          <div class="stop__top"><b>${esc(x.label || "New cost")}</b><span class="icons"><button type="button" data-rmx="${i}" aria-label="Remove">✕</button></span></div>
+          <div class="grid">
+            <label>What <input type="text" data-k="trip.extraLines.${i}.label" data-t="str" value="${esc(x.label)}" placeholder="Flight Seronera to Arusha"></label>
+            <label>Type ${sel(GROUPS, x.group, `data-k="trip.extraLines.${i}.group" data-t="str"`)}</label>
+            <label>Charged ${sel(PERS, x.per, `data-k="trip.extraLines.${i}.per" data-t="str" data-re`)}</label>
+          </div>
+          <div class="rates">${money(`trip.extraLines.${i}.price`, x.price, x.per === "person" ? "Per adult" : "Price")}${x.per === "person" ? money(`trip.extraLines.${i}.childPrice`, x.childPrice, "Per child") : ""}<label>Times (e.g. nights) ${stepper(`trip.extraLines.${i}.times`, x.times || 1, "Times")}</label></div>
+        </div>`).join("");
+      const byHand = `<p class="hint">Usually easier with the AI box above. Everything the AI adds shows up here too, so you can check it.</p>
+          <h3>Camps not in admin</h3>${camps}<button type="button" class="btn sm" data-addcamp>+ Add a camp</button>
+          <h3>Places not in admin</h3><p class="hint sm">Add the place, then a camp in it, then a stop in step 2.</p>${places}<button type="button" class="btn sm" data-addplace>+ Add a place</button>
+          <h3>Extra costs</h3><p class="hint sm">Admin fee and margin are added the same way as in admin.</p>${extras}<button type="button" class="btn sm" data-addx>+ Add a cost</button>`;
+      const nCustom = D.customLodges.length + D.customAreas.length + t.extraLines.length;
+      $("[data-more]").innerHTML = fold("words", "Text on the PDF", "Optional: postcard, day texts, notes", words)
+        + fold("hand", "Add by hand", nCustom ? `${nCustom} item${nCustom > 1 ? "s" : ""} added` : "Camps, places and costs not in admin", byHand);
     }
 
     // ---- edits
     function setPath(path: string, v: unknown) {
       const ks = path.split(".");
       let o: any = D;
-      for (const k of ks.slice(0, -1)) { if (o[k] == null) o[k] = /^\d+$/.test(k) ? {} : {}; o = o[k]; }
+      for (const k of ks.slice(0, -1)) { if (o[k] == null) o[k] = {}; o = o[k]; }
       o[ks[ks.length - 1]] = v;
     }
+    const getPath = (path: string) => path.split(".").reduce((o: any, k) => o?.[k], D);
     function value(el: HTMLInputElement) {
       const t = el.dataset.t;
       if (t === "num") return Math.max(0, Number(el.value) || 0);
-      if (t === "int") return Math.max(1, Math.round(Number(el.value) || 1));
       if (t === "bool") return el.checked;
-      if (t === "ages") return el.value.split(/[,;\s]+/).filter(Boolean).map(Number).filter((n) => n >= 0 && n <= 17);
       if (t === "lines") return el.value.split("\n").map((x) => x.trim()).filter(Boolean);
       if (t === "bands") return parseBands(el.value);
       return el.value;
     }
-    const changed = (re = false) => { dirty = true; if (re) renderForm(); schedulePrice(); };
-    const form = () => $("[data-form]");
+    const changed = (re = false) => { dirty = true; if (re) renderForm(); schedulePrice(); showSaved(); };
+    const inEditor = (el: Element) => $("[data-editor]").contains(el);
     document.addEventListener("input", (e) => {
       const el = e.target as HTMLInputElement;
-      if (!el.dataset?.k || !form().contains(el)) return;
+      if (!el.dataset?.k || !inEditor(el)) return;
       setPath(el.dataset.k, value(el));
-      if (el.dataset.k.match(/^trip\.stops\.\d+\.areaId$/)) setPath(el.dataset.k.replace(/areaId$/, "lodgeId"), "");
-      if (el.tagName !== "SELECT" && el.type !== "date" && el.type !== "checkbox") changed(false); // re-render on change instead (keeps the cursor)
+      if (/^trip\.stops\.\d+\.areaId$/.test(el.dataset.k)) setPath(el.dataset.k.replace(/areaId$/, "lodgeId"), "");
+      if (el.tagName !== "SELECT" && el.type !== "date" && el.type !== "checkbox") changed(false);
     });
     document.addEventListener("change", (e) => {
       const el = e.target as HTMLInputElement;
+      if (el.dataset?.by !== undefined) { try { localStorage.setItem("gd_team_by", el.value); } catch {} return; }
       if (el.dataset?.addon) { const s = new Set(D.trip.addons); el.checked ? s.add(el.dataset.addon) : s.delete(el.dataset.addon); D.trip.addons = [...s]; return changed(); }
+      if (el.dataset?.addkid !== undefined) { if (el.value !== "") D.trip.childAges.push(Number(el.value)); return changed(true); }
       if (el.dataset?.pics) return uploadPics(Number(el.dataset.pics), el);
-      if (!el.dataset?.k || !form().contains(el)) return;
+      if (!el.dataset?.k || !inEditor(el)) return;
       setPath(el.dataset.k, value(el));
       changed(el.dataset.re !== undefined);
     });
+    document.addEventListener("toggle", (e) => {
+      const d = e.target as HTMLDetailsElement;
+      if (d.dataset?.fold) d.open ? openBoxes.add(d.dataset.fold) : openBoxes.delete(d.dataset.fold);
+    }, true);
     document.addEventListener("click", (e) => {
       const b = (e.target as HTMLElement).closest<HTMLElement>("button");
-      if (!b || !form().contains(b)) return;
+      if (!b || !inEditor(b)) return;
       const d = b.dataset, t = D.trip;
-      if ("addstop" in d) t.stops.push({ areaId: "", nights: 1, lodgeId: "" });
+      if (d.inc) { const v = Math.min(60, Math.max(Number(d.min || 1), (Number(getPath(d.inc)) || 0) + Number(d.d))); setPath(d.inc, v); }
+      else if (d.rmkid) t.childAges.splice(+d.rmkid, 1);
+      else if ("addstop" in d) t.stops.push({ areaId: "", nights: 2, lodgeId: "" });
       else if (d.rmstop) t.stops.splice(+d.rmstop, 1);
       else if (d.up && +d.up > 0) t.stops.splice(+d.up - 1, 0, t.stops.splice(+d.up, 1)[0]);
       else if (d.down && +d.down < t.stops.length - 1) t.stops.splice(+d.down + 1, 0, t.stops.splice(+d.down, 1)[0]);
       else if (d.addrate) t.stops[+d.addrate].rate = zeroRate();
       else if (d.rmrate) delete t.stops[+d.rmrate].rate;
-      else if ("addcamp" in d) D.customLodges.push({ id: `x-camp-${Date.now().toString(36)}`, name: "", areaId: "", category: "comfort", insidePark: false, description: "", images: [], rate: zeroRate() });
+      else if ("addcamp" in d) { D.customLodges.push({ id: `x-camp-${Date.now().toString(36)}`, name: "", areaId: "", category: "comfort", insidePark: false, description: "", images: [], rate: zeroRate() }); openBoxes.add("hand"); }
       else if (d.rmcamp) { const id = D.customLodges[+d.rmcamp].id; D.customLodges.splice(+d.rmcamp, 1); t.stops.forEach((s) => { if (s.lodgeId === id) s.lodgeId = ""; }); }
-      else if ("addplace" in d) D.customAreas.push({ id: `x-place-${Date.now().toString(36)}`, name: "", feeZoneId: "", side: "east", blurb: "" });
+      else if ("addplace" in d) { D.customAreas.push({ id: `x-place-${Date.now().toString(36)}`, name: "", feeZoneId: "", side: "east", blurb: "" }); openBoxes.add("hand"); }
       else if (d.rmplace) { const id = D.customAreas[+d.rmplace].id; D.customAreas.splice(+d.rmplace, 1); t.stops.forEach((s) => { if (s.areaId === id) { s.areaId = ""; s.lodgeId = ""; } }); }
-      else if ("addx" in d) t.extraLines.push({ group: "accommodation", label: "", per: "person", price: 0, childPrice: 0, times: 1 });
+      else if ("addx" in d) { t.extraLines.push({ group: "accommodation", label: "", per: "person", price: 0, childPrice: 0, times: 1 }); openBoxes.add("hand"); }
       else if (d.rmx) t.extraLines.splice(+d.rmx, 1);
       else if (d.rmpic) { const [i, j] = d.rmpic.split(":").map(Number); D.customLodges[i].images.splice(j, 1); }
       else if (d.mainpic) { const [i, j] = d.mainpic.split(":").map(Number); const im = D.customLodges[i].images; im.unshift(im.splice(j, 1)[0]); }
+      else if (d.ex) { const ta = $<HTMLTextAreaElement>("[data-ai]"); ta.value = (ta.value.trim() ? ta.value.trim() + "\n" : "") + d.ex; ta.focus(); const at = ta.value.indexOf("["); if (at >= 0) ta.setSelectionRange(at, ta.value.indexOf("]", at) + 1); return; }
       else return;
       changed(true);
     });
@@ -285,106 +334,110 @@
     const schedulePrice = () => { clearTimeout(timer); timer = window.setTimeout(price, 350); };
     async function price() {
       const my = ++seq;
-      try { showPrice(await api("/api/team/quote", { method: "POST", json: { draft: D } }), my); } catch (e) { $("[data-probs]").innerHTML = `<li>${esc((e as Error).message)}</li>`; }
+      try { showPrice(await api("/api/team/quote", { method: "POST", json: { draft: D } }), my); } catch (e) { showProblems([(e as Error).message]); }
+    }
+    function showProblems(list: string[]) {
+      $("[data-checkbox]").hidden = !list.length;
+      $("[data-probs]").innerHTML = list.map((x) => `<li>${esc(x)}</li>`).join("");
     }
     function showPrice(v: any, my = seq) {
       if (my !== seq) return;
       const ok = v.ok;
+      const paying = v.people.adults + v.people.children;
       $("[data-total]").textContent = ok ? usd(v.priced.total) : "–";
-      $("[data-pp]").textContent = ok ? `${usd(v.perPerson)} per person (${v.people.adults + v.people.children} paying${v.people.infants ? `, ${v.people.infants} under ${O.settings.childMinAge} free` : ""}) · ${v.people.vehicles} vehicle${v.people.vehicles > 1 ? "s" : ""}` : "Fix the points below to see the price.";
+      $("[data-pp]").textContent = ok ? `${usd(v.perPerson)} per person · ${paying} paying` : D.trip.stops.length && D.trip.startDate ? "See what's missing below" : "Fill in the steps to see the price";
       const p = v.priced || {};
-      const rows: [string, number][] = [["Park fees", p.park], ["Vehicle, guide & transfers", p.transport], ["Accommodation", p.accommodation], ["Meals", p.meals], ...(p.extras ? [["Add-ons", p.extras] as [string, number]] : []), ["Our margin", p.margin]];
-      $("[data-brk]").innerHTML = ok ? rows.map(([k, n]) => `<tr><td>${k}</td><td>${usd(n || 0)}</td></tr>`).join("") : "";
-      const probs = [...(v.problems || []), ...(v.errors || [])];
-      $("[data-probs]").innerHTML = probs.map((x: string) => `<li>${esc(x)}</li>`).join("");
+      const rows: [string, number][] = [["Park fees", p.park], ["Vehicle, guide and transfers", p.transport], ["Accommodation", p.accommodation], ["Meals", p.meals], ...(p.extras ? [["Extras", p.extras] as [string, number]] : []), ["Our margin", p.margin]];
+      $("[data-brk]").innerHTML = ok ? rows.map(([k, n]) => `<tr><td>${k}</td><td>${usd(n || 0)}</td></tr>`).join("") + `<tr class="brk__tot"><td>Total</td><td>${usd(p.total)}</td></tr>` : `<tr><td class="hint">The breakdown shows once the trip is complete.</td></tr>`;
+      const empty = !D.trip.stops.length || !D.trip.startDate;
+      showProblems(empty ? [] : [...(v.problems || []), ...(v.errors || [])]);
     }
 
     // ---- save, load, list
     const pdfUrl = (id: number) => `${D.lang === "en" ? "" : "/" + D.lang}/itinerary#proposal=${id}`;
     function showSaved() {
-      $("[data-ref]").textContent = cur.ref ? `${cur.ref} · version ${cur.version}${dirty ? " · unsaved changes" : ""} · ${D.client}` : "New proposal (not saved)";
+      $("[data-ref]").textContent = cur.ref ? `${cur.ref} · version ${cur.version}${dirty ? " · not saved yet" : " · saved"}` : D.client ? `New proposal for ${D.client} · not saved yet` : "New proposal";
       const a = $<HTMLAnchorElement>("[data-pdf]");
-      if (cur.id && !dirty) { a.href = pdfUrl(cur.id); a.removeAttribute("aria-disabled"); } else { a.removeAttribute("href"); a.setAttribute("aria-disabled", "true"); }
+      if (cur.id && !dirty) { a.href = pdfUrl(cur.id); a.removeAttribute("aria-disabled"); a.title = ""; }
+      else { a.removeAttribute("href"); a.setAttribute("aria-disabled", "true"); a.title = "Save first"; }
     }
-    setInterval(showSaved, 1000);
     $("[data-save]").addEventListener("click", async () => {
-      const b = $<HTMLButtonElement>("[data-save]"); b.disabled = true;
+      const b = $<HTMLButtonElement>("[data-save]"); b.disabled = true; b.textContent = "Saving…";
       try {
-        const r = await api("/api/team/proposals", { method: "POST", json: { draft: D, ref: cur.ref, by: $<HTMLInputElement>("[data-by]").value } });
+        let by = ""; try { by = localStorage.getItem("gd_team_by") || ""; } catch {}
+        const r = await api("/api/team/proposals", { method: "POST", json: { draft: D, ref: cur.ref, by } });
         cur = { id: r.id, ref: r.ref, version: r.version }; dirty = false;
-        $("[data-savemsg]").textContent = r.priced ? `Saved ${r.ref} version ${r.version}. Open the PDF to check it, then save it from the browser (Save as PDF).` : `Saved ${r.ref} version ${r.version}, but it can't be priced yet: the PDF will show "price to be confirmed". Fix the points above and save again.`;
+        $("[data-savemsg]").textContent = r.priced ? `Saved as ${r.ref}, version ${r.version}. Tap PDF to open it, then use Save as PDF in the browser.` : `Saved as ${r.ref}, version ${r.version}, but without a price yet: fix what's listed above and save again.`;
         history.replaceState(null, "", `#p=${r.id}`);
         loadVersions(r.id);
-      } catch (e) { $("[data-savemsg]").textContent = (e as Error).message; }
-      b.disabled = false; showSaved();
+      } catch (e) { $("[data-savemsg]").textContent = (e as Error).message; window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" }); }
+      b.disabled = false; b.textContent = "Save"; showSaved();
     });
     async function loadVersions(id: number) {
       const r = await api(`/api/team/proposals/${id}`);
-      $("[data-versions]").innerHTML = r.versions.length > 1 ? `<h3>Versions</h3><ul>${r.versions.map((v: any) => `<li><a href="#p=${v.id}" data-open="${v.id}">v${v.version}</a> · ${esc(v.created_at.slice(0, 16))} · ${esc(v.created_by)} · ${v.total != null ? usd(v.total) : "not priced"}</li>`).join("")}</ul>` : "";
+      $("[data-versions]").innerHTML = r.versions.length > 1 ? `<details class="fold vers"><summary><b>${r.versions.length} versions</b><span>Open an older one</span></summary><ul>${r.versions.map((v: any) => `<li><a href="#p=${v.id}" data-open="${v.id}">Version ${v.version}</a> · ${esc(v.created_at.slice(0, 16))} · ${esc(v.created_by)} · ${v.total != null ? usd(v.total) : "no price"}</li>`).join("")}</ul></details>` : "";
       return r;
     }
     async function open(id: number) {
-      if (dirty && !confirm("Discard your unsaved changes?")) return;
+      if (dirty && !confirm("Leave this proposal without saving your changes?")) return;
       const r = await loadVersions(id);
       D = r.draft; cur = { id: r.id, ref: r.ref, version: r.version }; dirty = false; undo = null;
       $("[data-ai-out]").innerHTML = "";
-      $("[data-savemsg]").textContent = r.version !== Math.max(...r.versions.map((v: any) => v.version)) ? `This is an older version (v${r.version}). Saving makes it the newest version.` : "Saving adds a new version; older versions stay.";
-      showList(false); renderForm(); showPrice(r.price); showSaved();
+      const newest = Math.max(...r.versions.map((v: any) => v.version));
+      $("[data-savemsg]").textContent = r.version !== newest ? `This is an older version (${r.version} of ${newest}). Saving makes it the newest.` : "Each save is a new version; older versions stay.";
+      showList(false); renderForm(); showPrice(r.price); showSaved(); window.scrollTo(0, 0);
     }
     document.addEventListener("click", (e) => {
       const a = (e.target as HTMLElement).closest<HTMLElement>("[data-open]");
       if (a) { e.preventDefault(); open(Number(a.dataset.open)); }
     });
     let all: any[] = [];
-    function showList(on: boolean) { $("[data-listpane]").hidden = !on; $("[data-editor]").hidden = on; }
+    function showList(on: boolean) { $("[data-listpane]").hidden = !on; $("[data-editor]").hidden = on; $("[data-bar]").hidden = on; }
     function drawRows() {
       const q = $<HTMLInputElement>("[data-q]").value.trim().toLowerCase();
       const rows = all.filter((p) => !q || `${p.ref} ${p.client}`.toLowerCase().includes(q));
-      $("[data-rows]").innerHTML = rows.map((p) => `<tr data-open="${p.id}" class="click"><td>${esc(p.ref)}</td><td>${esc(p.client)}</td><td>v${p.version}</td><td>${esc(p.created_at.slice(0, 16))}</td><td>${esc(p.created_by)}</td><td>${p.total != null ? usd(p.total) : "–"}</td></tr>`).join("") || `<tr><td colspan="6" class="empty">No proposals yet.</td></tr>`;
+      $("[data-rows]").innerHTML = rows.map((p) => `<button type="button" class="pcard" data-open="${p.id}"><b>${esc(p.client)}</b><span>${esc(p.ref)} · version ${p.version} · ${esc(p.created_at.slice(0, 10))}${p.created_by ? ` · ${esc(p.created_by)}` : ""}</span><em>${p.total != null ? usd(p.total) : "no price yet"}</em></button>`).join("") || `<p class="hint">No proposals yet. Tap + New to make one.</p>`;
     }
     $("[data-list]").addEventListener("click", async () => { showList(true); all = (await api("/api/team/proposals")).proposals; drawRows(); });
     $("[data-q]").addEventListener("input", drawRows);
     $("[data-new]").addEventListener("click", () => {
-      if (dirty && !confirm("Discard your unsaved changes?")) return;
-      D = blank(); cur = { id: null, ref: null, version: null }; dirty = false; undo = null;
-      $("[data-versions]").innerHTML = ""; $("[data-ai-out]").innerHTML = ""; history.replaceState(null, "", "#");
-      showList(false); renderForm(); price(); showSaved();
+      if (dirty && !confirm("Start a new proposal without saving your changes?")) return;
+      D = blank(); cur = { id: null, ref: null, version: null }; dirty = false; undo = null; openBoxes.clear();
+      $("[data-versions]").innerHTML = ""; $("[data-ai-out]").innerHTML = ""; $<HTMLTextAreaElement>("[data-ai]").value = ""; history.replaceState(null, "", "#");
+      showList(false); renderForm(); price(); showSaved(); window.scrollTo(0, 0);
     });
     $("[data-logout]").addEventListener("click", async () => { await fetch("/api/team/logout", { method: "POST", credentials: "same-origin" }); location.href = "/team/login"; });
     window.addEventListener("beforeunload", (e) => { if (dirty) e.preventDefault(); });
-    const by = $<HTMLInputElement>("[data-by]");
-    try { by.value = localStorage.getItem("gd_team_by") || ""; } catch {}
-    by.addEventListener("change", () => { try { localStorage.setItem("gd_team_by", by.value); } catch {} });
 
     // ---- AI
     $("[data-ai-go]").addEventListener("click", async () => {
       const ta = $<HTMLTextAreaElement>("[data-ai]"), b = $<HTMLButtonElement>("[data-ai-go]"), out = $("[data-ai-out]");
-      if (ta.value.trim().length < 3) { out.innerHTML = `<p class="warn">Write what you want to change.</p>`; return; }
-      b.disabled = true; out.innerHTML = `<p class="hint">Asking the AI… (can take up to a minute)</p>`;
+      if (ta.value.trim().length < 3) { out.innerHTML = `<p class="warn">Write what you'd like to change first.</p>`; return; }
+      if (/\[[^\]]*\]/.test(ta.value)) { out.innerHTML = `<p class="warn">Fill in the parts in [brackets] first.</p>`; return; }
+      b.disabled = true; b.textContent = "Working on it… (up to a minute)"; out.innerHTML = "";
       try {
         const r = await api("/api/team/ai", { method: "POST", json: { draft: D, instruction: ta.value } });
         undo = JSON.parse(JSON.stringify(D));
         D = r.draft; dirty = true;
-        renderForm(); showPrice(r.price);
-        out.innerHTML = `<p><b>Done.</b> ${esc(r.summary)}</p>
-          ${r.warnings.length ? `<p class="warn"><b>Check these:</b></p><ul class="warn">${r.warnings.map((x: string) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
-          ${r.checks.length ? `<p><b>The AI asks you to confirm:</b></p><ul>${r.checks.map((x: string) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
-          <p class="hint sm">Look through the form: everything the AI changed is there to edit. Nothing is saved until you press Save.</p>
-          <button type="button" class="btn sm" data-undo>Undo the AI's changes</button>`;
+        renderForm(); showPrice(r.price); showSaved();
+        const checks = [...r.warnings, ...r.checks];
+        out.innerHTML = `<div class="done"><p><b>Done.</b> ${esc(r.summary)}</p>
+          ${checks.length ? `<p><b>Please check:</b></p><ul>${checks.map((x: string) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+          <p class="hint sm">Look over the steps above, then Save. <button type="button" class="linkbtn" data-undo>Undo this change</button></p></div>`;
         ta.value = "";
       } catch (e) { out.innerHTML = `<p class="warn">${esc((e as Error).message)}</p>`; }
-      b.disabled = false;
+      b.disabled = false; b.textContent = "Change the trip";
     });
     $("[data-ai-out]").addEventListener("click", (e) => {
       if (!(e.target as HTMLElement).closest("[data-undo]") || !undo) return;
       D = undo; undo = null; renderForm(); schedulePrice();
-      $("[data-ai-out]").innerHTML = `<p class="hint">The AI's changes were undone.</p>`;
+      $("[data-ai-out]").innerHTML = `<p class="hint">The change was undone.</p>`;
     });
 
     async function start() {
       const [me, opts] = await Promise.all([api("/api/team/me"), api("/api/team/options")]);
       O = opts; D = blank();
-      if (!me.ai) { $("[data-ai-go]").setAttribute("disabled", ""); $("[data-ai-out]").innerHTML = `<p class="hint sm">Ask AI is off until the GEMINI_API_KEY secret is set in Cloudflare.</p>`; }
+      if (!me.ai) { $("[data-ai-go]").setAttribute("disabled", ""); $("[data-ai-out]").innerHTML = `<p class="hint sm">The AI is switched off until the GEMINI_API_KEY secret is set in Cloudflare. You can still add things by hand below.</p>`; }
       const m = location.hash.match(/^#p=(\d+)$/);
       if (m) await open(Number(m[1])); else { renderForm(); price(); showSaved(); }
     }
@@ -392,80 +445,99 @@
   </script>
 
   <style is:global>
-    :root { --gold: #c89a4b; --rust: #8a4b2e; --ivory: #f4ede0; --bg: #fdfbf7; --dark: #2e241b; --ink: #2b2118; --ink-2: #6b5d4f; --line: #e6dccb; --surface: #fff; --red: #a8321e; }
+    :root { --gold: #c89a4b; --rust: #8a4b2e; --ivory: #f4ede0; --bg: #faf7f1; --dark: #2e241b; --ink: #2b2118; --ink-2: #6b5d4f; --line: #e6dccb; --surface: #fff; --red: #a8321e; }
     * { box-sizing: border-box; }
     [hidden] { display: none !important; }
-    body { margin: 0; font-family: Montserrat, system-ui, sans-serif; font-size: 14px; color: var(--ink); background: var(--bg); }
-    h2 { font-size: 1.05rem; font-weight: 600; margin: 0 0 0.6rem; }
-    h3 { font-size: 0.95rem; font-weight: 600; margin: 0 0 0.4rem; }
-    .top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; padding: 0.6rem 1.2rem; background: var(--surface); border-bottom: 1px solid var(--line); }
-    .top__brand { display: flex; align-items: center; gap: 0.7rem; font-weight: 600; flex: 1; }
-    .top__brand img { height: 40px; width: auto; }
-    .top__by { display: flex; align-items: center; gap: 0.4rem; color: var(--ink-2); }
-    input, select, textarea { font: inherit; padding: 0.45rem 0.55rem; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--ink); min-width: 0; }
-    input[type="number"] { width: 6.5rem; }
-    input.xs { width: 4rem; }
-    textarea { width: 100%; resize: vertical; }
+    body { margin: 0; font-family: Montserrat, system-ui, sans-serif; font-size: 16px; line-height: 1.45; color: var(--ink); background: var(--bg); padding-bottom: 6rem; }
+    h1 { font-size: 1.35rem; font-weight: 600; margin: 0 0 1rem; }
+    h2 { font-size: 1.1rem; font-weight: 600; margin: 0 0 0.9rem; display: flex; align-items: center; gap: 0.6rem; }
+    h3 { font-size: 0.95rem; font-weight: 600; margin: 1.4rem 0 0.6rem; }
+    .num { width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--gold); color: var(--dark); display: inline-grid; place-items: center; font-size: 0.95rem; flex: none; }
+    .top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; padding: 0.5rem 1rem; background: var(--surface); border-bottom: 1px solid var(--line); }
+    .top__brand { display: flex; align-items: center; gap: 0.6rem; font-weight: 600; color: inherit; text-decoration: none; }
+    .top__brand img { height: 36px; width: auto; }
+    .top__nav { display: flex; align-items: center; gap: 0.5rem; }
+    .top__nav .btn, .top__nav .linkbtn { white-space: nowrap; }
+    .top__nav .linkbtn { font-size: 0.85rem; }
+    @media (max-width: 30rem) { .top__brand span { display: none; } .top { padding: 0.5rem 0.75rem; } }
+    .page { max-width: 46rem; margin: 0 auto; padding: 1rem; }
+    .status { margin: 0.2rem 0 0.8rem; color: var(--ink-2); font-size: 0.9rem; font-weight: 500; }
+    .step { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1.1rem; margin-bottom: 1rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0.9rem; }
+    label { display: grid; gap: 0.3rem; font-weight: 500; font-size: 0.88rem; color: var(--ink-2); }
+    input, select, textarea { font: inherit; font-size: 1rem; padding: 0.65rem 0.75rem; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); min-width: 0; width: 100%; }
+    textarea { resize: vertical; }
     input:focus, select:focus, textarea:focus { outline: 2px solid var(--gold); outline-offset: 0; }
-    .btn { display: inline-block; font: inherit; font-weight: 600; border-radius: 999px; padding: 0.5rem 1.1rem; border: 2px solid var(--gold); cursor: pointer; background: transparent; color: var(--ink); text-decoration: none; text-align: center; }
+    input[type="checkbox"] { width: 1.2rem; height: 1.2rem; accent-color: var(--gold); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; font: inherit; font-weight: 600; font-size: 0.95rem; border-radius: 999px; padding: 0.65rem 1.2rem; border: 2px solid var(--gold); cursor: pointer; background: transparent; color: var(--ink); text-decoration: none; min-height: 2.75rem; }
     .btn--gold { background: var(--gold); color: var(--dark); }
     .btn[disabled], .btn[aria-disabled="true"] { opacity: 0.45; cursor: default; pointer-events: none; }
-    .btn.sm { padding: 0.25rem 0.8rem; }
+    .btn.sm { padding: 0.35rem 0.9rem; min-height: 2.25rem; font-size: 0.88rem; }
+    .btn.wide { width: 100%; margin-top: 0.4rem; }
     .linkbtn { font: inherit; background: none; border: 0; color: var(--rust); cursor: pointer; text-decoration: underline; padding: 0; }
-    .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; gap: 1.2rem; padding: 1.2rem; align-items: start; }
-    @media (max-width: 960px) { .wrap { grid-template-columns: 1fr; } .side { position: static !important; } }
-    .ed section { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.1rem; margin-bottom: 1rem; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: 0.8rem; }
-    label { display: grid; gap: 0.25rem; font-weight: 500; font-size: 0.85rem; color: var(--ink-2); }
-    label.chk { display: flex; align-items: center; gap: 0.4rem; color: var(--ink); }
-    label.full { margin-top: 0.6rem; }
-    .stop { border: 1px solid var(--line); border-radius: 8px; padding: 0.7rem 0.8rem; margin-bottom: 0.7rem; background: #fffdf9; }
-    .stop__top { display: flex; gap: 0.6rem; align-items: end; flex-wrap: wrap; }
-    .stop__top > b { align-self: center; width: 1.6rem; height: 1.6rem; display: grid; place-items: center; border-radius: 50%; background: var(--ivory); }
-    .grow { flex: 1; min-width: 14rem; }
-    .grow select, .grow input { width: 100%; }
-    .rates, .row2 { display: flex; gap: 0.7rem; flex-wrap: wrap; margin-top: 0.6rem; align-items: end; }
-    .row2 > label:first-child { flex: 1; min-width: 14rem; }
-    .sub { margin-top: 0.5rem; padding: 0.5rem 0.7rem; border-left: 3px solid var(--gold); background: var(--ivory); border-radius: 4px; }
-    .sub__h { margin: 0; font-weight: 600; font-size: 0.85rem; }
-    .xrow { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: end; margin-bottom: 0.6rem; }
-    .xrow > input[type="text"] { flex: 1; min-width: 14rem; }
-    .xrow label { display: flex; align-items: center; gap: 0.3rem; }
-    .chips { display: flex; gap: 1rem; flex-wrap: wrap; }
-    .del, .mv button { background: none; border: 1px solid var(--line); border-radius: 6px; cursor: pointer; padding: 0.3rem 0.5rem; color: var(--ink-2); }
-    .del:hover { color: var(--red); border-color: var(--red); }
-    .mv { display: flex; gap: 0.2rem; }
-    .pics { display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center; margin-top: 0.6rem; }
+    .stepper { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 10px; background: #fff; width: max-content; }
+    .stepper button { width: 2.75rem; height: 2.75rem; border: 0; background: none; font-size: 1.3rem; cursor: pointer; color: var(--ink); }
+    .stepper span { min-width: 2rem; text-align: center; font-weight: 600; color: var(--ink); font-size: 1rem; }
+    .kids { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-top: 0.9rem; }
+    .pill { display: inline-flex; align-items: center; gap: 0.4rem; background: var(--ivory); border-radius: 999px; padding: 0.35rem 0.5rem 0.35rem 0.9rem; font-size: 0.9rem; font-weight: 500; }
+    .pill button { border: 0; background: none; cursor: pointer; color: var(--ink-2); font-size: 0.9rem; }
+    .addkid select { width: auto; border-style: dashed; padding: 0.4rem 0.8rem; border-radius: 999px; font-size: 0.9rem; }
+    .by { margin-top: 0.9rem; }
+    .fixed { padding: 0.7rem 0.9rem; border-radius: 10px; background: var(--ivory); color: var(--ink-2); font-size: 0.92rem; font-weight: 500; margin: 0 0 0.8rem; }
+    .stop { border: 1px solid var(--line); border-radius: 12px; padding: 0.8rem 0.9rem; margin-bottom: 0.8rem; display: grid; gap: 0.7rem; }
+    .stop__top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+    .stop__row { display: flex; gap: 0.8rem; align-items: end; flex-wrap: wrap; }
+    .grow { flex: 1; min-width: 12rem; }
+    .icons { display: flex; gap: 0.3rem; }
+    .icons button { width: 2.25rem; height: 2.25rem; border: 1px solid var(--line); background: #fff; border-radius: 8px; cursor: pointer; color: var(--ink-2); }
+    .rates { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0.7rem; align-items: end; }
+    .money span { display: flex; align-items: center; border: 1px solid var(--line); border-radius: 10px; background: #fff; padding-left: 0.7rem; }
+    .money i { font-style: normal; color: var(--ink-2); }
+    .money input { border: 0; padding-left: 0.3rem; }
+    .sub { padding: 0.7rem; background: var(--ivory); border-radius: 10px; display: grid; gap: 0.5rem; }
+    .sub__h { margin: 0; font-weight: 600; font-size: 0.9rem; display: flex; justify-content: space-between; gap: 0.5rem; }
+    .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.8rem; }
+    .chip { font: inherit; font-size: 0.88rem; font-weight: 500; border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 0.45rem 0.9rem; cursor: pointer; color: var(--ink); display: inline-flex; align-items: center; gap: 0.4rem; }
+    .chip--tick { padding: 0.5rem 0.9rem; }
+    .chip--tick input { width: 1.1rem; height: 1.1rem; padding: 0; }
+    .chk { display: flex; align-items: center; gap: 0.5rem; color: var(--ink); }
+    .chk input { width: 1.2rem; }
+    .col { display: grid; gap: 0.9rem; }
+    .fold { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; margin-bottom: 1rem; }
+    .fold summary { list-style: none; cursor: pointer; padding: 1rem 1.1rem; display: grid; gap: 0.15rem; }
+    .fold summary::-webkit-details-marker { display: none; }
+    .fold summary b::after { content: " ›"; color: var(--gold); }
+    .fold[open] summary b::after { content: " ⌄"; }
+    .fold summary span { color: var(--ink-2); font-size: 0.85rem; }
+    .fold__in { padding: 0 1.1rem 1.1rem; }
+    .vers ul { padding: 0 1.1rem 1rem 2.2rem; margin: 0; }
+    .pics { display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center; }
     .pic { position: relative; display: grid; gap: 0.2rem; justify-items: center; font-size: 0.75rem; }
-    .pic img { width: 7rem; height: 5rem; object-fit: cover; border-radius: 6px; }
-    .pic button { position: absolute; top: 2px; right: 2px; background: #fff; border: 0; border-radius: 4px; cursor: pointer; }
+    .pic img { width: 6.5rem; height: 4.8rem; object-fit: cover; border-radius: 8px; }
+    .pic button { position: absolute; top: 3px; right: 3px; background: #fff; border: 0; border-radius: 4px; cursor: pointer; }
     .pic .pic__main { position: static; background: none; color: var(--rust); text-decoration: underline; }
-    .side { position: sticky; top: 4.6rem; display: grid; gap: 1rem; }
-    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.1rem; }
-    .side__ref { margin: 0; font-weight: 600; color: var(--ink-2); font-size: 0.85rem; }
-    .tot { font-size: 2rem; font-weight: 700; margin: 0.3rem 0 0; }
-    .pp { margin: 0.1rem 0 0.6rem; color: var(--ink-2); }
+    .ai__out { margin-top: 0.8rem; }
+    .done { background: #eef4e6; border-radius: 10px; padding: 0.8rem 0.9rem; }
+    .done p { margin: 0 0 0.4rem; }
+    .done ul { margin: 0 0 0.4rem; padding-left: 1.2rem; }
+    .probs { color: var(--red); padding-left: 1.2rem; margin: 0; display: grid; gap: 0.3rem; }
     .brk { width: 100%; border-collapse: collapse; }
-    .brk td { padding: 0.25rem 0; border-bottom: 1px solid var(--line); }
+    .brk td { padding: 0.4rem 0; border-bottom: 1px solid var(--line); }
     .brk td:last-child { text-align: right; }
-    .probs { color: var(--red); padding-left: 1.1rem; margin: 0.6rem 0; }
-    .side__btns { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.6rem; }
-    .versions ul { padding-left: 1.1rem; margin: 0.3rem 0 0; }
-    .versions h3 { margin-top: 0.8rem; }
-    .hint { color: var(--ink-2); }
-    .sm { font-size: 0.82rem; }
-    .warn { color: var(--rust); }
-    .ai .btn { margin-top: 0.5rem; }
-    .ai__out ul { padding-left: 1.1rem; }
-    .list { padding: 1.2rem; }
-    .list__bar { display: flex; justify-content: space-between; gap: 1rem; align-items: center; margin-bottom: 0.8rem; }
-    .tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
-    table { border-collapse: collapse; width: 100%; }
-    .tbl th, .tbl td { padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--line); text-align: left; }
-    .tbl thead th { background: var(--ivory); font-weight: 600; font-size: 0.82rem; }
-    tr.click { cursor: pointer; }
-    tr.click:hover { background: var(--ivory); }
-    .empty { color: var(--ink-2); text-align: center; }
+    .brk__tot td { font-weight: 600; border-bottom: 0; }
+    .hint { color: var(--ink-2); margin: 0.2rem 0 0.6rem; }
+    .sm { font-size: 0.85rem; }
+    .warn { color: var(--rust); margin: 0; }
+    .search { margin-bottom: 1rem; }
+    .cards { display: grid; gap: 0.6rem; }
+    .pcard { font: inherit; text-align: left; display: grid; grid-template-columns: 1fr auto; gap: 0.15rem 1rem; padding: 0.9rem 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; cursor: pointer; color: var(--ink); }
+    .pcard span { grid-column: 1; color: var(--ink-2); font-size: 0.85rem; }
+    .pcard em { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-style: normal; font-weight: 600; }
+    .bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.7rem max(1rem, calc((100vw - 46rem) / 2 + 1rem)); background: var(--surface); border-top: 1px solid var(--line); box-shadow: 0 -8px 24px -16px rgba(46, 36, 27, 0.35); }
+    .bar__price { display: grid; line-height: 1.2; }
+    .bar__price b { font-size: 1.4rem; }
+    .bar__price span { font-size: 0.8rem; color: var(--ink-2); }
+    .bar__btns { display: flex; gap: 0.5rem; }
   </style>
 </body>
 </html>
