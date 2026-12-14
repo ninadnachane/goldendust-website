@@ -207,8 +207,17 @@ async function askAi(req: Request, env: TeamEnv, load: Loader): Promise<Response
       }),
     });
     if (!r.ok) {
-      console.log("gemini failed", r.status, (await r.text()).slice(0, 500));
-      return jsonRes({ error: r.status === 429 ? "Gemini is busy or out of quota. Try again in a minute." : `Gemini didn't answer (error ${r.status}). Check the API key and model name.` }, 502);
+      const body = await r.text();
+      console.log("gemini failed", r.status, body.slice(0, 500));
+      // Google's own reason (e.g. no billing on the project, unknown model) so staff can pass it on
+      let why = "";
+      try { why = String(JSON.parse(body)?.error?.message || ""); } catch {}
+      why = why.replace(/AIza[\w-]{20,}/g, "[key]").slice(0, 300);
+      const hint = r.status === 429 ? "Out of quota: check billing and credits in Google AI Studio, or try again in a minute."
+        : r.status === 404 ? `The model "${model}" wasn't found: check GEMINI_MODEL in wrangler.jsonc.`
+        : r.status === 400 || r.status === 403 ? "Check the GEMINI_API_KEY secret in Cloudflare and billing in Google AI Studio."
+        : "Try again in a minute.";
+      return jsonRes({ error: `Gemini said no (error ${r.status})${why ? `: ${why}` : ""}. ${hint}` }, 502);
     }
     const out = await r.json<any>();
     text = (out?.candidates?.[0]?.content?.parts || []).filter((x: any) => !x?.thought).map((x: any) => x?.text || "").join("");
