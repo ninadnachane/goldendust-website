@@ -144,7 +144,7 @@ export type QuoteRequest = {
   childAges: number[];
   category?: Category; // old requests only; the style now comes from the chosen lodges
   totalNights: number; // incl. the Arusha arrival night
-  stops: { areaId: string; nights: number; lodgeId: string; rate?: StopRate }[]; // rate: staff proposals only
+  stops: { areaId: string; nights: number; lodgeId: string; rate?: StopRate; dayTrip?: DayTrip }[]; // rate, dayTrip: staff proposals only
   crater?: boolean; // old requests: Ngorongoro Crater as a yes/no (now the "crater" add-on)
   addons?: string[]; // ids of chosen add-ons (Costs & rules → Add-ons)
   // Staff proposals only (/team). The public planner never passes these: its request parser drops them.
@@ -154,6 +154,9 @@ export type QuoteRequest = {
 // A rate a staff member typed in for one stop (e.g. the camp has no rate for those dates yet). USD per person per
 // night, full board; double/triple = per person sharing. Replaces the camp's own rate for every night of the stop.
 export type StopRate = { single: number; double: number; triple: number; child: number };
+// Staff proposals: a day visit to a park while staying outside it (e.g. Tarangire from Karatu).
+// Park entry and vehicle entry for each day; no concession or campsite fee, as nobody sleeps in the park.
+export type DayTrip = { feeZoneId: string; days: number };
 // A cost the planner doesn't know (flight, Christmas dinner, holiday supplement, Zanzibar transfer …), typed in by staff.
 // group decides the fees, exactly like the planner's own lines:
 //   park → no admin fee, with margin · transport / accommodation / meals → admin fee + margin · extras → add-on admin fee, no margin
@@ -322,6 +325,11 @@ export function validate(cfg: Config, q: QuoteRequest, today = new Date().toISOS
     const lodge = cfg.lodges.find((l) => l.id === st.lodgeId && l.active);
     if (!lodge) e.push(`Choose where to stay in ${area.name}.`);
     else if (lodge.areaId !== area.id) e.push(`${lodge.name} isn't in ${area.name}.`);
+    if (staff && st.dayTrip) {
+      if (!cfg.feeZones.some((z) => z.id === st.dayTrip!.feeZoneId)) e.push(`Choose the park for the day visit from ${area.name}.`);
+      else if (!(st.dayTrip.days >= 1 && st.dayTrip.days <= st.nights)) e.push(`The day visit from ${area.name} can last 1 to ${st.nights} day${st.nights > 1 ? "s" : ""} (one per night there).`);
+    }
+    if (!lodge || lodge.areaId !== area.id) { /* reported above */ }
     else if (!(staff && st.rate)) { const why = lodgeProblem(lodge, nightsOf[si], q.childAges); if (why) e.push(`${why} ${staff ? "Enter the camp's rate for this stop" : "Choose another place to stay"} in ${area.name}.`); }
   }
   const minNeeded = q.stops.reduce((a, st) => a + (staff ? 1 : cfg.areas.find((x) => x.id === st.areaId)?.minNights ?? 1), 0);
@@ -390,6 +398,13 @@ export function quote(cfg: Config, q: QuoteRequest, today?: string, opts: QuoteO
     const lodge = cfg.lodges.find((l) => l.id === st.lodgeId);
     const zone = cfg.feeZones.find((z) => z.id === (lodge?.feeZoneId || area.feeZoneId));
     for (let k = 0; k < st.nights; k++) { stayAt(st.lodgeId, night, `Night ${night + 1} ${area.name}`, st.rate); night++; }
+    // Day visit from here (staff proposals): entry + vehicle entry per day, no concession (staying outside the park)
+    const dz = opts.staff && st.dayTrip ? cfg.feeZones.find((z) => z.id === st.dayTrip!.feeZoneId) : undefined;
+    if (dz && st.dayTrip!.days > 0) {
+      const d = st.dayTrip!.days;
+      lines.push({ group: "park", label: `${dz.name} entry, day visit from ${area.name} (no concession), ${times(d, "day")}`, calc: `(${ppCalc(dz.adultDay, dz.childDay)}) × ${times(d, "day")}`, cost: r2(pp(dz.adultDay, dz.childDay) * d) });
+      if (dz.vehicleDay > 0) lines.push({ group: "park", label: `${dz.name} vehicle entry, day visit from ${area.name}, ${times(d, "day")}`, calc: `${vehicles} vehicle${vehicles > 1 ? "s" : ""} × ${money(dz.vehicleDay)} × ${times(d, "day")}`, cost: r2(vehicles * dz.vehicleDay * d) });
+    }
     if (!zone) { if (area.feeZoneId) errors.push(`${area.name} has no park fee zone.`); continue; } // "" = outside the parks (e.g. Karatu)
     const n = st.nights;
     // Rule 1: entry fee for each day in the park
@@ -420,7 +435,8 @@ export function quote(cfg: Config, q: QuoteRequest, today?: string, opts: QuoteO
   // The crater also needs an NCA entry day if the trip isn't in the NCA anyway (counted with the add-on).
   let addonFeeBase = 0;
   for (const ad of chosenAddons(cfg, q)) {
-    if (ad.id === "crater" && !(crossings > 0 || sides.includes("nca"))) ncaDay("entry for the crater day", 1, "extras");
+    const ncaDayVisit = !!opts.staff && q.stops.some((st) => st.dayTrip?.feeZoneId === s.ncaZoneId && st.dayTrip.days > 0);
+    if (ad.id === "crater" && !(crossings > 0 || sides.includes("nca") || ncaDayVisit)) ncaDay("entry for the crater day", 1, "extras");
     const group: Group = "extras";
     const n0 = lines.length;
     if (ad.per === "person") lines.push({ group, label: ad.name, calc: ppCalc(ad.price, ad.childPrice), cost: r2(pp(ad.price, ad.childPrice)) });

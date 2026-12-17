@@ -122,3 +122,26 @@ test("prices from the guide's Known prices section are allowed without being typ
   assert.deepEqual(warnings, []);
   assert.equal(d.trip.extraLines[0].price, 50);
 });
+
+test("a day visit to a park from outside it charges park entry only, no concession", () => {
+  const trip = (dayTrip?: any) => ({ totalNights: 3, childAges: [8], stops: [{ areaId: "karatu", nights: 2, lodgeId: "karatu-comfort", ...(dayTrip ? { dayTrip } : {}) }] });
+  const plain = proposalQuote(cfg, draft({ trip: trip() }), TODAY);
+  const visit = proposalQuote(cfg, draft({ trip: trip({ feeZoneId: "tarangire", days: 1 }) }), TODAY);
+  assert.equal(visit.ok, true, visit.errors.join("; "));
+  const z = cfg.feeZones.find((x) => x.id === "tarangire")!;
+  assert.equal(r2(visit.totals.park - plain.totals.park), r2(2 * z.adultDay + z.childDay));
+  assert.ok(!visit.lines.some((l) => /concession/i.test(l.label) && !/no concession/.test(l.label)));
+  // more days than nights there, or no park chosen → a problem to fix
+  assert.equal(proposalQuote(cfg, draft({ trip: trip({ feeZoneId: "tarangire", days: 3 }) }), TODAY).ok, false);
+  assert.equal(proposalQuote(cfg, draft({ trip: trip({ feeZoneId: "", days: 1 }) }), TODAY).ok, false);
+  // the guest planner ignores it
+  const pub = quote(cfg, { startDate: "2026-11-08", adults: 2, childAges: [8], totalNights: 3, stops: [{ areaId: "karatu", nights: 2, lodgeId: "karatu-comfort", dayTrip: { feeZoneId: "tarangire", days: 1 } }] }, TODAY);
+  assert.equal(pub.totals.park, quote(cfg, { startDate: "2026-11-08", adults: 2, childAges: [8], totalNights: 3, stops: [{ areaId: "karatu", nights: 2, lodgeId: "karatu-comfort" }] }, TODAY).totals.park);
+});
+
+test("a day visit into the Ngorongoro area covers the crater day's entry", () => {
+  const trip = { totalNights: 3, childAges: [], addons: ["crater"], stops: [{ areaId: "karatu", nights: 2, lodgeId: "karatu-comfort", dayTrip: { feeZoneId: cfg.settings.ncaZoneId, days: 1 } }] };
+  const q = proposalQuote(cfg, draft({ trip }), TODAY);
+  assert.equal(q.ok, true, q.errors.join("; "));
+  assert.equal(q.lines.filter((l) => /Ngorongoro|NCA/i.test(l.label) && /entry/.test(l.label)).length, 1);
+});

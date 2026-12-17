@@ -3,14 +3,14 @@
 // those dates, and extra cost lines (flights, holiday supplements, a Christmas dinner …).
 // All prices are worked out by the planner engine with the admin fee and margin from Costs & rules.
 // Gemini only turns a staff instruction into these structured changes; see guardPrices() for the price check.
-import { quote, publicOptions, CATEGORIES, type Config, type Category, type Side, type ChildBand, type ExtraLine, type StopRate, type Group } from "./engine";
+import { quote, publicOptions, CATEGORIES, type Config, type Category, type Side, type ChildBand, type ExtraLine, type StopRate, type DayTrip, type Group } from "./engine";
 
 export type CustomArea = { id: string; name: string; feeZoneId: string; side: Side; blurb: string };
 export type CustomLodge = {
   id: string; name: string; areaId: string; category: Category; insidePark: boolean; feeZoneId?: string;
   childBands?: ChildBand[]; description: string; images: string[]; rate: StopRate;
 };
-export type DraftStop = { areaId: string; nights: number; lodgeId: string; rate?: StopRate; text?: string };
+export type DraftStop = { areaId: string; nights: number; lodgeId: string; rate?: StopRate; dayTrip?: DayTrip; text?: string };
 export type Draft = {
   client: string;
   lang: string;
@@ -63,7 +63,9 @@ export function cleanDraft(raw: any): Draft {
       totalNights: int(t.totalNights, 1, 60),
       stops: arr(t.stops, 20, (s): DraftStop | null => ({
         areaId: str(s?.areaId, 60), nights: int(s?.nights, 1, 30), lodgeId: str(s?.lodgeId, 60),
-        ...(hasRate(s?.rate) ? { rate: rate(s.rate) } : {}), ...(para(s?.text, 400) ? { text: para(s.text, 400) } : {}),
+        ...(hasRate(s?.rate) ? { rate: rate(s.rate) } : {}),
+        ...(s?.dayTrip && typeof s.dayTrip === "object" ? { dayTrip: { feeZoneId: str(s.dayTrip.feeZoneId, 40), days: int(s.dayTrip.days ?? 1, 1, 30) } } : {}),
+        ...(para(s?.text, 400) ? { text: para(s.text, 400) } : {}),
       })),
       addons: arr(t.addons, 10, (x) => str(x, 40) || null),
       extraLines: arr(t.extraLines, 20, (x): ExtraLine | null => {
@@ -103,7 +105,7 @@ export function proposalConfig(cfg: Config, d: Draft): Config {
 export const proposalQuote = (cfg: Config, d: Draft, today?: string) => {
   const c = proposalConfig(cfg, d);
   // a staff-typed stop rate only applies when it has a double rate (the base for children and rooms)
-  const stops = d.trip.stops.map((s) => ({ areaId: s.areaId, nights: s.nights, lodgeId: s.lodgeId, ...(s.rate && s.rate.double > 0 ? { rate: s.rate } : {}) }));
+  const stops = d.trip.stops.map((s) => ({ areaId: s.areaId, nights: s.nights, lodgeId: s.lodgeId, ...(s.rate && s.rate.double > 0 ? { rate: s.rate } : {}), ...(s.dayTrip ? { dayTrip: s.dayTrip } : {}) }));
   return quote(c, { ...d.trip, stops }, today, { staff: true });
 };
 
