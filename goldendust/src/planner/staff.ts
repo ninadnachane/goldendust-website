@@ -12,7 +12,7 @@ export type CustomLodge = {
 };
 export type DraftStop = { areaId: string; nights: number; lodgeId: string; rate?: StopRate; dayTrip?: DayTrip; text?: string };
 // Night 1: empty areaId = the standard Arusha hotel (fixed rate); otherwise a camp in that area, priced like a stop.
-export type DraftArrival = { areaId: string; lodgeId: string; rate?: StopRate; text?: string };
+export type DraftArrival = { areaId: string; lodgeId: string; rate?: StopRate; dayTrip?: DayTrip; text?: string };
 export type Draft = {
   client: string;
   lang: string;
@@ -79,8 +79,9 @@ export function cleanDraft(raw: any): Draft {
     },
     arrival: ((a: any): DraftArrival => {
       const areaId = str(a?.areaId, 60);
-      if (!areaId) return { areaId: "", lodgeId: "" };
-      return { areaId, lodgeId: str(a?.lodgeId, 60), ...(hasRate(a?.rate) ? { rate: rate(a.rate) } : {}), ...(para(a?.text, 400) ? { text: para(a.text, 400) } : {}) };
+      const dayTrip = a?.dayTrip && typeof a.dayTrip === "object" ? { dayTrip: { feeZoneId: str(a.dayTrip.feeZoneId, 40), days: 1 } } : {};
+      if (!areaId) return { areaId: "", lodgeId: "", ...dayTrip };
+      return { areaId, lodgeId: str(a?.lodgeId, 60), ...(hasRate(a?.rate) ? { rate: rate(a.rate) } : {}), ...dayTrip, ...(para(a?.text, 400) ? { text: para(a.text, 400) } : {}) };
     })(raw?.arrival),
     customAreas,
     customLodges,
@@ -115,7 +116,7 @@ export const proposalQuote = (cfg: Config, d: Draft, today?: string) => {
   // a staff-typed stop rate only applies when it has a double rate (the base for children and rooms)
   const stops = d.trip.stops.map((s) => ({ areaId: s.areaId, nights: s.nights, lodgeId: s.lodgeId, ...(s.rate && s.rate.double > 0 ? { rate: s.rate } : {}), ...(s.dayTrip ? { dayTrip: s.dayTrip } : {}) }));
   const a = d.arrival;
-  const arrival = a.areaId ? { areaId: a.areaId, lodgeId: a.lodgeId, ...(a.rate && a.rate.double > 0 ? { rate: a.rate } : {}) } : undefined;
+  const arrival = a.areaId || a.dayTrip ? { areaId: a.areaId, lodgeId: a.areaId ? a.lodgeId : "", ...(a.areaId && a.rate && a.rate.double > 0 ? { rate: a.rate } : {}), ...(a.dayTrip ? { dayTrip: a.dayTrip } : {}) } : undefined;
   return quote(c, { ...d.trip, stops, ...(arrival ? { arrival } : {}) }, today, { staff: true });
 };
 

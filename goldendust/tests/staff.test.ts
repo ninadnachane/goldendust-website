@@ -167,3 +167,19 @@ test("night 1 can be somewhere other than Arusha, priced like a one-night stop",
   // the public planner ignores it
   assert.equal(quote(cfg, { ...base(), arrival: { areaId: "karatu", lodgeId: "karatu-comfort" } }, TODAY).totals.total, quote(cfg, base(), TODAY).totals.total);
 });
+
+test("a day visit to a park on night 1 works from Arusha and from another place", () => {
+  const plain = proposalQuote(cfg, draft(), TODAY);
+  const z = cfg.feeZones.find((x) => x.id === "tarangire")!;
+  const veh = z.vehicleDay * plain.people.vehicles;
+  for (const arrival of [{ areaId: "", lodgeId: "" }, { areaId: "karatu", lodgeId: "karatu-comfort" }]) {
+    const noVisit = proposalQuote(cfg, draft({ arrival }), TODAY);
+    const visit = proposalQuote(cfg, draft({ arrival: { ...arrival, dayTrip: { feeZoneId: "tarangire", days: 1 } } }), TODAY);
+    assert.equal(visit.ok, true, visit.errors.join("; "));
+    assert.equal(r2(visit.totals.park - noVisit.totals.park), r2(2 * z.adultDay + z.childDay + veh));
+  }
+  // Arusha stays the fixed-rate hotel night
+  assert.ok(proposalQuote(cfg, draft({ arrival: { areaId: "", lodgeId: "", dayTrip: { feeZoneId: "tarangire", days: 1 } } }), TODAY).lines.some((l) => /^Night 1 Arusha/.test(l.label)));
+  // no park chosen → a problem to fix
+  assert.equal(proposalQuote(cfg, draft({ arrival: { areaId: "", lodgeId: "", dayTrip: { feeZoneId: "", days: 1 } } }), TODAY).ok, false);
+});

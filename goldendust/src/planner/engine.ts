@@ -153,7 +153,8 @@ export type QuoteRequest = {
 };
 // Staff proposals: where night 1 is spent when it isn't the standard Arusha hotel (fixed rate). Priced like a
 // one-night stop: the camp's own rate (or one typed in by staff) and the park fees of its area.
-export type Arrival = { areaId: string; lodgeId: string; rate?: StopRate };
+// dayTrip: a day visit to a park on the arrival day, from Arusha (empty areaId) or from the chosen place.
+export type Arrival = { areaId: string; lodgeId: string; rate?: StopRate; dayTrip?: DayTrip };
 
 // A rate a staff member typed in for one stop (e.g. the camp has no rate for those dates yet). USD per person per
 // night, full board; double/triple = per person sharing. Replaces the camp's own rate for every night of the stop.
@@ -346,6 +347,11 @@ export function validate(cfg: Config, q: QuoteRequest, today = new Date().toISOS
     else if (!arr.rate && /^\d{4}-\d{2}-\d{2}$/.test(q.startDate || "")) { const why = lodgeProblem(lodge, [q.startDate], q.childAges); if (why) e.push(`${why} Enter the camp's rate for night 1 in ${arrArea.name}.`); }
   }
   const firstPlace = arrArea?.name ?? cfg.arrival.name;
+  const arrDay = staff ? q.arrival?.dayTrip : undefined;
+  if (arrDay) {
+    if (!cfg.feeZones.some((z) => z.id === arrDay.feeZoneId)) e.push(`Choose the park for the day visit from ${firstPlace} on night 1.`);
+    else if (arrDay.days !== 1) e.push(`The day visit from ${firstPlace} on night 1 can last 1 day.`);
+  }
   const minNeeded = q.stops.reduce((a, st) => a + (staff ? 1 : cfg.areas.find((x) => x.id === st.areaId)?.minNights ?? 1), 0);
   if (q.stops.length && minNeeded > safariNights)
     e.push(`These areas need at least ${minNeeded + 1} nights in total (${minNeeded} on safari + 1 in ${firstPlace}). Add nights or remove an area.`);
@@ -427,19 +433,22 @@ export function quote(cfg: Config, q: QuoteRequest, today?: string, opts: QuoteO
     // Rule 5: vehicle entry for each day in the park
     if (zone.vehicleDay > 0) lines.push({ group: "park", label: `${zone.name} vehicle entry: ${area.name}, ${times(n, "day")}`, calc: `${vehicles} vehicle${vehicles > 1 ? "s" : ""} × ${money(zone.vehicleDay)} × ${times(n, "day")}`, cost: r2(vehicles * zone.vehicleDay * n) });
   };
+  // Day visit from where they sleep (staff proposals): entry + vehicle entry per day, no concession (staying outside the park)
+  const dayVisit = (from: string, dt?: DayTrip) => {
+    const dz = opts.staff && dt ? cfg.feeZones.find((z) => z.id === dt.feeZoneId) : undefined;
+    if (!dz || !(dt!.days > 0)) return;
+    const d = dt!.days;
+    lines.push({ group: "park", label: `${dz.name} entry, day visit from ${from} (no concession), ${times(d, "day")}`, calc: `(${ppCalc(dz.adultDay, dz.childDay)}) × ${times(d, "day")}`, cost: r2(pp(dz.adultDay, dz.childDay) * d) });
+    if (dz.vehicleDay > 0) lines.push({ group: "park", label: `${dz.name} vehicle entry, day visit from ${from}, ${times(d, "day")}`, calc: `${vehicles} vehicle${vehicles > 1 ? "s" : ""} × ${money(dz.vehicleDay)} × ${times(d, "day")}`, cost: r2(vehicles * dz.vehicleDay * d) });
+  };
   if (arr && arrArea) parkFees(arrArea, cfg.lodges.find((l) => l.id === arr.lodgeId), 1);
+  dayVisit(arrArea?.name ?? cfg.arrival.name, q.arrival?.dayTrip);
   let night = 1;
   for (const st of q.stops) {
     const area = cfg.areas.find((a) => a.id === st.areaId)!;
     const lodge = cfg.lodges.find((l) => l.id === st.lodgeId);
     for (let k = 0; k < st.nights; k++) { stayAt(st.lodgeId, night, `Night ${night + 1} ${area.name}`, st.rate); night++; }
-    // Day visit from here (staff proposals): entry + vehicle entry per day, no concession (staying outside the park)
-    const dz = opts.staff && st.dayTrip ? cfg.feeZones.find((z) => z.id === st.dayTrip!.feeZoneId) : undefined;
-    if (dz && st.dayTrip!.days > 0) {
-      const d = st.dayTrip!.days;
-      lines.push({ group: "park", label: `${dz.name} entry, day visit from ${area.name} (no concession), ${times(d, "day")}`, calc: `(${ppCalc(dz.adultDay, dz.childDay)}) × ${times(d, "day")}`, cost: r2(pp(dz.adultDay, dz.childDay) * d) });
-      if (dz.vehicleDay > 0) lines.push({ group: "park", label: `${dz.name} vehicle entry, day visit from ${area.name}, ${times(d, "day")}`, calc: `${vehicles} vehicle${vehicles > 1 ? "s" : ""} × ${money(dz.vehicleDay)} × ${times(d, "day")}`, cost: r2(vehicles * dz.vehicleDay * d) });
-    }
+    dayVisit(area.name, st.dayTrip);
     parkFees(area, lodge, st.nights);
   }
   // Rule 3: Ngorongoro Conservation Area transit — one NCA day for each drive between east and west without a night in the NCA
@@ -460,7 +469,7 @@ export function quote(cfg: Config, q: QuoteRequest, today?: string, opts: QuoteO
   // The crater also needs an NCA entry day if the trip isn't in the NCA anyway (counted with the add-on).
   let addonFeeBase = 0;
   for (const ad of chosenAddons(cfg, q)) {
-    const ncaDayVisit = !!opts.staff && q.stops.some((st) => st.dayTrip?.feeZoneId === s.ncaZoneId && st.dayTrip.days > 0);
+    const ncaDayVisit = !!opts.staff && [...q.stops, ...(q.arrival ? [q.arrival] : [])].some((st) => st.dayTrip?.feeZoneId === s.ncaZoneId && st.dayTrip.days > 0);
     if (ad.id === "crater" && !(crossings > 0 || sides.includes("nca") || ncaDayVisit)) ncaDay("entry for the crater day", 1, "extras");
     const group: Group = "extras";
     const n0 = lines.length;
