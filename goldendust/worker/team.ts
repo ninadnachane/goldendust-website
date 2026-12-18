@@ -134,7 +134,7 @@ export async function teamApi(req: Request, env: TeamEnv, p: string, who: string
       return jsonRes({
         guest: { name: d.client, ref: `${row.ref}${row.version > 1 ? ` v${row.version}` : ""}` }, trip: d.trip, options: proposalOptions(config, d),
         ok: q.ok && !draftProblems(config, d).length, errors: q.errors, priced: q.priced, perPerson: q.totals.perPerson, people: q.people,
-        custom: { letter: d.letter, notes: d.notes, stopText: d.trip.stops.map((s) => s.text || ""), lastDay: d.lastDay.title || d.lastDay.text ? d.lastDay : null },
+        custom: { letter: d.letter, notes: d.notes, stopText: d.trip.stops.map((s) => s.text || ""), arrival: d.arrival.areaId ? { areaId: d.arrival.areaId, lodgeId: d.arrival.lodgeId, text: d.arrival.text || "" } : null, lastDay: d.lastDay.title || d.lastDay.text ? d.lastDay : null },
       });
     }
     const { results } = await env.DB.prepare("SELECT id, version, created_at, created_by, total FROM proposals WHERE ref = ? ORDER BY version DESC").bind(row.ref).all();
@@ -157,7 +157,7 @@ export async function teamApi(req: Request, env: TeamEnv, p: string, who: string
 const SYSTEM = `You edit a safari proposal for Golden Dust Safaris, a tour operator in Tanzania. Staff tell you what to change. You return the WHOLE updated proposal as JSON.
 
 The proposal:
-- trip.startDate (YYYY-MM-DD) is the arrival day. Night 1 is always the arrival night in Arusha and is added automatically: never put Arusha arrival in stops.
+- trip.startDate (YYYY-MM-DD) is the arrival day. Night 1 is the arrival night and is added automatically: never put it in stops. By default it is in Arusha (arrival.areaId empty). Only when staff ask for night 1 somewhere else, set arrival {areaId, lodgeId} like a stop.
 - trip.stops are the nights after that, in order: {areaId, nights, lodgeId, rate?, text?}. The nights of all stops must add up to trip.totalNights - 1. If staff add or remove nights, change totalNights to match.
 - trip.adults, trip.childAges (ages of children), trip.addons (ids from planner.addons), trip.extraLines.
 - customAreas: places that are not in planner.areas, e.g. {id:"x-zanzibar", name:"Zanzibar", feeZoneId:"", side:"east", blurb:"..."}. feeZoneId is "" when no park fees apply there, otherwise an id from planner.feeZones. side: "east" (by road: Arusha, Tarangire, Manyara, Karatu, Lake Natron, Lake Eyasi), "nca" (Ngorongoro Conservation Area, incl. Ndutu), "west" (Serengeti), "away" (reached by flight, off the safari route, no safari vehicle there: Zanzibar, Mafia, Ruaha, Nyerere/Selous).

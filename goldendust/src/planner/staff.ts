@@ -11,10 +11,13 @@ export type CustomLodge = {
   childBands?: ChildBand[]; description: string; images: string[]; rate: StopRate;
 };
 export type DraftStop = { areaId: string; nights: number; lodgeId: string; rate?: StopRate; dayTrip?: DayTrip; text?: string };
+// Night 1: empty areaId = the standard Arusha hotel (fixed rate); otherwise a camp in that area, priced like a stop.
+export type DraftArrival = { areaId: string; lodgeId: string; rate?: StopRate; text?: string };
 export type Draft = {
   client: string;
   lang: string;
   trip: { startDate: string; adults: number; childAges: number[]; totalNights: number; stops: DraftStop[]; addons: string[]; extraLines: ExtraLine[] };
+  arrival: DraftArrival;
   customAreas: CustomArea[];
   customLodges: CustomLodge[];
   letter: string[]; // postcard paragraphs from Joshua; empty = the standard text
@@ -74,6 +77,11 @@ export function cleanDraft(raw: any): Draft {
         return { group: GROUPS.includes(x?.group) ? x.group : "accommodation", label, per: ["person", "vehicle", "booking"].includes(x?.per) ? x.per : "person", price: num(x?.price), childPrice: num(x?.childPrice), times: int(x?.times ?? 1, 1, 60) };
       }),
     },
+    arrival: ((a: any): DraftArrival => {
+      const areaId = str(a?.areaId, 60);
+      if (!areaId) return { areaId: "", lodgeId: "" };
+      return { areaId, lodgeId: str(a?.lodgeId, 60), ...(hasRate(a?.rate) ? { rate: rate(a.rate) } : {}), ...(para(a?.text, 400) ? { text: para(a.text, 400) } : {}) };
+    })(raw?.arrival),
     customAreas,
     customLodges,
     letter: arr(raw?.letter, 3, (p) => para(p, 700) || null),
@@ -106,7 +114,9 @@ export const proposalQuote = (cfg: Config, d: Draft, today?: string) => {
   const c = proposalConfig(cfg, d);
   // a staff-typed stop rate only applies when it has a double rate (the base for children and rooms)
   const stops = d.trip.stops.map((s) => ({ areaId: s.areaId, nights: s.nights, lodgeId: s.lodgeId, ...(s.rate && s.rate.double > 0 ? { rate: s.rate } : {}), ...(s.dayTrip ? { dayTrip: s.dayTrip } : {}) }));
-  return quote(c, { ...d.trip, stops }, today, { staff: true });
+  const a = d.arrival;
+  const arrival = a.areaId ? { areaId: a.areaId, lodgeId: a.lodgeId, ...(a.rate && a.rate.double > 0 ? { rate: a.rate } : {}) } : undefined;
+  return quote(c, { ...d.trip, stops, ...(arrival ? { arrival } : {}) }, today, { staff: true });
 };
 
 /** Options for the PDF page: the public options of the proposal's config, with stop texts and the custom letter. */
@@ -136,6 +146,7 @@ export function guardPrices(next: Draft, prev: Draft, instruction: string, known
   const prevNums = (d: Draft) => [
     ...d.customLodges.flatMap((l) => Object.values(l.rate)),
     ...d.trip.stops.flatMap((s) => (s.rate ? Object.values(s.rate) : [])),
+    ...(d.arrival?.rate ? Object.values(d.arrival.rate) : []),
     ...d.trip.extraLines.flatMap((x) => [x.price, x.childPrice]),
   ];
   for (const n of prevNums(prev)) add(n);
@@ -147,6 +158,7 @@ export function guardPrices(next: Draft, prev: Draft, instruction: string, known
   };
   d.customLodges.forEach((l) => fixRate(l.rate, l.name));
   d.trip.stops.forEach((s) => s.rate && fixRate(s.rate, `the stop in ${s.areaId}`));
+  if (d.arrival?.rate) fixRate(d.arrival.rate, "night 1");
   d.trip.extraLines.forEach((x) => {
     if (!ok(x.price)) { warnings.push(`The AI suggested $${x.price} for "${x.label}", but that figure isn't in your instructions. Enter the real price.`); x.price = 0; }
     if (!ok(x.childPrice)) { warnings.push(`The AI suggested a child price of $${x.childPrice} for "${x.label}", but that figure isn't in your instructions. Enter the real price.`); x.childPrice = 0; }
@@ -163,6 +175,7 @@ export function draftProblems(cfg: Config, d: Draft): string[] {
     if (!(l.rate.double > 0)) out.push(`${l.name}: enter the rate per person sharing (double).`);
   }
   for (const x of d.trip.extraLines) if (!(x.price > 0)) out.push(`"${x.label}": enter the price.`);
+  if (d.arrival.areaId && d.arrival.rate && !(d.arrival.rate.double > 0)) out.push(`The rate you entered for night 1 (${c.lodges.find((l) => l.id === d.arrival.lodgeId)?.name ?? "the arrival camp"}) needs a double rate per person.`);
   for (const s of d.trip.stops) if (s.rate && !(s.rate.double > 0)) out.push(`The rate you entered for ${c.lodges.find((l) => l.id === s.lodgeId)?.name ?? "a stop"} needs a double rate per person.`);
   return out;
 }

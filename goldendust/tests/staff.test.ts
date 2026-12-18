@@ -145,3 +145,25 @@ test("a day visit into the Ngorongoro area covers the crater day's entry", () =>
   assert.equal(q.ok, true, q.errors.join("; "));
   assert.equal(q.lines.filter((l) => /Ngorongoro|NCA/i.test(l.label) && /entry/.test(l.label)).length, 1);
 });
+
+test("night 1 can be somewhere other than Arusha, priced like a one-night stop", () => {
+  const plain = proposalQuote(cfg, draft(), TODAY);
+  // empty arrival = the standard Arusha night at the fixed rate
+  assert.ok(plain.lines.some((l) => /^Night 1 Arusha/.test(l.label)));
+  // Karatu (outside the parks): the camp's own rate for night 1, no park fees, no fixed Arusha line
+  const kar = proposalQuote(cfg, draft({ arrival: { areaId: "karatu", lodgeId: "karatu-comfort" } }), TODAY);
+  assert.equal(kar.ok, true, kar.errors.join("; "));
+  assert.ok(!kar.lines.some((l) => /Arusha/.test(l.label) && l.group === "accommodation"));
+  assert.ok(kar.lines.some((l) => /^Night 1 Karatu.*karatu|^Night 1 Karatu/i.test(l.label)));
+  assert.equal(kar.totals.park, plain.totals.park);
+  // a camp inside a park: entry, concession and vehicle entry for that night
+  const tar = proposalQuote(cfg, draft({ arrival: { areaId: "tarangire", lodgeId: "tarangire-comfort" } }), TODAY);
+  assert.equal(tar.ok, true, tar.errors.join("; "));
+  assert.ok(tar.totals.park > plain.totals.park);
+  // no camp chosen → a problem to fix; a typed-in rate replaces the camp's rate
+  assert.equal(proposalQuote(cfg, draft({ arrival: { areaId: "karatu", lodgeId: "" } }), TODAY).ok, false);
+  const typed = proposalQuote(cfg, draft({ arrival: { areaId: "karatu", lodgeId: "karatu-comfort", rate: { single: 0, double: 100, triple: 0, child: 40 } } }), TODAY);
+  assert.equal(typed.lines.find((l) => /^Night 1 /.test(l.label))!.cost, 2 * 100 + 40);
+  // the public planner ignores it
+  assert.equal(quote(cfg, { ...base(), arrival: { areaId: "karatu", lodgeId: "karatu-comfort" } }, TODAY).totals.total, quote(cfg, base(), TODAY).totals.total);
+});

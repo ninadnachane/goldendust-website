@@ -64,7 +64,8 @@
     type Extra = { group: string; label: string; per: string; price: number; childPrice: number; times: number };
     type CArea = { id: string; name: string; feeZoneId: string; side: string; blurb: string };
     type CLodge = { id: string; name: string; areaId: string; category: string; insidePark: boolean; feeZoneId?: string; childBands?: { from: number; to: number; pct?: number }[]; description: string; images: string[]; rate: Rate };
-    type Draft = { client: string; lang: string; trip: { startDate: string; adults: number; childAges: number[]; totalNights: number; stops: Stop[]; addons: string[]; extraLines: Extra[] }; customAreas: CArea[]; customLodges: CLodge[]; letter: string[]; notes: string[]; lastDay: { title: string; text: string } };
+    type Arrival = { areaId: string; lodgeId: string; rate?: Rate; text?: string };
+    type Draft = { client: string; lang: string; trip: { startDate: string; adults: number; childAges: number[]; totalNights: number; stops: Stop[]; addons: string[]; extraLines: Extra[] }; arrival: Arrival; customAreas: CArea[]; customLodges: CLodge[]; letter: string[]; notes: string[]; lastDay: { title: string; text: string } };
     type Opts = {
       version: number | null;
       settings: { childMinAge: number; childMaxAge: number };
@@ -90,7 +91,7 @@
     let dirty = false;
     const openBoxes = new Set<string>(); // which fold-outs are open (kept across re-renders)
 
-    const blank = (): Draft => ({ client: "", lang: "en", trip: { startDate: "", adults: 2, childAges: [], totalNights: 1, stops: [], addons: [], extraLines: [] }, customAreas: [], customLodges: [], letter: [], notes: [], lastDay: { title: "", text: "" } });
+    const blank = (): Draft => ({ client: "", lang: "en", trip: { startDate: "", adults: 2, childAges: [], totalNights: 1, stops: [], addons: [], extraLines: [] }, arrival: { areaId: "", lodgeId: "" }, customAreas: [], customLodges: [], letter: [], notes: [], lastDay: { title: "", text: "" } });
     const zeroRate = (): Rate => ({ single: 0, double: 0, triple: 0, child: 0 });
     const api = async (url: string, init: RequestInit & { json?: unknown } = {}) => {
       const r = await fetch(url, { ...init, credentials: "same-origin", headers: init.json !== undefined ? { "content-type": "application/json" } : init.headers, body: init.json !== undefined ? JSON.stringify(init.json) : init.body });
@@ -120,6 +121,22 @@
     const bandsTxt = (b?: { from: number; to: number; pct?: number }[]) => (b || []).map((x) => `${x.from}-${x.to}${x.pct != null ? `: ${x.pct}%` : ""}`).join(", ");
     const parseBands = (txt: string) => txt.split(/[,;]/).map((p) => p.trim().match(/^(\d{1,2})\s*[-–]\s*(\d{1,2})\s*(?::\s*(\d+(?:\.\d+)?)\s*%?)?$/)).filter(Boolean).map((m) => ({ from: +m![1], to: +m![2], ...(m![3] != null ? { pct: +m![3] } : {}) }));
 
+    // Night 1: the standard Arusha hotel (fixed rate from admin) or a camp somewhere else, priced like a stop.
+    function arrivalBox(dated: boolean) {
+      const a = (D.arrival ??= { areaId: "", lodgeId: "" });
+      const dates = dated ? [D.trip.startDate] : [];
+      const camps = a.areaId ? lodgesIn(a.areaId) : [];
+      const lodge = camps.find((c) => c.id === a.lodgeId);
+      const noRate = !!lodge && !lodge.custom && missingRate(lodge.open, dates);
+      return `<div class="stop">
+          <div class="stop__top"><b>${dated ? `${esc(day(D.trip.startDate))} · ` : ""}Arrival, night 1</b></div>
+          <label class="grow">Where ${sel([["", "Arusha (standard hotel, fixed rate)"], ...allAreas().map((x) => [x.id, x.name] as [string, string])], a.areaId, `data-k="arrival.areaId" data-t="str" data-re`)}</label>
+          ${a.areaId ? `<label>Stay at ${sel([["", camps.length ? "Choose a camp" : "No camps here yet"], ...camps.map((c) => [c.id, `${c.name} · ${catName(c.category)}${!c.custom && missingRate(c.open, dates) ? " · no rate on this date" : ""}`] as [string, string])], a.lodgeId, `data-k="arrival.lodgeId" data-t="str" data-re`)}</label>` : ""}
+          ${noRate && !a.rate ? `<p class="warn">This camp has no rate for this date in admin. <button type="button" class="linkbtn" data-arrrate>Type in its rate</button></p>` : ""}
+          ${a.rate ? `<div class="sub"><p class="sub__h">Rate for night 1 <button type="button" class="linkbtn" data-rmarrrate>${noRate ? "Remove" : "Use the admin rate"}</button></p>${rateInputs("arrival.rate", a.rate)}</div>` : ""}
+        </div>`;
+    }
+
     function renderForm() {
       const t = D.trip;
       t.totalNights = 1 + t.stops.reduce((a, s) => a + (s.nights || 0), 0);
@@ -130,7 +147,7 @@
       const step1 = `<section class="step"><h2><span class="num">1</span> Who's travelling</h2>
         <div class="grid">
           <label>Client name <input type="text" data-k="client" data-t="str" value="${esc(D.client)}" placeholder="Anna Rossi" autocomplete="off"></label>
-          <label>Arrival in Arusha <input type="date" data-k="trip.startDate" data-t="str" data-re value="${esc(t.startDate)}"></label>
+          <label>Arrival date <input type="date" data-k="trip.startDate" data-t="str" data-re value="${esc(t.startDate)}"></label>
           <label>Adults ${stepper("trip.adults", t.adults, "Adults")}</label>
           <label>PDF language ${sel(LANGS, D.lang, `data-k="lang" data-t="str"`)}</label>
         </div>
@@ -164,7 +181,7 @@
       }).join("");
       const end = dated ? addDays(t.startDate, t.totalNights) : "";
       const step2 = `<section class="step"><h2><span class="num">2</span> Where they stay</h2>
-        <div class="fixed">${dated ? `${esc(day(t.startDate))} · ` : ""}Arrive in Arusha, rest day</div>
+        ${arrivalBox(dated)}
         ${stops}
         <button type="button" class="btn wide" data-addstop>+ Add a stop</button>
         <div class="fixed">${dated ? `${esc(day(end))} · ` : ""}${D.lastDay.title ? esc(D.lastDay.title) : "Back to Arusha, flight home"}</div>
@@ -179,7 +196,7 @@
       try { by.value = localStorage.getItem("gd_team_by") || ""; } catch {}
 
       // fold-outs below the AI box
-      const dayTexts = t.stops.map((s, i) => `<label>${esc(areaName(s.areaId) || `Stop ${i + 1}`)}<textarea rows="2" data-k="trip.stops.${i}.text" data-t="str" placeholder="Leave empty for the standard text">${esc(s.text || "")}</textarea></label>`).join("");
+      const dayTexts = (D.arrival?.areaId ? `<label>Night 1, ${esc(areaName(D.arrival.areaId) || "arrival")}<textarea rows="2" data-k="arrival.text" data-t="str" placeholder="Leave empty for the standard text">${esc(D.arrival.text || "")}</textarea></label>` : "") + t.stops.map((s, i) => `<label>${esc(areaName(s.areaId) || `Stop ${i + 1}`)}<textarea rows="2" data-k="trip.stops.${i}.text" data-t="str" placeholder="Leave empty for the standard text">${esc(s.text || "")}</textarea></label>`).join("");
       const words = `<div class="col">
           <label>Postcard from Joshua, first paragraph<textarea rows="3" data-k="letter.0" data-t="str" placeholder="Leave empty for the standard text">${esc(D.letter[0] || "")}</textarea></label>
           <label>Postcard, second paragraph<textarea rows="2" data-k="letter.1" data-t="str">${esc(D.letter[1] || "")}</textarea></label>
@@ -254,6 +271,7 @@
       const el = e.target as HTMLInputElement;
       if (!el.dataset?.k || !inEditor(el)) return;
       setPath(el.dataset.k, value(el));
+      if (el.dataset.k === "arrival.areaId") { D.arrival.lodgeId = ""; delete D.arrival.rate; }
       if (/^trip\.stops\.\d+\.areaId$/.test(el.dataset.k)) setPath(el.dataset.k.replace(/areaId$/, "lodgeId"), "");
       if (el.tagName !== "SELECT" && el.type !== "date" && el.type !== "checkbox") changed(false);
     });
@@ -281,14 +299,16 @@
       else if (d.rmstop) t.stops.splice(+d.rmstop, 1);
       else if (d.up && +d.up > 0) t.stops.splice(+d.up - 1, 0, t.stops.splice(+d.up, 1)[0]);
       else if (d.down && +d.down < t.stops.length - 1) t.stops.splice(+d.down + 1, 0, t.stops.splice(+d.down, 1)[0]);
+      else if ("arrrate" in d) D.arrival.rate = zeroRate();
+      else if ("rmarrrate" in d) delete D.arrival.rate;
       else if (d.addrate) t.stops[+d.addrate].rate = zeroRate();
       else if (d.rmrate) delete t.stops[+d.rmrate].rate;
       else if (d.addday) t.stops[+d.addday].dayTrip = { feeZoneId: "", days: 1 };
       else if (d.rmday) delete t.stops[+d.rmday].dayTrip;
       else if ("addcamp" in d) D.customLodges.push({ id: `x-camp-${Date.now().toString(36)}`, name: "", areaId: "", category: "comfort", insidePark: false, description: "", images: [], rate: zeroRate() });
-      else if (d.rmcamp) { const id = D.customLodges[+d.rmcamp].id; D.customLodges.splice(+d.rmcamp, 1); t.stops.forEach((s) => { if (s.lodgeId === id) s.lodgeId = ""; }); }
+      else if (d.rmcamp) { const id = D.customLodges[+d.rmcamp].id; D.customLodges.splice(+d.rmcamp, 1); t.stops.forEach((s) => { if (s.lodgeId === id) s.lodgeId = ""; }); if (D.arrival.lodgeId === id) D.arrival.lodgeId = ""; }
       else if ("addplace" in d) D.customAreas.push({ id: `x-place-${Date.now().toString(36)}`, name: "", feeZoneId: "", side: "east", blurb: "" });
-      else if (d.rmplace) { const id = D.customAreas[+d.rmplace].id; D.customAreas.splice(+d.rmplace, 1); t.stops.forEach((s) => { if (s.areaId === id) { s.areaId = ""; s.lodgeId = ""; } }); }
+      else if (d.rmplace) { const id = D.customAreas[+d.rmplace].id; D.customAreas.splice(+d.rmplace, 1); t.stops.forEach((s) => { if (s.areaId === id) { s.areaId = ""; s.lodgeId = ""; } }); if (D.arrival.areaId === id) D.arrival = { areaId: "", lodgeId: "" }; }
       else if ("addx" in d) t.extraLines.push({ group: "accommodation", label: "", per: "person", price: 0, childPrice: 0, times: 1 });
       else if (d.rmx) t.extraLines.splice(+d.rmx, 1);
       else if (d.rmpic) { const [i, j] = d.rmpic.split(":").map(Number); D.customLodges[i].images.splice(j, 1); }
