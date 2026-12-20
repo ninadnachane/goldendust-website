@@ -182,7 +182,7 @@
  {
   "name": "Serengeti Safari Lodge",
   "area": "central-serengeti",
-  "tier": "Comfort"
+  "tier": "Premium"
  },
  {
   "name": "Serengeti Classic View (Central)",
@@ -245,7 +245,7 @@
   "tier": "Luxury"
  },
  {
-  "name": "Ole Serai Luxury",
+  "name": "Ole Serai Luxury Camp Seronera",
   "area": "central-serengeti",
   "tier": "Luxury"
  },
@@ -388,5 +388,75 @@
   "name": "Kati Kati Camp (North Serengeti)",
   "area": "north-serengeti",
   "tier": "Premium"
+ },
+ {
+  "name": "Meliá Serengeti Lodge",
+  "area": "western-serengeti",
+  "tier": "Luxury"
+ },
+ {
+  "name": "Ole Serai Luxury Camp Turner Springs",
+  "area": "central-serengeti",
+  "tier": "Luxury"
+ },
+ {
+  "name": "Ole Serai Luxury Camp Moru Kopjes",
+  "area": "central-serengeti",
+  "tier": "Luxury"
+ },
+ {
+  "name": "Tarangire Kuro Treetops Lodge",
+  "area": "tarangire",
+  "tier": "Luxury"
+ },
+ {
+  "name": "Lake Manyara Kilimamoja Lodge",
+  "area": "lake-manyara",
+  "tier": "Luxury"
+ },
+ {
+  "name": "Ngorongoro Oldeani Mountain Lodge",
+  "area": "karatu",
+  "tier": "Luxury"
+ },
+ {
+  "name": "Ikoma Wild Camp",
+  "area": "western-serengeti",
+  "tier": "Comfort"
+ },
+ {
+  "name": "Serengeti Wild Camp",
+  "area": "central-serengeti",
+  "tier": "Comfort"
+ },
+ {
+  "name": "Serengeti Wildebeest Camp",
+  "area": "central-serengeti",
+  "tier": "Comfort"
+ },
+ {
+  "name": "Ngorongoro Wild Camp",
+  "area": "ngorongoro",
+  "tier": "Comfort"
+ },
+ {
+  "name": "Ngorongoro Safari Lodge",
+  "area": "ngorongoro",
+  "tier": "Premium"
+ },
+ {
+  "name": "High View Hotel",
+  "area": "karatu",
+  "tier": "Comfort"
+ },
+ {
+  "name": "Highview Coffee Lodge",
+  "area": "karatu",
+  "tier": "Comfort"
+ },
+ {
+  "name": "Sunset Village Lodge",
+  "area": "karatu",
+  "tier": "Comfort"
  }
 ]

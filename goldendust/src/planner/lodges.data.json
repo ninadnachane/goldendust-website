@@ -314,6 +314,32 @@
   "insidePark": true
  },
  {
+  "id": "serengeti-safari-lodge",
+  "name": "Serengeti Safari Lodge",
+  "areaId": "central-serengeti",
+  "category": "premium",
+  "active": true,
+  "periods": [
+   {
+    "season": "All Year",
+    "from": "01-01",
+    "to": "12-31",
+    "single": 270,
+    "double": 220,
+    "triple": 0,
+    "child": 110
+   }
+  ],
+  "childBands": [
+   {
+    "from": 3,
+    "to": 16,
+    "pct": 50
+   }
+  ],
+  "insidePark": true
+ },
+ {
   "id": "out-in-africa-serengeti-camp",
   "name": "Out in Africa Serengeti Camp",
   "areaId": "central-serengeti",
@@ -1303,6 +1329,68 @@
   "insidePark": true
  },
  {
+  "id": "kati-kati-camp-central",
+  "name": "Kati Kati Camp (Central)",
+  "areaId": "central-serengeti",
+  "category": "premium",
+  "active": true,
+  "periods": [
+   {
+    "season": "High Season",
+    "from": "01-01",
+    "to": "03-31",
+    "single": 267,
+    "double": 187,
+    "triple": 162,
+    "child": 93.5
+   },
+   {
+    "season": "Low Season",
+    "from": "04-01",
+    "to": "05-31",
+    "single": 222,
+    "double": 156,
+    "triple": 136,
+    "child": 78
+   },
+   {
+    "season": "High Season",
+    "from": "06-01",
+    "to": "10-31",
+    "single": 267,
+    "double": 187,
+    "triple": 162,
+    "child": 93.5
+   },
+   {
+    "season": "Shoulder Season",
+    "from": "11-01",
+    "to": "12-15",
+    "single": 244,
+    "double": 171,
+    "triple": 149,
+    "child": 85.5
+   },
+   {
+    "season": "High Season",
+    "from": "12-16",
+    "to": "12-31",
+    "single": 267,
+    "double": 187,
+    "triple": 162,
+    "child": 93.5
+   }
+  ],
+  "childBands": [
+   {
+    "from": 3,
+    "to": 15,
+    "pct": 50
+   }
+  ],
+  "insidePark": true
+ },
+ {
   "id": "kati-kati-camp-ndutu",
   "name": "Kati Kati Camp (Ndutu)",
   "areaId": "ndutu",
@@ -1548,5 +1636,763 @@
    }
   ],
   "insidePark": true
+ },
+ {
+  "id": "melia-serengeti-lodge",
+  "name": "Meliá Serengeti Lodge",
+  "areaId": "west-serengeti",
+  "category": "luxury",
+  "active": true,
+  "periods": [
+   {
+    "season": "Peak Season",
+    "from": "01-01",
+    "to": "01-03",
+    "single": 890,
+    "double": 555,
+    "triple": 499.5,
+    "child": 277.5
+   },
+   {
+    "season": "High Season",
+    "from": "01-04",
+    "to": "02-29",
+    "single": 700,
+    "double": 437.5,
+    "triple": 393.75,
+    "child": 218.75
+   },
+   {
+    "season": "Shoulder Season",
+    "from": "03-01",
+    "to": "03-31",
+    "single": 435,
+    "double": 272.5,
+    "triple": 245.25,
+    "child": 136.25
+   },
+   {
+    "season": "Low Season",
+    "from": "04-01",
+    "to": "05-31",
+    "single": 390,
+    "double": 242.5,
+    "triple": 218.25,
+    "child": 121.25
+   },
+   {
+    "season": "Peak Season",
+    "from": "06-01",
+    "to": "08-31",
+    "single": 890,
+    "double": 555,
+    "triple": 499.5,
+    "child": 277.5
+   },
+   {
+    "season": "High Season",
+    "from": "09-01",
+    "to": "10-31",
+    "single": 700,
+    "double": 437.5,
+    "triple": 393.75,
+    "child": 218.75
+   },
+   {
+    "season": "Shoulder Season",
+    "from": "11-01",
+    "to": "12-21",
+    "single": 435,
+    "double": 272.5,
+    "triple": 245.25,
+    "child": 136.25
+   },
+   {
+    "season": "Peak Season",
+    "from": "12-22",
+    "to": "12-31",
+    "single": 890,
+    "double": 555,
+    "triple": 499.5,
+    "child": 277.5
+   }
+  ],
+  "childBands": [
+   {
+    "from": 0,
+    "to": 3,
+    "pct": 0
+   },
+   {
+    "from": 4,
+    "to": 11,
+    "pct": 50
+   }
+  ],
+  "insidePark": true
+ },
+ {
+  "id": "ole-serai-luxury-camp-seronera",
+  "name": "Ole Serai Luxury Camp Seronera",
+  "areaId": "central-serengeti",
+  "category": "luxury",
+  "active": true,
+  "periods": [
+   {
+    "season": "High Season",
+    "from": "01-01",
+    "to": "03-31",
+    "single": 859,
+    "double": 537,
+    "triple": 501.2,
+    "child": 322.2
+   },
+   {
+    "season": "Low Season",
+    "from": "04-01",
+    "to": "05-31",
+    "single": 578,
+    "double": 361,
+    "triple": 336.9333,
+    "child": 216.6
+   },
+   {
+    "season": "High Season",
+    "from": "06-01",
+    "to": "06-30",
+    "single": 859,
+    "double": 537,
+    "triple": 501.2,
+    "child": 322.2
+   },
+   {
+    "season": "Peak Season",
+    "from": "07-01",
+    "to": "10-31",
+    "single": 947,
+    "double": 592,
+    "triple": 552.5333,
+    "child": 355.2
+   },
+   {
+    "season": "High Season",
+    "from": "11-01",
+    "to": "12-19",
+    "single": 859,
+    "double": 537,
+    "triple": 501.2,
+    "child": 322.2
+   },
+   {
+    "season": "Peak Season",
+    "from": "12-20",
+    "to": "12-31",
+    "single": 947,
+    "double": 592,
+    "triple": 552.5333,
+    "child": 355.2
+   }
+  ],
+  "childBands": [
+   {
+    "from": 0,
+    "to": 5,
+    "pct": 0
+   },
+   {
+    "from": 6,
+    "to": 15,
+    "pct": 60
+   }
+  ],
+  "insidePark": true
+ },
+ {
+  "id": "ole-serai-luxury-camp-turner-springs",
+  "name": "Ole Serai Luxury Camp Turner Springs",
+  "areaId": "central-serengeti",
+  "category": "luxury",
+  "active": true,
+  "periods": [
+   {
+    "season": "High Season",
+    "from": "01-01",
+    "to": "03-31",
+    "single": 736,
+    "double": 460,
+    "triple": 429.3333,
+    "child": 276
+   },
+   {
+    "season": "Low Season",
+    "from": "04-01",
+    "to": "05-31",
+    "single": 490,
+    "double": 306,
+    "triple": 285.6,
+    "child": 183.6
+   },
+   {
+    "season": "High Season",
+    "from": "06-01",
+    "to": "06-30",
+    "single": 736,
+    "double": 460,
+    "triple": 429.3333,
+    "child": 276
+   },
+   {
+    "season": "Peak Season",
+    "from": "07-01",
+    "to": "10-31",
+    "single": 806,
+    "double": 504,
+    "triple": 470.4,
+    "child": 302.4
+   },
+   {
+    "season": "High Season",
+    "from": "11-01",
+    "to": "12-19",
+    "single": 736,
+    "double": 460,
+    "triple": 429.3333,
+    "child": 276
+   },
+   {
+    "season": "Peak Season",
+    "from": "12-20",
+    "to": "12-31",
+    "single": 806,
+    "double": 504,
+    "triple": 470.4,
+    "child": 302.4
+   }
+  ],
+  "childBands": [
+   {
+    "from": 0,
+    "to": 5,
+    "pct": 0
+   },
+   {
+    "from": 6,
+    "to": 15,
+    "pct": 60
+   }
+  ],
+  "insidePark": true
+ },
+ {
+  "id": "ole-serai-luxury-camp-moru-kopjes",
+  "name": "Ole Serai Luxury Camp Moru Kopjes",
+  "areaId": "central-serengeti",
+  "category": "luxury",
+  "active": true,
+  "periods": [
+   {
+    "season": "High Season",
+    "from": "01-01",
+    "to": "03-31",
+    "single": 630,
+    "double": 394,
+    "triple": 367.7333,
+    "child": 236.4
+   },
+   {
+    "season": "Low Season",
+    "from": "04-01",
+    "to": "05-31",
+    "single": 419,
+    "double": 262,
+    "triple": 244.5333,
+    "child": 157.2
+   },
+   {
+    "season": "High Season",
+    "from": "06-01",
+    "to": "06-30",
+    "single": 630,
+    "double": 394,
+    "triple": 367.7333,
+    "child": 236.4
+   },
+   {
+    "season": "Peak Season",
+    "from": "07-01",
+    "to": "10-31",
+    "single": 701,
+    "double": 438,
+    "triple": 408.8,
+    "child": 262.8
+   },
+   {
+    "season": "High Season",
+    "from": "11-01",
+    "to": "12-19",
+    "single": 630,
+    "double": 394,
+    "triple": 367.7333,
+    "child": 236.4
+   },
+   {
+    "season": "Peak Season",
+    "from": "12-20",
+    "to": "12-31",
+    "single": 701,
+    "double": 438,
+    "triple": 408.8,
+    "child": 262.8
+   }
+  ],
+  "childBands": [
+   {
+    "from": 0,
+    "to": 5,
+    "pct": 0
+   },
+   {
+    "from": 6,
+    "to": 15,
+    "pct": 60
+   }
+  ],
+  "insidePark": true
+ },
+ {
+  "id": "tarangire-kuro-treetops-lodge",
+  "name": "Tarangire Kuro Treetops Lodge",
+  "areaId": "tarangire",
+  "category": "luxury",
+  "active": true,
+  "periods": [
+   {
+    "season": "High Season",
+    "from": "01-01",
+    "to": "03-31",
+    "single": 842,
+    "double": 526,
+    "triple": 490.9333,
+    "child": 315.6
+   },
+   {
+    "season": "Low Season",
+    "from": "04-01",
+    "to": "05-31",
+    "single": 630,
+    "double": 394,
+    "triple": 367.7333,
+    "child": 236.4
+   },
+   {
+    "season": "High Season",
+    "from": "06-01",
+    "to": "06-30",
+    "single": 842,
+    "double": 526,
+    "triple": 490.9333,
+    "child": 315.6
+   },
+   {
+    "season": "Peak Season",
+    "from": "07-01",
+    "to": "10-31",
+    "single": 947,
+    "double": 592,
+    "triple": 552.5333,
+    "child": 355.2
+   },
+   {
+    "season": "High Season",
+    "from": "11-01",
+    "to": "12-19",
+    "single": 842,
+    "double": 526,
+    "triple": 490.9333,
+    "child": 315.6
+   },
+   {
+    "season": "Peak Season",
+    "from": "12-20",
+    "to": "12-31",
+    "single": 947,
+    "double": 592,
+    "triple": 552.5333,
+    "child": 355.2
+   }
+  ],
+  "childBands": [
+   {
+    "from": 0,
+    "to": 5,
+    "pct": 0
+   },
+   {
+    "from": 6,
+    "to": 15,
+    "pct": 60
+   }
+  ],
+  "insidePark": true
+ },
+ {
+  "id": "lake-manyara-kilimamoja-lodge",
+  "name": "Lake Manyara Kilimamoja Lodge",
+  "areaId": "manyara",
+  "category": "luxury",
+  "active": true,
+  "periods": [
+   {
+    "season": "High Season",
+    "from": "01-01",
+    "to": "03-31",
+    "single": 472,
+    "double": 295,
+    "triple": 275.3333,
+    "child": 177
+   },
+   {
+    "season": "Low Season",
+    "from": "04-01",
+    "to": "05-31",
+    "single": 314,
+    "double": 196,
+    "triple": 182.9333,
+    "child": 117.6
+   },
+   {
+    "season": "High Season",
+    "from": "06-01",
+    "to": "06-30",
+    "single": 472,
+    "double": 295,
+    "triple": 275.3333,
+    "child": 177
+   },
+   {
+    "season": "Peak Season",
+    "from": "07-01",
+    "to": "10-31",
+    "single": 525,
+    "double": 328,
+    "triple": 306.1333,
+    "child": 196.8
+   },
+   {
+    "season": "High Season",
+    "from": "11-01",
+    "to": "12-19",
+    "single": 472,
+    "double": 295,
+    "triple": 275.3333,
+    "child": 177
+   },
+   {
+    "season": "Peak Season",
+    "from": "12-20",
+    "to": "12-31",
+    "single": 525,
+    "double": 328,
+    "triple": 306.1333,
+    "child": 196.8
+   }
+  ],
+  "childBands": [
+   {
+    "from": 0,
+    "to": 5,
+    "pct": 0
+   },
+   {
+    "from": 6,
+    "to": 15,
+    "pct": 60
+   }
+  ],
+  "insidePark": false
+ },
+ {
+  "id": "ngorongoro-oldeani-mountain-lodge",
+  "name": "Ngorongoro Oldeani Mountain Lodge",
+  "areaId": "karatu",
+  "category": "luxury",
+  "active": true,
+  "periods": [
+   {
+    "season": "High Season",
+    "from": "01-01",
+    "to": "03-31",
+    "single": 454,
+    "double": 284,
+    "triple": 265.0667,
+    "child": 170.4
+   },
+   {
+    "season": "Low Season",
+    "from": "04-01",
+    "to": "05-31",
+    "single": 296,
+    "double": 185,
+    "triple": 172.6667,
+    "child": 111
+   },
+   {
+    "season": "High Season",
+    "from": "06-01",
+    "to": "06-30",
+    "single": 454,
+    "double": 284,
+    "triple": 265.0667,
+    "child": 170.4
+   },
+   {
+    "season": "Peak Season",
+    "from": "07-01",
+    "to": "10-31",
+    "single": 507,
+    "double": 317,
+    "triple": 295.8667,
+    "child": 190.2
+   },
+   {
+    "season": "High Season",
+    "from": "11-01",
+    "to": "12-19",
+    "single": 454,
+    "double": 284,
+    "triple": 265.0667,
+    "child": 170.4
+   },
+   {
+    "season": "Peak Season",
+    "from": "12-20",
+    "to": "12-31",
+    "single": 507,
+    "double": 317,
+    "triple": 295.8667,
+    "child": 190.2
+   }
+  ],
+  "childBands": [
+   {
+    "from": 0,
+    "to": 5,
+    "pct": 0
+   },
+   {
+    "from": 6,
+    "to": 15,
+    "pct": 60
+   }
+  ],
+  "insidePark": false
+ },
+ {
+  "id": "ikoma-wild-camp",
+  "name": "Ikoma Wild Camp",
+  "areaId": "west-serengeti",
+  "category": "comfort",
+  "active": true,
+  "periods": [
+   {
+    "season": "All Year",
+    "from": "01-01",
+    "to": "12-31",
+    "single": 180,
+    "double": 130,
+    "triple": 0,
+    "child": 65
+   }
+  ],
+  "childBands": [
+   {
+    "from": 3,
+    "to": 16,
+    "pct": 50
+   }
+  ],
+  "insidePark": false
+ },
+ {
+  "id": "serengeti-wild-camp",
+  "name": "Serengeti Wild Camp",
+  "areaId": "central-serengeti",
+  "category": "comfort",
+  "active": true,
+  "periods": [
+   {
+    "season": "All Year",
+    "from": "01-01",
+    "to": "12-31",
+    "single": 170,
+    "double": 120,
+    "triple": 0,
+    "child": 60
+   }
+  ],
+  "childBands": [
+   {
+    "from": 3,
+    "to": 16,
+    "pct": 50
+   }
+  ],
+  "insidePark": true
+ },
+ {
+  "id": "serengeti-wildebeest-camp",
+  "name": "Serengeti Wildebeest Camp",
+  "areaId": "central-serengeti",
+  "category": "comfort",
+  "active": true,
+  "periods": [
+   {
+    "season": "All Year",
+    "from": "01-01",
+    "to": "12-31",
+    "single": 170,
+    "double": 120,
+    "triple": 0,
+    "child": 60
+   }
+  ],
+  "childBands": [
+   {
+    "from": 3,
+    "to": 16,
+    "pct": 50
+   }
+  ],
+  "insidePark": true
+ },
+ {
+  "id": "ngorongoro-wild-camp",
+  "name": "Ngorongoro Wild Camp",
+  "areaId": "ngorongoro",
+  "category": "comfort",
+  "active": true,
+  "periods": [
+   {
+    "season": "All Year",
+    "from": "01-01",
+    "to": "12-31",
+    "single": 190,
+    "double": 140,
+    "triple": 0,
+    "child": 70
+   }
+  ],
+  "childBands": [
+   {
+    "from": 3,
+    "to": 16,
+    "pct": 50
+   }
+  ],
+  "insidePark": true
+ },
+ {
+  "id": "ngorongoro-safari-lodge",
+  "name": "Ngorongoro Safari Lodge",
+  "areaId": "ngorongoro",
+  "category": "premium",
+  "active": true,
+  "periods": [
+   {
+    "season": "All Year",
+    "from": "01-01",
+    "to": "12-31",
+    "single": 220,
+    "double": 170,
+    "triple": 0,
+    "child": 85
+   }
+  ],
+  "childBands": [
+   {
+    "from": 3,
+    "to": 16,
+    "pct": 50
+   }
+  ],
+  "insidePark": true
+ },
+ {
+  "id": "high-view-hotel",
+  "name": "High View Hotel",
+  "areaId": "karatu",
+  "category": "comfort",
+  "active": true,
+  "periods": [
+   {
+    "season": "All Year",
+    "from": "01-01",
+    "to": "12-31",
+    "single": 130,
+    "double": 70,
+    "triple": 0,
+    "child": 35
+   }
+  ],
+  "childBands": [
+   {
+    "from": 3,
+    "to": 16,
+    "pct": 50
+   }
+  ],
+  "insidePark": false
+ },
+ {
+  "id": "highview-coffee-lodge",
+  "name": "Highview Coffee Lodge",
+  "areaId": "karatu",
+  "category": "comfort",
+  "active": true,
+  "periods": [
+   {
+    "season": "All Year",
+    "from": "01-01",
+    "to": "12-31",
+    "single": 150,
+    "double": 100,
+    "triple": 0,
+    "child": 50
+   }
+  ],
+  "childBands": [
+   {
+    "from": 3,
+    "to": 16,
+    "pct": 50
+   }
+  ],
+  "insidePark": false
+ },
+ {
+  "id": "sunset-village-lodge",
+  "name": "Sunset Village Lodge",
+  "areaId": "karatu",
+  "category": "comfort",
+  "active": true,
+  "periods": [
+   {
+    "season": "All Year",
+    "from": "01-01",
+    "to": "12-31",
+    "single": 200,
+    "double": 150,
+    "triple": 0,
+    "child": 75
+   }
+  ],
+  "childBands": [
+   {
+    "from": 3,
+    "to": 16,
+    "pct": 50
+   }
+  ],
+  "insidePark": false
  }
 ]
