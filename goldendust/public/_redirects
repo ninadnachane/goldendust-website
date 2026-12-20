@@ -8,6 +8,12 @@
 /blog/categories/*  /blog  301
 /blog/page/*  /blog  301
 # Lodges no longer listed (Dec 2026) -> their park page
+/lodges/ole-serai-luxury-camp-seronera  /parks/serengeti-national-park  301
+/nl/lodges/ole-serai-luxury-camp-seronera  /nl/parks/serengeti-national-park  301
+/de/lodges/ole-serai-luxury-camp-seronera  /de/parks/serengeti-national-park  301
+/fr/lodges/ole-serai-luxury-camp-seronera  /fr/parks/serengeti-national-park  301
+/es/lodges/ole-serai-luxury-camp-seronera  /es/parks/serengeti-national-park  301
+/it/lodges/ole-serai-luxury-camp-seronera  /it/parks/serengeti-national-park  301
 /lodges/ikoma-wild-camp  /parks/serengeti-national-park  301
 /nl/lodges/ikoma-wild-camp  /nl/parks/serengeti-national-park  301
 /de/lodges/ikoma-wild-camp  /de/parks/serengeti-national-park  301

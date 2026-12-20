@@ -83,7 +83,7 @@
     "pct": 75
    }
   ],
-  "insidePark": true
+  "insidePark": false
  },
  {
   "id": "olkambe-simba-lodge",
@@ -1357,82 +1357,6 @@
     "from": 4,
     "to": 11,
     "pct": 50
-   }
-  ],
-  "insidePark": true
- },
- {
-  "id": "ole-serai-luxury-camp-seronera",
-  "name": "Ole Serai Luxury Camp Seronera",
-  "areaId": "central-serengeti",
-  "category": "luxury",
-  "active": true,
-  "periods": [
-   {
-    "season": "High Season",
-    "from": "01-01",
-    "to": "03-31",
-    "single": 859,
-    "double": 537,
-    "triple": 501.2,
-    "child": 322.2
-   },
-   {
-    "season": "Low Season",
-    "from": "04-01",
-    "to": "05-31",
-    "single": 578,
-    "double": 361,
-    "triple": 336.9333,
-    "child": 216.6
-   },
-   {
-    "season": "High Season",
-    "from": "06-01",
-    "to": "06-30",
-    "single": 859,
-    "double": 537,
-    "triple": 501.2,
-    "child": 322.2
-   },
-   {
-    "season": "Peak Season",
-    "from": "07-01",
-    "to": "10-31",
-    "single": 947,
-    "double": 592,
-    "triple": 552.5333,
-    "child": 355.2
-   },
-   {
-    "season": "High Season",
-    "from": "11-01",
-    "to": "12-19",
-    "single": 859,
-    "double": 537,
-    "triple": 501.2,
-    "child": 322.2
-   },
-   {
-    "season": "Peak Season",
-    "from": "12-20",
-    "to": "12-31",
-    "single": 947,
-    "double": 592,
-    "triple": 552.5333,
-    "child": 355.2
-   }
-  ],
-  "childBands": [
-   {
-    "from": 0,
-    "to": 5,
-    "pct": 0
-   },
-   {
-    "from": 6,
-    "to": 15,
-    "pct": 60
    }
   ],
   "insidePark": true
