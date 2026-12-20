@@ -1844,5 +1844,54 @@
    }
   ],
   "insidePark": false
+ },
+ {
+  "id": "naisula-serengeti-camp",
+  "name": "Naisula Serengeti Camp",
+  "areaId": "central-serengeti",
+  "category": "luxury",
+  "active": true,
+  "periods": [
+   {
+    "season": "High Season",
+    "from": "01-01",
+    "to": "03-14",
+    "single": 508.5,
+    "double": 339,
+    "triple": 310.75,
+    "child": 169.5
+   },
+   {
+    "season": "Low Season",
+    "from": "03-15",
+    "to": "05-15",
+    "single": 396,
+    "double": 264,
+    "triple": 242,
+    "child": 132
+   },
+   {
+    "season": "High Season",
+    "from": "05-16",
+    "to": "12-31",
+    "single": 508.5,
+    "double": 339,
+    "triple": 310.75,
+    "child": 169.5
+   }
+  ],
+  "childBands": [
+   {
+    "from": 0,
+    "to": 4,
+    "pct": 0
+   },
+   {
+    "from": 5,
+    "to": 15,
+    "pct": 50
+   }
+  ],
+  "insidePark": true
  }
 ]

@@ -393,5 +393,10 @@
   "name": "Highview Coffee Lodge",
   "area": "karatu",
   "tier": "Comfort"
+ },
+ {
+  "name": "Naisula Serengeti Camp",
+  "area": "central-serengeti",
+  "tier": "Luxury"
  }
 ]
