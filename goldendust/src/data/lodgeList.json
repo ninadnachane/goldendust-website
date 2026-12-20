@@ -380,11 +380,6 @@
   "tier": "Luxury"
  },
  {
-  "name": "Ikoma Wild Camp",
-  "area": "western-serengeti",
-  "tier": "Comfort"
- },
- {
   "name": "Serengeti Wild Camp",
   "area": "central-serengeti",
   "tier": "Comfort"
@@ -405,17 +400,7 @@
   "tier": "Premium"
  },
  {
-  "name": "High View Hotel",
-  "area": "karatu",
-  "tier": "Comfort"
- },
- {
   "name": "Highview Coffee Lodge",
-  "area": "karatu",
-  "tier": "Comfort"
- },
- {
-  "name": "Sunset Village Lodge",
   "area": "karatu",
   "tier": "Comfort"
  }

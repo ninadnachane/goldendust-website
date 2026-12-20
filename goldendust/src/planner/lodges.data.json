@@ -1818,32 +1818,6 @@
   "insidePark": false
  },
  {
-  "id": "ikoma-wild-camp",
-  "name": "Ikoma Wild Camp",
-  "areaId": "west-serengeti",
-  "category": "comfort",
-  "active": true,
-  "periods": [
-   {
-    "season": "All Year",
-    "from": "01-01",
-    "to": "12-31",
-    "single": 180,
-    "double": 130,
-    "triple": 0,
-    "child": 65
-   }
-  ],
-  "childBands": [
-   {
-    "from": 3,
-    "to": 16,
-    "pct": 50
-   }
-  ],
-  "insidePark": false
- },
- {
   "id": "serengeti-wild-camp",
   "name": "Serengeti Wild Camp",
   "areaId": "central-serengeti",
@@ -1948,32 +1922,6 @@
   "insidePark": true
  },
  {
-  "id": "high-view-hotel",
-  "name": "High View Hotel",
-  "areaId": "karatu",
-  "category": "comfort",
-  "active": true,
-  "periods": [
-   {
-    "season": "All Year",
-    "from": "01-01",
-    "to": "12-31",
-    "single": 130,
-    "double": 70,
-    "triple": 0,
-    "child": 35
-   }
-  ],
-  "childBands": [
-   {
-    "from": 3,
-    "to": 16,
-    "pct": 50
-   }
-  ],
-  "insidePark": false
- },
- {
   "id": "highview-coffee-lodge",
   "name": "Highview Coffee Lodge",
   "areaId": "karatu",
@@ -1988,32 +1936,6 @@
     "double": 100,
     "triple": 0,
     "child": 50
-   }
-  ],
-  "childBands": [
-   {
-    "from": 3,
-    "to": 16,
-    "pct": 50
-   }
-  ],
-  "insidePark": false
- },
- {
-  "id": "sunset-village-lodge",
-  "name": "Sunset Village Lodge",
-  "areaId": "karatu",
-  "category": "comfort",
-  "active": true,
-  "periods": [
-   {
-    "season": "All Year",
-    "from": "01-01",
-    "to": "12-31",
-    "single": 200,
-    "double": 150,
-    "triple": 0,
-    "child": 75
    }
   ],
   "childBands": [

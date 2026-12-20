@@ -8,6 +8,24 @@
 /blog/categories/*  /blog  301
 /blog/page/*  /blog  301
 # Lodges no longer listed (Dec 2026) -> their park page
+/lodges/ikoma-wild-camp  /parks/serengeti-national-park  301
+/nl/lodges/ikoma-wild-camp  /nl/parks/serengeti-national-park  301
+/de/lodges/ikoma-wild-camp  /de/parks/serengeti-national-park  301
+/fr/lodges/ikoma-wild-camp  /fr/parks/serengeti-national-park  301
+/es/lodges/ikoma-wild-camp  /es/parks/serengeti-national-park  301
+/it/lodges/ikoma-wild-camp  /it/parks/serengeti-national-park  301
+/lodges/high-view-hotel  /parks/karatu  301
+/nl/lodges/high-view-hotel  /nl/parks/karatu  301
+/de/lodges/high-view-hotel  /de/parks/karatu  301
+/fr/lodges/high-view-hotel  /fr/parks/karatu  301
+/es/lodges/high-view-hotel  /es/parks/karatu  301
+/it/lodges/high-view-hotel  /it/parks/karatu  301
+/lodges/sunset-village-lodge  /parks/karatu  301
+/nl/lodges/sunset-village-lodge  /nl/parks/karatu  301
+/de/lodges/sunset-village-lodge  /de/parks/karatu  301
+/fr/lodges/sunset-village-lodge  /fr/parks/karatu  301
+/es/lodges/sunset-village-lodge  /es/parks/karatu  301
+/it/lodges/sunset-village-lodge  /it/parks/karatu  301
 /lodges/burunge-tented-lodge  /parks/tarangire-national-park  301
 /nl/lodges/burunge-tented-lodge  /nl/parks/tarangire-national-park  301
 /de/lodges/burunge-tented-lodge  /de/parks/tarangire-national-park  301
