@@ -55,11 +55,6 @@
   "tier": "Premium"
  },
  {
-  "name": "Burunge Tented Lodge",
-  "area": "tarangire",
-  "tier": "Comfort"
- },
- {
   "name": "Baobab Tented Camp Tarangire",
   "area": "tarangire",
   "tier": "Premium"
@@ -121,11 +116,6 @@
  },
  {
   "name": "Gibb's Farm",
-  "area": "karatu",
-  "tier": "Luxury"
- },
- {
-  "name": "Tloma Lodge",
   "area": "karatu",
   "tier": "Luxury"
  },
@@ -250,11 +240,6 @@
   "tier": "Luxury"
  },
  {
-  "name": "Kati Kati Camp (Central)",
-  "area": "central-serengeti",
-  "tier": "Premium"
- },
- {
   "name": "Seronera Public Campsite (Central Serengeti)",
   "area": "central-serengeti",
   "tier": "Budget"
@@ -280,22 +265,12 @@
   "tier": "Luxury"
  },
  {
-  "name": "Kati Kati Camp (Ndutu)",
-  "area": "ndutu",
-  "tier": "Premium"
- },
- {
   "name": "Ndutu Safari Lodge",
   "area": "ndutu",
   "tier": "Luxury"
  },
  {
   "name": "Lake Ndutu Luxury Tented",
-  "area": "ndutu",
-  "tier": "Luxury"
- },
- {
-  "name": "Lake Masek Tented Lodge",
   "area": "ndutu",
   "tier": "Luxury"
  },
@@ -373,21 +348,6 @@
   "name": "Woodlands",
   "area": "ndutu",
   "tier": "Luxury"
- },
- {
-  "name": "Kitela Lodge",
-  "area": "karatu",
-  "tier": "Luxury"
- },
- {
-  "name": "Lahia Tented Lodge",
-  "area": "western-serengeti",
-  "tier": "Luxury"
- },
- {
-  "name": "Kati Kati Camp (North Serengeti)",
-  "area": "north-serengeti",
-  "tier": "Premium"
  },
  {
   "name": "Meliá Serengeti Lodge",

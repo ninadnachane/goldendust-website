@@ -75,20 +75,6 @@
   "lodges/baobab-tented-camp-tarangire/11.webp",
   "lodges/baobab-tented-camp-tarangire/12.webp"
  ],
- "burunge tented lodge": [
-  "lodges/burunge-tented-lodge/01.webp",
-  "lodges/burunge-tented-lodge/02.webp",
-  "lodges/burunge-tented-lodge/03.webp",
-  "lodges/burunge-tented-lodge/04.webp",
-  "lodges/burunge-tented-lodge/05.webp",
-  "lodges/burunge-tented-lodge/06.webp",
-  "lodges/burunge-tented-lodge/07.webp",
-  "lodges/burunge-tented-lodge/08.webp",
-  "lodges/burunge-tented-lodge/09.webp",
-  "lodges/burunge-tented-lodge/10.webp",
-  "lodges/burunge-tented-lodge/11.webp",
-  "lodges/burunge-tented-lodge/12.webp"
- ],
  "canopy migration camp": [
   "lodges/canopy-migration-camp/01.webp",
   "lodges/canopy-migration-camp/02.webp",
@@ -260,48 +246,6 @@
   "lodges/karatu-villa/11.webp",
   "lodges/karatu-villa/12.webp"
  ],
- "kati kati camp central": [
-  "lodges/kati-kati-camp/01.webp",
-  "lodges/kati-kati-camp/02.webp",
-  "lodges/kati-kati-camp/03.webp",
-  "lodges/kati-kati-camp/04.webp",
-  "lodges/kati-kati-camp/05.webp",
-  "lodges/kati-kati-camp/06.webp",
-  "lodges/kati-kati-camp/07.webp",
-  "lodges/kati-kati-camp/08.webp",
-  "lodges/kati-kati-camp/09.webp",
-  "lodges/kati-kati-camp/10.webp",
-  "lodges/kati-kati-camp/11.webp",
-  "lodges/kati-kati-camp/12.webp"
- ],
- "kati kati camp ndutu": [
-  "lodges/kati-kati-camp/01.webp",
-  "lodges/kati-kati-camp/02.webp",
-  "lodges/kati-kati-camp/03.webp",
-  "lodges/kati-kati-camp/04.webp",
-  "lodges/kati-kati-camp/05.webp",
-  "lodges/kati-kati-camp/06.webp",
-  "lodges/kati-kati-camp/07.webp",
-  "lodges/kati-kati-camp/08.webp",
-  "lodges/kati-kati-camp/09.webp",
-  "lodges/kati-kati-camp/10.webp",
-  "lodges/kati-kati-camp/11.webp",
-  "lodges/kati-kati-camp/12.webp"
- ],
- "kati kati camp north serengeti": [
-  "lodges/kati-kati-camp/01.webp",
-  "lodges/kati-kati-camp/02.webp",
-  "lodges/kati-kati-camp/03.webp",
-  "lodges/kati-kati-camp/04.webp",
-  "lodges/kati-kati-camp/05.webp",
-  "lodges/kati-kati-camp/06.webp",
-  "lodges/kati-kati-camp/07.webp",
-  "lodges/kati-kati-camp/08.webp",
-  "lodges/kati-kati-camp/09.webp",
-  "lodges/kati-kati-camp/10.webp",
-  "lodges/kati-kati-camp/11.webp",
-  "lodges/kati-kati-camp/12.webp"
- ],
  "kifaru coffee estate": [
   "lodges/kifaru-coffee-estate/01.webp",
   "lodges/kifaru-coffee-estate/02.webp",
@@ -320,20 +264,6 @@
   "lodges/kirurumu-manyara-lodge/01.webp",
   "lodges/kirurumu-manyara-lodge/02.webp"
  ],
- "kitela lodge": [
-  "lodges/kitela-lodge/01.webp",
-  "lodges/kitela-lodge/02.webp",
-  "lodges/kitela-lodge/03.webp",
-  "lodges/kitela-lodge/04.webp",
-  "lodges/kitela-lodge/05.webp",
-  "lodges/kitela-lodge/06.webp",
-  "lodges/kitela-lodge/07.webp",
-  "lodges/kitela-lodge/08.webp",
-  "lodges/kitela-lodge/09.webp",
-  "lodges/kitela-lodge/10.webp",
-  "lodges/kitela-lodge/11.webp",
-  "lodges/kitela-lodge/12.webp"
- ],
  "kubukubu tented lodge": [
   "lodges/kubukubu-tented-lodge/01.webp",
   "lodges/kubukubu-tented-lodge/02.webp",
@@ -347,20 +277,6 @@
   "lodges/kubukubu-tented-lodge/10.webp",
   "lodges/kubukubu-tented-lodge/11.webp",
   "lodges/kubukubu-tented-lodge/12.webp"
- ],
- "lahia tented lodge": [
-  "lodges/lahia-tented-lodge/01.webp",
-  "lodges/lahia-tented-lodge/02.webp",
-  "lodges/lahia-tented-lodge/03.webp",
-  "lodges/lahia-tented-lodge/04.webp",
-  "lodges/lahia-tented-lodge/05.webp",
-  "lodges/lahia-tented-lodge/06.webp",
-  "lodges/lahia-tented-lodge/07.webp",
-  "lodges/lahia-tented-lodge/08.webp",
-  "lodges/lahia-tented-lodge/09.webp",
-  "lodges/lahia-tented-lodge/10.webp",
-  "lodges/lahia-tented-lodge/11.webp",
-  "lodges/lahia-tented-lodge/12.webp"
  ],
  "lake manyara kilimamoja lodge": [
   "lodges/lake-manyara-kilimamoja-lodge/01.webp",
@@ -383,20 +299,6 @@
   "lodges/lake-manyara-serena/04.webp",
   "lodges/lake-manyara-serena/05.webp",
   "lodges/lake-manyara-serena/06.webp"
- ],
- "lake masek tented lodge": [
-  "lodges/lake-masek-tented-lodge/01.webp",
-  "lodges/lake-masek-tented-lodge/02.webp",
-  "lodges/lake-masek-tented-lodge/03.webp",
-  "lodges/lake-masek-tented-lodge/04.webp",
-  "lodges/lake-masek-tented-lodge/05.webp",
-  "lodges/lake-masek-tented-lodge/06.webp",
-  "lodges/lake-masek-tented-lodge/07.webp",
-  "lodges/lake-masek-tented-lodge/08.webp",
-  "lodges/lake-masek-tented-lodge/09.webp",
-  "lodges/lake-masek-tented-lodge/10.webp",
-  "lodges/lake-masek-tented-lodge/11.webp",
-  "lodges/lake-masek-tented-lodge/12.webp"
  ],
  "lamai migration camp": [
   "lodges/lamai-migration-camp/01.webp",
@@ -934,12 +836,6 @@
   "lodges/the-manor/08.webp",
   "lodges/the-manor/09.webp",
   "lodges/the-manor/10.webp"
- ],
- "tloma lodge": [
-  "lodges/tloma-lodge/01.webp",
-  "lodges/tloma-lodge/02.webp",
-  "lodges/tloma-lodge/03.webp",
-  "lodges/tloma-lodge/04.webp"
  ],
  "tulia boutique hotel": [
   "lodges/tulia-boutique-hotel/01.webp",
