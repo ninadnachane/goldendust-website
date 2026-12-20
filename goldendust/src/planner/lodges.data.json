@@ -1768,32 +1768,6 @@
   "insidePark": true
  },
  {
-  "id": "serengeti-wildebeest-camp",
-  "name": "Serengeti Wildebeest Camp",
-  "areaId": "central-serengeti",
-  "category": "comfort",
-  "active": true,
-  "periods": [
-   {
-    "season": "All Year",
-    "from": "01-01",
-    "to": "12-31",
-    "single": 170,
-    "double": 120,
-    "triple": 0,
-    "child": 60
-   }
-  ],
-  "childBands": [
-   {
-    "from": 3,
-    "to": 16,
-    "pct": 50
-   }
-  ],
-  "insidePark": true
- },
- {
   "id": "ngorongoro-wild-camp",
   "name": "Ngorongoro Wild Camp",
   "areaId": "ngorongoro",
