@@ -395,7 +395,17 @@
   "tier": "Comfort"
  },
  {
+  "name": "Neptune Ngorongoro Luxury Lodge",
+  "area": "karatu",
+  "tier": "Luxury"
+ },
+ {
   "name": "Naisula Serengeti Camp",
+  "area": "central-serengeti",
+  "tier": "Luxury"
+ },
+ {
+  "name": "Neptune Serengeti Luxury Camp",
   "area": "central-serengeti",
   "tier": "Luxury"
  }

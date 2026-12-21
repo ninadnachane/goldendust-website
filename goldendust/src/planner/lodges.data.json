@@ -1893,5 +1893,139 @@
    }
   ],
   "insidePark": true
+ },
+ {
+  "id": "neptune-ngorongoro-luxury-lodge",
+  "name": "Neptune Ngorongoro Luxury Lodge",
+  "areaId": "karatu",
+  "category": "luxury",
+  "active": true,
+  "periods": [
+   {
+    "season": "High Season",
+    "from": "01-04",
+    "to": "02-29",
+    "single": 690,
+    "double": 460,
+    "triple": 414,
+    "child": 230
+   },
+   {
+    "season": "Low Season",
+    "from": "03-01",
+    "to": "05-31",
+    "single": 453,
+    "double": 302,
+    "triple": 271.8,
+    "child": 151
+   },
+   {
+    "season": "Peak Season",
+    "from": "06-01",
+    "to": "10-31",
+    "single": 827,
+    "double": 551,
+    "triple": 495.9,
+    "child": 275.5
+   },
+   {
+    "season": "Low Season",
+    "from": "11-01",
+    "to": "12-22",
+    "single": 485,
+    "double": 323,
+    "triple": 290.7,
+    "child": 161.5
+   },
+   {
+    "season": "Festive Season",
+    "from": "12-23",
+    "to": "01-03",
+    "single": 924,
+    "double": 616,
+    "triple": 554.4,
+    "child": 308
+   }
+  ],
+  "childBands": [
+   {
+    "from": 0,
+    "to": 1,
+    "pct": 0
+   },
+   {
+    "from": 2,
+    "to": 12,
+    "pct": 50
+   }
+  ],
+  "insidePark": false
+ },
+ {
+  "id": "neptune-serengeti-luxury-camp",
+  "name": "Neptune Serengeti Luxury Camp",
+  "areaId": "central-serengeti",
+  "category": "luxury",
+  "active": true,
+  "periods": [
+   {
+    "season": "Shoulder Season",
+    "from": "01-04",
+    "to": "02-29",
+    "single": 1284,
+    "double": 856,
+    "triple": 770.4,
+    "child": 428
+   },
+   {
+    "season": "Low Season",
+    "from": "03-01",
+    "to": "05-31",
+    "single": 978,
+    "double": 652,
+    "triple": 586.8,
+    "child": 326
+   },
+   {
+    "season": "Peak Season",
+    "from": "06-01",
+    "to": "10-31",
+    "single": 1794,
+    "double": 1196,
+    "triple": 1076.4,
+    "child": 598
+   },
+   {
+    "season": "Shoulder Season",
+    "from": "11-01",
+    "to": "12-22",
+    "single": 1284,
+    "double": 856,
+    "triple": 770.4,
+    "child": 428
+   },
+   {
+    "season": "Peak Season",
+    "from": "12-23",
+    "to": "01-03",
+    "single": 1794,
+    "double": 1196,
+    "triple": 1076.4,
+    "child": 598
+   }
+  ],
+  "childBands": [
+   {
+    "from": 0,
+    "to": 1,
+    "pct": 0
+   },
+   {
+    "from": 2,
+    "to": 12,
+    "pct": 50
+   }
+  ],
+  "insidePark": true
  }
 ]
