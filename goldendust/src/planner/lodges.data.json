@@ -1972,46 +1972,46 @@
     "season": "Shoulder Season",
     "from": "01-04",
     "to": "02-29",
-    "single": 1284,
-    "double": 856,
-    "triple": 770.4,
-    "child": 428
+    "single": 924,
+    "double": 685,
+    "triple": 616.5,
+    "child": 342.5
    },
    {
     "season": "Low Season",
     "from": "03-01",
     "to": "05-31",
-    "single": 978,
-    "double": 652,
-    "triple": 586.8,
-    "child": 326
+    "single": 704,
+    "double": 522,
+    "triple": 469.8,
+    "child": 261
    },
    {
     "season": "Peak Season",
     "from": "06-01",
     "to": "10-31",
-    "single": 1794,
-    "double": 1196,
-    "triple": 1076.4,
-    "child": 598
+    "single": 1292,
+    "double": 957,
+    "triple": 861.3,
+    "child": 478.5
    },
    {
     "season": "Shoulder Season",
     "from": "11-01",
     "to": "12-22",
-    "single": 1284,
-    "double": 856,
-    "triple": 770.4,
-    "child": 428
+    "single": 924,
+    "double": 685,
+    "triple": 616.5,
+    "child": 342.5
    },
    {
     "season": "Peak Season",
     "from": "12-23",
     "to": "01-03",
-    "single": 1794,
-    "double": 1196,
-    "triple": 1076.4,
-    "child": 598
+    "single": 1292,
+    "double": 957,
+    "triple": 861.3,
+    "child": 478.5
    }
   ],
   "childBands": [
