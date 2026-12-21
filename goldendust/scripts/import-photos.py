@@ -5,7 +5,7 @@ from PIL import Image, ImageOps
 SRC = sys.argv[1]  # the Accommodations folder (one folder per lodge)
 SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = f"{SITE}/public/images/lodges"
-MAX, PER = 1200, 12
+MAX, PER = 1200, 30
 wb = openpyxl.load_workbook(sys.argv[2], data_only=True)  # the lodge Excel
 names = [r[2] for r in wb["Lodges"].iter_rows(min_row=5, values_only=True) if r[2]]
 def norm(s): return re.sub(r"[^a-z0-9]+", " ", unicodedata.normalize("NFKD", s.lower()).replace("&", " and ")).strip()
