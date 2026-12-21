@@ -59,7 +59,17 @@
   "lodges/arukore-simba-camp/09.webp",
   "lodges/arukore-simba-camp/10.webp",
   "lodges/arukore-simba-camp/11.webp",
-  "lodges/arukore-simba-camp/12.webp"
+  "lodges/arukore-simba-camp/12.webp",
+  "lodges/arukore-simba-camp/13.webp",
+  "lodges/arukore-simba-camp/14.webp",
+  "lodges/arukore-simba-camp/15.webp",
+  "lodges/arukore-simba-camp/16.webp",
+  "lodges/arukore-simba-camp/17.webp",
+  "lodges/arukore-simba-camp/18.webp",
+  "lodges/arukore-simba-camp/19.webp",
+  "lodges/arukore-simba-camp/20.webp",
+  "lodges/arukore-simba-camp/21.webp",
+  "lodges/arukore-simba-camp/22.webp"
  ],
  "baobab tented camp tarangire": [
   "lodges/baobab-tented-camp-tarangire/01.webp",
@@ -262,7 +272,11 @@
   "lodges/lake-manyara-kilimamoja-lodge/09.webp",
   "lodges/lake-manyara-kilimamoja-lodge/10.webp",
   "lodges/lake-manyara-kilimamoja-lodge/11.webp",
-  "lodges/lake-manyara-kilimamoja-lodge/12.webp"
+  "lodges/lake-manyara-kilimamoja-lodge/12.webp",
+  "lodges/lake-manyara-kilimamoja-lodge/13.webp",
+  "lodges/lake-manyara-kilimamoja-lodge/14.webp",
+  "lodges/lake-manyara-kilimamoja-lodge/15.webp",
+  "lodges/lake-manyara-kilimamoja-lodge/16.webp"
  ],
  "lake manyara serena": [
   "lodges/lake-manyara-serena/01.webp",
@@ -309,21 +323,29 @@
   "lodges/lion-s-paw/09.webp",
   "lodges/lion-s-paw/10.webp",
   "lodges/lion-s-paw/11.webp",
-  "lodges/lion-s-paw/12.webp"
+  "lodges/lion-s-paw/12.webp",
+  "lodges/lion-s-paw/13.webp",
+  "lodges/lion-s-paw/14.webp",
+  "lodges/lion-s-paw/15.webp",
+  "lodges/lion-s-paw/16.webp"
  ],
  "mara river camp": [
+  "lodges/mara-river-camp/05.webp",
   "lodges/mara-river-camp/01.webp",
   "lodges/mara-river-camp/02.webp",
   "lodges/mara-river-camp/03.webp",
   "lodges/mara-river-camp/04.webp",
-  "lodges/mara-river-camp/05.webp",
   "lodges/mara-river-camp/06.webp",
   "lodges/mara-river-camp/07.webp",
   "lodges/mara-river-camp/08.webp",
   "lodges/mara-river-camp/09.webp",
   "lodges/mara-river-camp/10.webp",
   "lodges/mara-river-camp/11.webp",
-  "lodges/mara-river-camp/12.webp"
+  "lodges/mara-river-camp/12.webp",
+  "lodges/mara-river-camp/13.webp",
+  "lodges/mara-river-camp/14.webp",
+  "lodges/mara-river-camp/15.webp",
+  "lodges/mara-river-camp/16.webp"
  ],
  "mawe mawe manyara lodge": [
   "lodges/mawe-mawe-manyara-lodge/01.webp",
@@ -342,7 +364,9 @@
   "lodges/melia-serengeti-lodge/09.webp",
   "lodges/melia-serengeti-lodge/10.webp",
   "lodges/melia-serengeti-lodge/11.webp",
-  "lodges/melia-serengeti-lodge/12.webp"
+  "lodges/melia-serengeti-lodge/12.webp",
+  "lodges/melia-serengeti-lodge/13.webp",
+  "lodges/melia-serengeti-lodge/14.webp"
  ],
  "naisula serengeti camp": [
   "lodges/naisula-serengeti-camp/01.webp",
@@ -356,7 +380,10 @@
   "lodges/naisula-serengeti-camp/09.webp",
   "lodges/naisula-serengeti-camp/10.webp",
   "lodges/naisula-serengeti-camp/11.webp",
-  "lodges/naisula-serengeti-camp/12.webp"
+  "lodges/naisula-serengeti-camp/12.webp",
+  "lodges/naisula-serengeti-camp/13.webp",
+  "lodges/naisula-serengeti-camp/14.webp",
+  "lodges/naisula-serengeti-camp/15.webp"
  ],
  "nasikia ndutu": [
   "lodges/nasikia-ndutu/01.webp",
@@ -401,7 +428,11 @@
   "lodges/ngorongoro-oldeani-mountain-lodge/09.webp",
   "lodges/ngorongoro-oldeani-mountain-lodge/10.webp",
   "lodges/ngorongoro-oldeani-mountain-lodge/11.webp",
-  "lodges/ngorongoro-oldeani-mountain-lodge/12.webp"
+  "lodges/ngorongoro-oldeani-mountain-lodge/12.webp",
+  "lodges/ngorongoro-oldeani-mountain-lodge/13.webp",
+  "lodges/ngorongoro-oldeani-mountain-lodge/14.webp",
+  "lodges/ngorongoro-oldeani-mountain-lodge/15.webp",
+  "lodges/ngorongoro-oldeani-mountain-lodge/16.webp"
  ],
  "ngorongoro safari lodge": [
   "lodges/ngorongoro-safari-lodge/01.webp",
@@ -415,7 +446,9 @@
   "lodges/ngorongoro-safari-lodge/09.webp",
   "lodges/ngorongoro-safari-lodge/10.webp",
   "lodges/ngorongoro-safari-lodge/11.webp",
-  "lodges/ngorongoro-safari-lodge/12.webp"
+  "lodges/ngorongoro-safari-lodge/12.webp",
+  "lodges/ngorongoro-safari-lodge/13.webp",
+  "lodges/ngorongoro-safari-lodge/14.webp"
  ],
  "ngorongoro wild camp": [
   "lodges/ngorongoro-wild-camp/01.webp",
@@ -425,7 +458,10 @@
   "lodges/ngorongoro-wild-camp/05.webp",
   "lodges/ngorongoro-wild-camp/06.webp",
   "lodges/ngorongoro-wild-camp/07.webp",
-  "lodges/ngorongoro-wild-camp/08.webp"
+  "lodges/ngorongoro-wild-camp/08.webp",
+  "lodges/ngorongoro-wild-camp/09.webp",
+  "lodges/ngorongoro-wild-camp/10.webp",
+  "lodges/ngorongoro-wild-camp/11.webp"
  ],
  "ngorongoro wildlife lodge": [
   "lodges/ngorongoro-wildlife-lodge/01.webp",
@@ -473,7 +509,11 @@
   "lodges/ole-serai-luxury-camp-moru-kopjes/09.webp",
   "lodges/ole-serai-luxury-camp-moru-kopjes/10.webp",
   "lodges/ole-serai-luxury-camp-moru-kopjes/11.webp",
-  "lodges/ole-serai-luxury-camp-moru-kopjes/12.webp"
+  "lodges/ole-serai-luxury-camp-moru-kopjes/12.webp",
+  "lodges/ole-serai-luxury-camp-moru-kopjes/13.webp",
+  "lodges/ole-serai-luxury-camp-moru-kopjes/14.webp",
+  "lodges/ole-serai-luxury-camp-moru-kopjes/15.webp",
+  "lodges/ole-serai-luxury-camp-moru-kopjes/16.webp"
  ],
  "ole serai luxury camp turner springs": [
   "lodges/ole-serai-luxury-camp-turner-springs/01.webp",
@@ -487,7 +527,10 @@
   "lodges/ole-serai-luxury-camp-turner-springs/09.webp",
   "lodges/ole-serai-luxury-camp-turner-springs/10.webp",
   "lodges/ole-serai-luxury-camp-turner-springs/11.webp",
-  "lodges/ole-serai-luxury-camp-turner-springs/12.webp"
+  "lodges/ole-serai-luxury-camp-turner-springs/12.webp",
+  "lodges/ole-serai-luxury-camp-turner-springs/13.webp",
+  "lodges/ole-serai-luxury-camp-turner-springs/14.webp",
+  "lodges/ole-serai-luxury-camp-turner-springs/15.webp"
  ],
  "olkambe simba lodge": [
   "lodges/olkambe-simba-lodge/01.webp",
@@ -501,7 +544,21 @@
   "lodges/olkambe-simba-lodge/09.webp",
   "lodges/olkambe-simba-lodge/10.webp",
   "lodges/olkambe-simba-lodge/11.webp",
-  "lodges/olkambe-simba-lodge/12.webp"
+  "lodges/olkambe-simba-lodge/12.webp",
+  "lodges/olkambe-simba-lodge/13.webp",
+  "lodges/olkambe-simba-lodge/14.webp",
+  "lodges/olkambe-simba-lodge/15.webp",
+  "lodges/olkambe-simba-lodge/16.webp",
+  "lodges/olkambe-simba-lodge/17.webp",
+  "lodges/olkambe-simba-lodge/18.webp",
+  "lodges/olkambe-simba-lodge/19.webp",
+  "lodges/olkambe-simba-lodge/20.webp",
+  "lodges/olkambe-simba-lodge/21.webp",
+  "lodges/olkambe-simba-lodge/22.webp",
+  "lodges/olkambe-simba-lodge/23.webp",
+  "lodges/olkambe-simba-lodge/24.webp",
+  "lodges/olkambe-simba-lodge/25.webp",
+  "lodges/olkambe-simba-lodge/26.webp"
  ],
  "one nature hotel": [
   "lodges/one-nature-hotel/01.webp",
@@ -625,7 +682,11 @@
   "lodges/serengeti-safari-lodge/09.webp",
   "lodges/serengeti-safari-lodge/10.webp",
   "lodges/serengeti-safari-lodge/11.webp",
-  "lodges/serengeti-safari-lodge/12.webp"
+  "lodges/serengeti-safari-lodge/12.webp",
+  "lodges/serengeti-safari-lodge/13.webp",
+  "lodges/serengeti-safari-lodge/14.webp",
+  "lodges/serengeti-safari-lodge/15.webp",
+  "lodges/serengeti-safari-lodge/16.webp"
  ],
  "serengeti serena": [
   "lodges/serengeti-serena/01.webp",
@@ -653,7 +714,19 @@
   "lodges/serengeti-simba-lodge/09.webp",
   "lodges/serengeti-simba-lodge/10.webp",
   "lodges/serengeti-simba-lodge/11.webp",
-  "lodges/serengeti-simba-lodge/12.webp"
+  "lodges/serengeti-simba-lodge/12.webp",
+  "lodges/serengeti-simba-lodge/13.webp",
+  "lodges/serengeti-simba-lodge/14.webp",
+  "lodges/serengeti-simba-lodge/15.webp",
+  "lodges/serengeti-simba-lodge/16.webp",
+  "lodges/serengeti-simba-lodge/17.webp",
+  "lodges/serengeti-simba-lodge/18.webp",
+  "lodges/serengeti-simba-lodge/19.webp",
+  "lodges/serengeti-simba-lodge/20.webp",
+  "lodges/serengeti-simba-lodge/21.webp",
+  "lodges/serengeti-simba-lodge/22.webp",
+  "lodges/serengeti-simba-lodge/23.webp",
+  "lodges/serengeti-simba-lodge/24.webp"
  ],
  "serengeti wild camp": [
   "lodges/serengeti-wild-camp/01.webp",
@@ -667,7 +740,9 @@
   "lodges/serengeti-wild-camp/09.webp",
   "lodges/serengeti-wild-camp/10.webp",
   "lodges/serengeti-wild-camp/11.webp",
-  "lodges/serengeti-wild-camp/12.webp"
+  "lodges/serengeti-wild-camp/12.webp",
+  "lodges/serengeti-wild-camp/13.webp",
+  "lodges/serengeti-wild-camp/14.webp"
  ],
  "seronera public campsite central serengeti": [
   "lodges/seronera-public-campsite-central-serengeti/01.webp",
@@ -717,7 +792,8 @@
   "lodges/tanzania-bush-camps-korongo/09.webp",
   "lodges/tanzania-bush-camps-korongo/10.webp",
   "lodges/tanzania-bush-camps-korongo/11.webp",
-  "lodges/tanzania-bush-camps-korongo/12.webp"
+  "lodges/tanzania-bush-camps-korongo/12.webp",
+  "lodges/tanzania-bush-camps-korongo/13.webp"
  ],
  "tanzania bush camps mara river": [
   "lodges/tanzania-bush-camps-mara-river/01.webp",
@@ -758,7 +834,9 @@
   "lodges/tarangire-kuro-treetops-lodge/09.webp",
   "lodges/tarangire-kuro-treetops-lodge/10.webp",
   "lodges/tarangire-kuro-treetops-lodge/11.webp",
-  "lodges/tarangire-kuro-treetops-lodge/12.webp"
+  "lodges/tarangire-kuro-treetops-lodge/12.webp",
+  "lodges/tarangire-kuro-treetops-lodge/13.webp",
+  "lodges/tarangire-kuro-treetops-lodge/14.webp"
  ],
  "tarangire simba lodge": [
   "lodges/tarangire-simba-lodge/01.webp",
@@ -797,18 +875,23 @@
   "lodges/whistling-thorn/06.webp"
  ],
  "woodlands": [
+  "lodges/woodlands/05.webp",
   "lodges/woodlands/01.webp",
   "lodges/woodlands/02.webp",
   "lodges/woodlands/03.webp",
   "lodges/woodlands/04.webp",
-  "lodges/woodlands/05.webp",
   "lodges/woodlands/06.webp",
   "lodges/woodlands/07.webp",
   "lodges/woodlands/08.webp",
   "lodges/woodlands/09.webp",
   "lodges/woodlands/10.webp",
   "lodges/woodlands/11.webp",
-  "lodges/woodlands/12.webp"
+  "lodges/woodlands/12.webp",
+  "lodges/woodlands/13.webp",
+  "lodges/woodlands/14.webp",
+  "lodges/woodlands/15.webp",
+  "lodges/woodlands/16.webp",
+  "lodges/woodlands/17.webp"
  ],
  "zuri kilima siri": [
   "lodges/zuri-kilima-siri/01.webp",
