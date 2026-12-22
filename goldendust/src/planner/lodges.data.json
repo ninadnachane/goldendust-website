@@ -2027,5 +2027,138 @@
    }
   ],
   "insidePark": true
+ },
+ {
+  "id": "lemala-ewanjan",
+  "name": "Lemala Ewanjan",
+  "areaId": "central-serengeti",
+  "category": "luxury",
+  "active": true,
+  "periods": [
+   {
+    "season": "Low Season",
+    "from": "11-01",
+    "to": "12-19",
+    "single": 213.5,
+    "double": 213.5,
+    "triple": 149.45,
+    "child": 106.75
+   },
+   {
+    "season": "Low Season",
+    "from": "03-01",
+    "to": "05-31",
+    "single": 213.5,
+    "double": 213.5,
+    "triple": 149.45,
+    "child": 106.75
+   },
+   {
+    "season": "Mid Season",
+    "from": "06-01",
+    "to": "06-30",
+    "single": 332.108,
+    "double": 332.108,
+    "triple": 232.4756,
+    "child": 166.054
+   },
+   {
+    "season": "Mid Season",
+    "from": "10-01",
+    "to": "10-31",
+    "single": 332.108,
+    "double": 332.108,
+    "triple": 232.4756,
+    "child": 166.054
+   },
+   {
+    "season": "Mid Season",
+    "from": "01-06",
+    "to": "02-29",
+    "single": 332.108,
+    "double": 332.108,
+    "triple": 232.4756,
+    "child": 166.054
+   },
+   {
+    "season": "High Season",
+    "from": "07-01",
+    "to": "09-30",
+    "single": 661.11,
+    "double": 462.777,
+    "triple": 323.9439,
+    "child": 231.3885
+   },
+   {
+    "season": "High Season",
+    "from": "12-20",
+    "to": "01-05",
+    "single": 661.11,
+    "double": 462.777,
+    "triple": 323.9439,
+    "child": 231.3885
+   }
+  ],
+  "childBands": [
+   {
+    "from": 5,
+    "to": 15,
+    "pct": 50
+   }
+  ],
+  "insidePark": true
+ },
+ {
+  "id": "lemala-ngorongoro",
+  "name": "Lemala Ngorongoro",
+  "areaId": "ngorongoro",
+  "category": "luxury",
+  "active": true,
+  "periods": [
+   {
+    "season": "Low Season",
+    "from": "03-01",
+    "to": "03-31",
+    "single": 259,
+    "double": 259,
+    "triple": 181.3,
+    "child": 129.5
+   },
+   {
+    "season": "Mid Season",
+    "from": "10-01",
+    "to": "12-19",
+    "single": 373.331,
+    "double": 373.331,
+    "triple": 261.3317,
+    "child": 186.6655
+   },
+   {
+    "season": "High Season",
+    "from": "06-01",
+    "to": "09-30",
+    "single": 800,
+    "double": 560,
+    "triple": 392,
+    "child": 280
+   },
+   {
+    "season": "High Season",
+    "from": "12-20",
+    "to": "02-29",
+    "single": 800,
+    "double": 560,
+    "triple": 392,
+    "child": 280
+   }
+  ],
+  "childBands": [
+   {
+    "from": 5,
+    "to": 15,
+    "pct": 50
+   }
+  ],
+  "insidePark": true
  }
 ]

@@ -408,5 +408,15 @@
   "name": "Neptune Serengeti Luxury Camp",
   "area": "central-serengeti",
   "tier": "Luxury"
+ },
+ {
+  "name": "Lemala Ewanjan",
+  "area": "central-serengeti",
+  "tier": "Luxury"
+ },
+ {
+  "name": "Lemala Ngorongoro",
+  "area": "ngorongoro",
+  "tier": "Luxury"
  }
 ]
