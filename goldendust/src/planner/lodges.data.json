@@ -2348,5 +2348,33 @@
    }
   ],
   "insidePark": true
+ },
+ {
+  "id": "angata-migration-camp-north-serengeti",
+  "name": "Ang'ata Migration Camp (North Serengeti)",
+  "areaId": "north-serengeti",
+  "category": "premium",
+  "active": true,
+  "periods": [
+   {
+    "season": "High Season",
+    "from": "07-01",
+    "to": "09-14",
+    "single": 365,
+    "double": 282.5,
+    "triple": 225,
+    "child": 197.75
+   },
+   {
+    "season": "Low Season",
+    "from": "09-15",
+    "to": "10-31",
+    "single": 330,
+    "double": 207.5,
+    "triple": 178.3333,
+    "child": 145.25
+   }
+  ],
+  "insidePark": true
  }
 ]
