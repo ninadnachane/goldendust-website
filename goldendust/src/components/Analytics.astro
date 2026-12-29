@@ -4,7 +4,7 @@
 // the footer link "Cookie settings" opens the banner again.
 // Other scripts can call window.gdTrack(eventName, params) — it does nothing without consent.
 import { site } from "../lib/site";
-import { langOf } from "../i18n";
+import { langOf, lp } from "../i18n";
 const T = {
   en: { aria: "Cookie choice", p: "We use cookies from Google Analytics and Google Ads to see how visitors use our website and which of our ads work, so we can improve both. We don't sell your data.", yes: "Accept", more: "More options", an: "Analytics", anD: "Google Analytics: which pages people visit and how they use the trip planner.", ad: "Advertising", adD: "Google Ads: which of our ads lead to an enquiry.", save: "Save choices", no: "Reject all", all: "Accept all" },
   nl: { aria: "Cookiekeuze", p: "We gebruiken cookies van Google Analytics en Google Ads om te zien hoe bezoekers onze website gebruiken en welke van onze advertenties werken, zodat we beide kunnen verbeteren. We verkopen je gegevens niet.", yes: "Accepteren", more: "Meer opties", an: "Analyse", anD: "Google Analytics: welke pagina's bezoekers bekijken en hoe ze de reisplanner gebruiken.", ad: "Advertenties", adD: "Google Ads: welke van onze advertenties tot een aanvraag leiden.", save: "Keuze opslaan", no: "Alles weigeren", all: "Alles accepteren" },
@@ -13,11 +13,14 @@ const T = {
   it: { aria: "Scelta dei cookie", p: "Usiamo i cookie di Google Analytics e Google Ads per capire come i visitatori usano il nostro sito e quali annunci funzionano, così da migliorarli entrambi. Non vendiamo i tuoi dati.", yes: "Accetta", more: "Altre opzioni", an: "Statistiche", anD: "Google Analytics: quali pagine vengono visitate e come si usa il pianificatore di viaggio.", ad: "Pubblicità", adD: "Google Ads: quali dei nostri annunci portano a una richiesta.", save: "Salva le scelte", no: "Rifiuta tutto", all: "Accetta tutto" },
   es: { aria: "Elección de cookies", p: "Usamos cookies de Google Analytics y Google Ads para ver cómo usan los visitantes nuestra web y qué anuncios funcionan, y así mejorar ambos. No vendemos tus datos.", yes: "Aceptar", more: "Más opciones", an: "Analítica", anD: "Google Analytics: qué páginas se visitan y cómo se usa el planificador de viajes.", ad: "Publicidad", adD: "Google Ads: cuáles de nuestros anuncios llevan a una consulta.", save: "Guardar elección", no: "Rechazar todo", all: "Aceptar todo" },
 }[langOf(Astro.url)];
+const lang = langOf(Astro.url);
+const PV = { en: "Privacy policy", nl: "Privacybeleid", de: "Datenschutz", fr: "Confidentialité", it: "Privacy", es: "Privacidad" }[lang];
 ---
 <div class="ck" data-ck hidden role="region" aria-label={T.aria}>
-  <p>{T.p}</p>
+  <p>{T.p} <a href={lp(lang, "/privacy")}>{PV}</a></p>
   <div class="ck__b" data-ck-first>
     <button type="button" class="btn" data-ck-yes>{T.yes}</button>
+    <button type="button" class="btn btn--ghost" data-ck-no>{T.no}</button>
     <button type="button" class="btn btn--ghost" data-ck-more>{T.more}</button>
   </div>
   <div class="ck__opts" data-ck-opts hidden>
@@ -94,7 +97,7 @@ const T = {
       if (c) apply(c); else show();
       box.querySelector("[data-ck-yes]").addEventListener("click", function () { choose({ a: true, m: true }); });
       box.querySelector("[data-ck-all]").addEventListener("click", function () { choose({ a: true, m: true }); });
-      box.querySelector("[data-ck-no]").addEventListener("click", function () { choose({ a: false, m: false }); });
+      box.querySelectorAll("[data-ck-no]").forEach(function (b) { b.addEventListener("click", function () { choose({ a: false, m: false }); }); });
       box.querySelector("[data-ck-save]").addEventListener("click", function () { choose({ a: cbA.checked, m: cbM.checked }); });
       box.querySelector("[data-ck-more]").addEventListener("click", function () { first.hidden = true; opts.hidden = false; cbA.focus(); });
       document.querySelectorAll("[data-ck-open]").forEach(function (a) { a.addEventListener("click", function (e) { e.preventDefault(); show(); }); });
@@ -113,7 +116,8 @@ const T = {
   .ck { position: fixed; z-index: 90; left: 1rem; right: 1rem; bottom: 1rem; max-width: 34rem; margin-inline: auto; background: var(--surface, #fff); color: var(--ink); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 20px 40px -20px rgba(46, 36, 27, 0.45); padding: 1rem 1.1rem; display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; font-size: 0.92rem; }
   .ck[hidden] { display: none; }
   .ck p { margin: 0; flex: 1 1 16rem; color: var(--ink-2); line-height: 1.45; }
-  .ck__b { display: flex; gap: 0.5rem; }
+  .ck__b { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .ck p a { color: inherit; text-decoration: underline; }
   .ck .btn { padding: 0.55rem 1.1rem; font-size: 0.9rem; }
   .ck [hidden] { display: none; }
   .ck__opts { flex: 1 1 100%; display: grid; gap: 0.6rem; }

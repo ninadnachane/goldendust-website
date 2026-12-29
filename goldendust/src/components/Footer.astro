@@ -76,7 +76,7 @@ const expiry = new Intl.DateTimeFormat(lang === "en" ? "en-GB" : lang, { day: "n
     <p>{site.legalName} · {G.box} {site.poBox}, {site.city}, Tanzania</p>
     <p>{G.lic} {site.talaNo} ({G.op} {expiry}) · {G.reg} {site.companyNo} (<a href={site.brelaSearchUrl} target="_blank" rel="noopener">{G.check}</a>)</p>
   </div>
-  <div class="wrap ftr__base">© {year} {site.name}, Arusha, Tanzania · <a href="#" data-ck-open>{T.cookies}</a></div>
+  <div class="wrap ftr__base">© {year} {site.name}, Arusha, Tanzania · <a href={L("/privacy")}>{T.privacy}</a> · <a href="#" data-ck-open>{T.cookies}</a></div>
 </footer>
 
 <script>

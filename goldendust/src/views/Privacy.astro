@@ -1,0 +1,306 @@
+---
+// Privacy policy (all languages). Keep it true to what the site and the worker actually do:
+// retention rules are enforced in worker/index.ts (saveLead), cookies in components/Analytics.astro.
+// If a new service starts handling guest data (a new email tool, a booking system), add it under "share".
+import Base from "../layouts/Base.astro";
+import { orgSchema, breadcrumbs } from "../lib/schema";
+import { site } from "../lib/site";
+import { langOf, lp } from "../i18n";
+import { w } from "../i18n/common";
+
+const lang = langOf(Astro.url);
+const L = (x: string) => lp(lang, x);
+const mail = "hello@goldendustsafaris.com";
+const mailA = `<a href="mailto:${mail}">${mail}</a>`;
+const waA = `<a href="https://wa.me/${site.whatsapp}" target="_blank" rel="noopener">WhatsApp ${site.phoneDisplay}</a>`;
+const who = `${site.legalName} (${site.companyNo}), P.O. Box ${site.poBox}, ${site.city}, Tanzania`;
+
+type Sec = { h: string; p?: string[]; li?: string[]; after?: string[] };
+type Doc = { title: string; desc: string; h1: string; updated: string; intro: string; nav: string; s: Sec[] };
+
+const T: Record<string, Doc> = {
+  en: {
+    title: "Privacy Policy | Golden Dust Safaris",
+    desc: "How Golden Dust Safaris handles your personal data: what we collect through the website and trip planner, why, who we share it with, how long we keep it and your rights.",
+    h1: "Privacy policy",
+    nav: "Privacy policy",
+    updated: "Last updated: 29 December 2026",
+    intro: "This policy explains what personal data we collect when you visit this website, use the trip planner or plan a safari with us, why we use it, who we share it with and what your rights are.",
+    s: [
+      { h: "Who we are", p: [`${who} is responsible for your personal data. You can reach us at ${mailA} or on ${waA}.`] },
+      { h: "What we collect", li: [
+        "<strong>Trip planner:</strong> when you send your itinerary or download the PDF, your name, WhatsApp number, email address (optional), the trip you built (dates, number of travellers, children's ages, parks and camps), your language and the IP address of your device.",
+        "<strong>Messages:</strong> what you send us on WhatsApp, Instagram or by email.",
+        "<strong>Bookings:</strong> the details we need to arrange and pay for your safari, such as travellers' names, nationalities and passport details where camps or park authorities ask for them, dietary needs or health details you choose to tell us (for example allergies), and payment records.",
+        "<strong>Website use, only if you accept cookies:</strong> Google Analytics measures which pages are visited and how the planner is used, and Google Ads measures which of our ads lead to an enquiry. Nothing is loaded from Google until you agree. Your choice is kept in your browser.",
+        "<strong>Security:</strong> our servers record basic technical data (IP address, browser type) to keep the site running and stop abuse.",
+      ] },
+      { h: "Why we use it", li: [
+        "To answer your enquiry, prepare your itinerary and arrange your safari: these are steps you ask us to take, and then our contract with you.",
+        "To keep our accounts and meet tax and licensing rules: a legal obligation.",
+        "Health details such as allergies only with your explicit consent, and only to pass them on to your camps and your guide.",
+        "Analytics and advertising cookies only with your consent. You can change your choice any time with \"Cookie settings\" at the bottom of every page.",
+        "To keep the website secure and stop misuse: our legitimate interest.",
+      ], after: ["We don't sell your data, and we don't make automated decisions about you."] },
+      { h: "Who we share it with", li: [
+        "<strong>Camps, lodges, park authorities and other suppliers</strong> that are part of your trip (for example a domestic airline), and only what they need to host you.",
+        "<strong>Service providers</strong> that handle data for us: Cloudflare (website hosting and database), Resend (emails us when you use the planner), Google (Analytics and Ads with your consent, and Gemini, which helps our team draft proposals from trip details), Meta (WhatsApp and Instagram, when you message us) and Behold (shows our Instagram posts on this site and loads those images from its servers).",
+        "<strong>Authorities</strong>, when the law requires it.",
+      ] },
+      { h: "Transfers outside Europe", p: ["We're based in Tanzania, and some of our providers are in the United States and other countries. When your data leaves the European Economic Area or the UK, we rely on the safeguards these providers offer, such as the European Commission's standard contractual clauses or the EU–US Data Privacy Framework."] },
+      { h: "How long we keep it", li: [
+        "Planner enquiries that don't become a booking: deleted after 2 years. The IP address saved with them is removed after 30 days.",
+        "Bookings: for the trip, and afterwards as long as tax and accounting law requires.",
+        "Analytics data: for the period set in our Google Analytics account.",
+      ], after: ["Ask us and we'll delete your data sooner, unless the law says we must keep it."] },
+      { h: "Your rights", p: [
+        `You can ask to see your data, correct it, delete it, limit or object to how we use it, or get a copy to take elsewhere. Where we rely on your consent, you can withdraw it at any time. Write to ${mailA} and we'll reply within one month.`,
+        "If you're not happy with how we handle your data, you can complain to the data protection authority where you live (in the Netherlands, the Autoriteit Persoonsgegevens) or to Tanzania's Personal Data Protection Commission.",
+      ] },
+      { h: "Security", p: ["The website uses encrypted connections (HTTPS). Your details are only visible to our team, behind a sign-in."] },
+      { h: "Children", p: ["Our safaris are booked by adults. We only hold details of children, such as their ages, that parents give us for their family's trip."] },
+      { h: "Changes", p: ["If we change this policy, we'll update the date at the top of this page."] },
+    ],
+  },
+  nl: {
+    title: "Privacybeleid | Golden Dust Safaris",
+    desc: "Hoe Golden Dust Safaris met je persoonsgegevens omgaat: wat we via de website en de reisplanner verzamelen, waarom, met wie we ze delen, hoe lang we ze bewaren en wat je rechten zijn.",
+    h1: "Privacybeleid",
+    nav: "Privacybeleid",
+    updated: "Laatst bijgewerkt: 29 december 2026",
+    intro: "Hier lees je welke persoonsgegevens we verzamelen als je deze website bezoekt, de reisplanner gebruikt of een safari met ons plant, waarom we ze gebruiken, met wie we ze delen en wat je rechten zijn.",
+    s: [
+      { h: "Wie we zijn", p: [`${who} is verantwoordelijk voor je persoonsgegevens. Je bereikt ons via ${mailA} of ${waA}.`] },
+      { h: "Wat we verzamelen", li: [
+        "<strong>Reisplanner:</strong> als je je reisplan verstuurt of de pdf downloadt: je naam, WhatsApp-nummer, e-mailadres (optioneel), de reis die je hebt samengesteld (data, aantal reizigers, leeftijden van kinderen, parken en kampen), je taal en het IP-adres van je apparaat.",
+        "<strong>Berichten:</strong> wat je ons stuurt via WhatsApp, Instagram of e-mail.",
+        "<strong>Boekingen:</strong> de gegevens die we nodig hebben om je safari te regelen en te betalen, zoals namen van reizigers, nationaliteiten en paspoortgegevens als kampen of parkbeheer daarom vragen, dieetwensen of gezondheidsinformatie die je ons zelf geeft (bijvoorbeeld allergieën), en betalingsgegevens.",
+        "<strong>Websitegebruik, alleen als je cookies accepteert:</strong> Google Analytics meet welke pagina's worden bezocht en hoe de planner wordt gebruikt, en Google Ads meet welke advertenties tot een aanvraag leiden. Er wordt niets van Google geladen voordat je akkoord gaat. Je keuze wordt in je browser bewaard.",
+        "<strong>Beveiliging:</strong> onze servers leggen eenvoudige technische gegevens vast (IP-adres, type browser) om de site draaiende te houden en misbruik te stoppen.",
+      ] },
+      { h: "Waarom we ze gebruiken", li: [
+        "Om je aanvraag te beantwoorden, je reisplan te maken en je safari te regelen: stappen die je ons vraagt te zetten, en daarna onze overeenkomst met jou.",
+        "Om onze boekhouding bij te houden en te voldoen aan belasting- en vergunningsregels: een wettelijke verplichting.",
+        "Gezondheidsinformatie zoals allergieën alleen met je uitdrukkelijke toestemming, en alleen om door te geven aan je kampen en je gids.",
+        "Analyse- en advertentiecookies alleen met je toestemming. Je kunt je keuze altijd wijzigen via \"Cookie-instellingen\" onderaan elke pagina.",
+        "Om de website veilig te houden en misbruik te voorkomen: ons gerechtvaardigd belang.",
+      ], after: ["We verkopen je gegevens niet en nemen geen geautomatiseerde besluiten over je."] },
+      { h: "Met wie we ze delen", li: [
+        "<strong>Kampen, lodges, parkbeheer en andere leveranciers</strong> die deel uitmaken van je reis (bijvoorbeeld een binnenlandse luchtvaartmaatschappij), en alleen wat ze nodig hebben om je te ontvangen.",
+        "<strong>Dienstverleners</strong> die gegevens voor ons verwerken: Cloudflare (hosting van de website en database), Resend (mailt ons als je de planner gebruikt), Google (Analytics en Ads met je toestemming, en Gemini, dat ons team helpt voorstellen op te stellen op basis van reisgegevens), Meta (WhatsApp en Instagram, als je ons een bericht stuurt) en Behold (toont onze Instagram-berichten op deze site en laadt die afbeeldingen van zijn eigen servers).",
+        "<strong>Overheden</strong>, als de wet dat vereist.",
+      ] },
+      { h: "Doorgifte buiten Europa", p: ["We zijn gevestigd in Tanzania, en een deel van onze dienstverleners zit in de Verenigde Staten en andere landen. Als je gegevens de Europese Economische Ruimte of het VK verlaten, vertrouwen we op de waarborgen die deze dienstverleners bieden, zoals de standaardcontractbepalingen van de Europese Commissie of het EU-VS Data Privacy Framework."] },
+      { h: "Hoe lang we ze bewaren", li: [
+        "Aanvragen via de planner die geen boeking worden: na 2 jaar verwijderd. Het IP-adres dat erbij is opgeslagen, wordt na 30 dagen gewist.",
+        "Boekingen: voor de reis, en daarna zolang de belasting- en boekhoudwetgeving voorschrijft.",
+        "Analysegegevens: gedurende de termijn die in ons Google Analytics-account is ingesteld.",
+      ], after: ["Vraag het ons en we verwijderen je gegevens eerder, tenzij de wet zegt dat we ze moeten bewaren."] },
+      { h: "Je rechten", p: [
+        `Je kunt vragen je gegevens in te zien, te corrigeren of te verwijderen, het gebruik ervan te beperken of er bezwaar tegen te maken, of een kopie te krijgen om mee te nemen. Waar we op je toestemming steunen, kun je die altijd intrekken. Schrijf naar ${mailA}; we antwoorden binnen een maand.`,
+        "Ben je niet tevreden over hoe we met je gegevens omgaan, dan kun je een klacht indienen bij de toezichthouder in je eigen land (in Nederland de Autoriteit Persoonsgegevens) of bij de Personal Data Protection Commission van Tanzania.",
+      ] },
+      { h: "Beveiliging", p: ["De website gebruikt versleutelde verbindingen (HTTPS). Je gegevens zijn alleen zichtbaar voor ons team, achter een inlog."] },
+      { h: "Kinderen", p: ["Onze safari's worden door volwassenen geboekt. We bewaren alleen gegevens van kinderen, zoals hun leeftijd, die ouders ons geven voor de reis van hun gezin."] },
+      { h: "Wijzigingen", p: ["Als we dit beleid wijzigen, passen we de datum bovenaan deze pagina aan."] },
+    ],
+  },
+  de: {
+    title: "Datenschutzerklärung | Golden Dust Safaris",
+    desc: "Wie Golden Dust Safaris mit Ihren personenbezogenen Daten umgeht: was wir über die Website und den Reiseplaner erheben, warum, an wen wir sie weitergeben, wie lange wir sie speichern und welche Rechte Sie haben.",
+    h1: "Datenschutzerklärung",
+    nav: "Datenschutz",
+    updated: "Zuletzt aktualisiert: 29. Dezember 2026",
+    intro: "Diese Erklärung beschreibt, welche personenbezogenen Daten wir erheben, wenn Sie diese Website besuchen, den Reiseplaner nutzen oder eine Safari mit uns planen, wozu wir sie verwenden, an wen wir sie weitergeben und welche Rechte Sie haben.",
+    s: [
+      { h: "Wer wir sind", p: [`Verantwortlich für Ihre personenbezogenen Daten ist ${who}. Sie erreichen uns unter ${mailA} oder über ${waA}.`] },
+      { h: "Welche Daten wir erheben", li: [
+        "<strong>Reiseplaner:</strong> wenn Sie Ihren Reiseplan senden oder das PDF herunterladen: Ihren Namen, Ihre WhatsApp-Nummer, Ihre E-Mail-Adresse (optional), die zusammengestellte Reise (Daten, Anzahl der Reisenden, Alter der Kinder, Parks und Camps), Ihre Sprache und die IP-Adresse Ihres Geräts.",
+        "<strong>Nachrichten:</strong> was Sie uns über WhatsApp, Instagram oder per E-Mail schicken.",
+        "<strong>Buchungen:</strong> die Angaben, die wir brauchen, um Ihre Safari zu organisieren und zu bezahlen, etwa Namen der Reisenden, Staatsangehörigkeiten und Passdaten, wenn Camps oder Parkbehörden sie verlangen, Ernährungswünsche oder Gesundheitsangaben, die Sie uns selbst mitteilen (zum Beispiel Allergien), sowie Zahlungsbelege.",
+        "<strong>Nutzung der Website, nur wenn Sie Cookies akzeptieren:</strong> Google Analytics misst, welche Seiten besucht werden und wie der Planer genutzt wird, und Google Ads misst, welche unserer Anzeigen zu einer Anfrage führen. Vor Ihrer Zustimmung wird nichts von Google geladen. Ihre Auswahl wird in Ihrem Browser gespeichert.",
+        "<strong>Sicherheit:</strong> unsere Server protokollieren grundlegende technische Daten (IP-Adresse, Browsertyp), um die Website zu betreiben und Missbrauch zu verhindern.",
+      ] },
+      { h: "Wozu wir sie verwenden", li: [
+        "Um Ihre Anfrage zu beantworten, Ihren Reiseplan zu erstellen und Ihre Safari zu organisieren: Schritte auf Ihre Anfrage hin und anschließend unser Vertrag mit Ihnen (Art. 6 Abs. 1 lit. b DSGVO).",
+        "Um unsere Buchhaltung zu führen und Steuer- und Lizenzvorschriften einzuhalten: eine rechtliche Verpflichtung (Art. 6 Abs. 1 lit. c DSGVO).",
+        "Gesundheitsangaben wie Allergien nur mit Ihrer ausdrücklichen Einwilligung und nur zur Weitergabe an Ihre Camps und Ihren Guide.",
+        "Analyse- und Werbe-Cookies nur mit Ihrer Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Sie können Ihre Auswahl jederzeit über \"Cookie-Einstellungen\" unten auf jeder Seite ändern.",
+        "Um die Website sicher zu halten und Missbrauch zu verhindern: unser berechtigtes Interesse (Art. 6 Abs. 1 lit. f DSGVO).",
+      ], after: ["Wir verkaufen Ihre Daten nicht und treffen keine automatisierten Entscheidungen über Sie."] },
+      { h: "An wen wir sie weitergeben", li: [
+        "<strong>Camps, Lodges, Parkbehörden und andere Leistungsträger</strong> Ihrer Reise (zum Beispiel eine Inlandsfluggesellschaft), und nur das, was sie für Ihren Aufenthalt brauchen.",
+        "<strong>Dienstleister</strong>, die Daten für uns verarbeiten: Cloudflare (Hosting der Website und Datenbank), Resend (schickt uns eine E-Mail, wenn Sie den Planer nutzen), Google (Analytics und Ads mit Ihrer Einwilligung sowie Gemini, das unserem Team hilft, aus Reisedaten Angebote zu entwerfen), Meta (WhatsApp und Instagram, wenn Sie uns schreiben) und Behold (zeigt unsere Instagram-Beiträge auf dieser Website und lädt die Bilder von seinen Servern).",
+        "<strong>Behörden</strong>, wenn das Gesetz es verlangt.",
+      ] },
+      { h: "Übermittlung außerhalb Europas", p: ["Wir sitzen in Tansania, und einige unserer Dienstleister befinden sich in den USA und anderen Ländern. Wenn Ihre Daten den Europäischen Wirtschaftsraum oder das Vereinigte Königreich verlassen, stützen wir uns auf die Garantien dieser Dienstleister, etwa die Standardvertragsklauseln der Europäischen Kommission oder das EU-US Data Privacy Framework."] },
+      { h: "Wie lange wir sie speichern", li: [
+        "Anfragen über den Planer, aus denen keine Buchung wird: werden nach 2 Jahren gelöscht. Die dabei gespeicherte IP-Adresse wird nach 30 Tagen entfernt.",
+        "Buchungen: für die Reise und danach so lange, wie Steuer- und Buchhaltungsrecht es vorschreiben.",
+        "Analysedaten: für den in unserem Google-Analytics-Konto eingestellten Zeitraum.",
+      ], after: ["Auf Wunsch löschen wir Ihre Daten früher, sofern wir sie nicht gesetzlich aufbewahren müssen."] },
+      { h: "Ihre Rechte", p: [
+        `Sie können Auskunft über Ihre Daten verlangen, sie berichtigen oder löschen lassen, die Verarbeitung einschränken oder ihr widersprechen und eine Kopie zur Mitnahme erhalten. Eine Einwilligung können Sie jederzeit widerrufen. Schreiben Sie an ${mailA}; wir antworten innerhalb eines Monats.`,
+        "Wenn Sie mit unserem Umgang mit Ihren Daten nicht zufrieden sind, können Sie sich bei der Datenschutzaufsichtsbehörde Ihres Landes beschweren oder bei der Personal Data Protection Commission in Tansania.",
+      ] },
+      { h: "Sicherheit", p: ["Die Website nutzt verschlüsselte Verbindungen (HTTPS). Ihre Daten sind nur für unser Team sichtbar, hinter einer Anmeldung."] },
+      { h: "Kinder", p: ["Unsere Safaris werden von Erwachsenen gebucht. Von Kindern speichern wir nur Angaben wie ihr Alter, die uns Eltern für die Reise ihrer Familie mitteilen."] },
+      { h: "Änderungen", p: ["Wenn wir diese Erklärung ändern, aktualisieren wir das Datum oben auf dieser Seite."] },
+    ],
+  },
+  fr: {
+    title: "Politique de confidentialité | Golden Dust Safaris",
+    desc: "Comment Golden Dust Safaris traite vos données personnelles : ce que nous collectons via le site et le planificateur de voyage, pourquoi, avec qui nous les partageons, combien de temps nous les gardons et vos droits.",
+    h1: "Politique de confidentialité",
+    nav: "Confidentialité",
+    updated: "Dernière mise à jour : 29 décembre 2026",
+    intro: "Cette politique explique quelles données personnelles nous collectons lorsque vous visitez ce site, utilisez le planificateur de voyage ou préparez un safari avec nous, pourquoi nous les utilisons, avec qui nous les partageons et quels sont vos droits.",
+    s: [
+      { h: "Qui nous sommes", p: [`${who} est responsable de vos données personnelles. Vous pouvez nous joindre à ${mailA} ou sur ${waA}.`] },
+      { h: "Ce que nous collectons", li: [
+        "<strong>Planificateur de voyage :</strong> lorsque vous envoyez votre itinéraire ou téléchargez le PDF : votre nom, votre numéro WhatsApp, votre adresse e-mail (facultative), le voyage composé (dates, nombre de voyageurs, âge des enfants, parcs et camps), votre langue et l'adresse IP de votre appareil.",
+        "<strong>Messages :</strong> ce que vous nous envoyez sur WhatsApp, Instagram ou par e-mail.",
+        "<strong>Réservations :</strong> les informations nécessaires pour organiser et payer votre safari, comme les noms des voyageurs, leurs nationalités et les données de passeport lorsque les camps ou les autorités des parcs les demandent, les régimes alimentaires ou informations de santé que vous choisissez de nous donner (par exemple des allergies), et les justificatifs de paiement.",
+        "<strong>Utilisation du site, uniquement si vous acceptez les cookies :</strong> Google Analytics mesure les pages consultées et l'utilisation du planificateur, et Google Ads mesure lesquelles de nos annonces mènent à une demande. Rien n'est chargé depuis Google avant votre accord. Votre choix est conservé dans votre navigateur.",
+        "<strong>Sécurité :</strong> nos serveurs enregistrent des données techniques de base (adresse IP, type de navigateur) pour faire fonctionner le site et empêcher les abus.",
+      ] },
+      { h: "Pourquoi nous les utilisons", li: [
+        "Pour répondre à votre demande, préparer votre itinéraire et organiser votre safari : des démarches que vous nous demandez, puis notre contrat avec vous.",
+        "Pour tenir notre comptabilité et respecter les règles fiscales et de licence : une obligation légale.",
+        "Les informations de santé comme les allergies uniquement avec votre consentement explicite, et seulement pour les transmettre à vos camps et à votre guide.",
+        "Les cookies de mesure d'audience et de publicité uniquement avec votre consentement. Vous pouvez modifier votre choix à tout moment via « Paramètres des cookies » en bas de chaque page.",
+        "Pour sécuriser le site et empêcher les abus : notre intérêt légitime.",
+      ], after: ["Nous ne vendons pas vos données et ne prenons aucune décision automatisée à votre sujet."] },
+      { h: "Avec qui nous les partageons", li: [
+        "<strong>Les camps, lodges, autorités des parcs et autres prestataires</strong> de votre voyage (par exemple une compagnie aérienne intérieure), et seulement ce dont ils ont besoin pour vous accueillir.",
+        "<strong>Nos sous-traitants</strong> : Cloudflare (hébergement du site et base de données), Resend (nous envoie un e-mail quand vous utilisez le planificateur), Google (Analytics et Ads avec votre consentement, et Gemini, qui aide notre équipe à rédiger des propositions à partir des détails du voyage), Meta (WhatsApp et Instagram, quand vous nous écrivez) et Behold (affiche nos publications Instagram sur ce site et charge ces images depuis ses serveurs).",
+        "<strong>Les autorités</strong>, lorsque la loi l'exige.",
+      ] },
+      { h: "Transferts hors d'Europe", p: ["Nous sommes basés en Tanzanie, et certains de nos prestataires se trouvent aux États-Unis et dans d'autres pays. Lorsque vos données quittent l'Espace économique européen ou le Royaume-Uni, nous nous appuyons sur les garanties offertes par ces prestataires, comme les clauses contractuelles types de la Commission européenne ou le cadre de protection des données UE–États-Unis (Data Privacy Framework)."] },
+      { h: "Durée de conservation", li: [
+        "Demandes via le planificateur qui ne deviennent pas une réservation : supprimées après 2 ans. L'adresse IP enregistrée avec elles est effacée après 30 jours.",
+        "Réservations : pendant le voyage, puis aussi longtemps que la législation fiscale et comptable l'exige.",
+        "Données de mesure d'audience : pendant la durée définie dans notre compte Google Analytics.",
+      ], after: ["Sur simple demande, nous supprimons vos données plus tôt, sauf si la loi nous oblige à les conserver."] },
+      { h: "Vos droits", p: [
+        `Vous pouvez demander à accéder à vos données, à les rectifier ou à les effacer, à limiter leur utilisation ou à vous y opposer, ou à en obtenir une copie. Lorsque nous nous appuyons sur votre consentement, vous pouvez le retirer à tout moment. Écrivez à ${mailA} ; nous répondons dans un délai d'un mois.`,
+        "Si vous n'êtes pas satisfait de notre traitement de vos données, vous pouvez déposer une plainte auprès de l'autorité de protection des données de votre pays (en France, la CNIL) ou auprès de la Personal Data Protection Commission de Tanzanie.",
+      ] },
+      { h: "Sécurité", p: ["Le site utilise des connexions chiffrées (HTTPS). Vos données ne sont visibles que par notre équipe, derrière une connexion sécurisée."] },
+      { h: "Enfants", p: ["Nos safaris sont réservés par des adultes. Nous ne conservons des enfants que les informations, comme leur âge, que les parents nous donnent pour le voyage de leur famille."] },
+      { h: "Modifications", p: ["Si nous modifions cette politique, nous mettrons à jour la date en haut de cette page."] },
+    ],
+  },
+  it: {
+    title: "Informativa sulla privacy | Golden Dust Safaris",
+    desc: "Come Golden Dust Safaris tratta i tuoi dati personali: cosa raccogliamo tramite il sito e il pianificatore di viaggio, perché, con chi li condividiamo, per quanto li conserviamo e quali sono i tuoi diritti.",
+    h1: "Informativa sulla privacy",
+    nav: "Privacy",
+    updated: "Ultimo aggiornamento: 29 dicembre 2026",
+    intro: "Questa informativa spiega quali dati personali raccogliamo quando visiti questo sito, usi il pianificatore di viaggio o organizzi un safari con noi, perché li usiamo, con chi li condividiamo e quali sono i tuoi diritti.",
+    s: [
+      { h: "Chi siamo", p: [`${who} è il titolare del trattamento dei tuoi dati personali. Puoi contattarci a ${mailA} o su ${waA}.`] },
+      { h: "Cosa raccogliamo", li: [
+        "<strong>Pianificatore di viaggio:</strong> quando invii il tuo itinerario o scarichi il PDF: il tuo nome, il numero WhatsApp, l'indirizzo email (facoltativo), il viaggio che hai composto (date, numero di viaggiatori, età dei bambini, parchi e campi), la lingua e l'indirizzo IP del tuo dispositivo.",
+        "<strong>Messaggi:</strong> ciò che ci invii su WhatsApp, Instagram o via email.",
+        "<strong>Prenotazioni:</strong> i dati necessari per organizzare e pagare il tuo safari, come i nomi dei viaggiatori, le nazionalità e i dati del passaporto quando campi o autorità dei parchi li richiedono, esigenze alimentari o informazioni sulla salute che scegli di comunicarci (per esempio allergie) e le ricevute di pagamento.",
+        "<strong>Uso del sito, solo se accetti i cookie:</strong> Google Analytics misura quali pagine vengono visitate e come si usa il pianificatore, e Google Ads misura quali nostri annunci portano a una richiesta. Nulla viene caricato da Google prima del tuo consenso. La tua scelta resta salvata nel tuo browser.",
+        "<strong>Sicurezza:</strong> i nostri server registrano dati tecnici di base (indirizzo IP, tipo di browser) per far funzionare il sito e impedire abusi.",
+      ] },
+      { h: "Perché li usiamo", li: [
+        "Per rispondere alla tua richiesta, preparare l'itinerario e organizzare il safari: passi che ci chiedi di fare e poi il nostro contratto con te.",
+        "Per tenere la contabilità e rispettare le norme fiscali e di licenza: un obbligo di legge.",
+        "Informazioni sulla salute come le allergie solo con il tuo consenso esplicito, e solo per trasmetterle ai campi e alla tua guida.",
+        "Cookie statistici e pubblicitari solo con il tuo consenso. Puoi cambiare la tua scelta in qualsiasi momento con \"Impostazioni dei cookie\" in fondo a ogni pagina.",
+        "Per proteggere il sito e impedirne l'uso improprio: il nostro legittimo interesse.",
+      ], after: ["Non vendiamo i tuoi dati e non prendiamo decisioni automatizzate su di te."] },
+      { h: "Con chi li condividiamo", li: [
+        "<strong>Campi, lodge, autorità dei parchi e altri fornitori</strong> del tuo viaggio (per esempio una compagnia aerea interna), e solo ciò che serve loro per ospitarti.",
+        "<strong>Fornitori di servizi</strong> che trattano dati per nostro conto: Cloudflare (hosting del sito e database), Resend (ci invia un'email quando usi il pianificatore), Google (Analytics e Ads con il tuo consenso, e Gemini, che aiuta il nostro team a preparare proposte a partire dai dettagli del viaggio), Meta (WhatsApp e Instagram, quando ci scrivi) e Behold (mostra i nostri post di Instagram su questo sito e carica quelle immagini dai propri server).",
+        "<strong>Autorità</strong>, quando la legge lo richiede.",
+      ] },
+      { h: "Trasferimenti fuori dall'Europa", p: ["Abbiamo sede in Tanzania, e alcuni nostri fornitori si trovano negli Stati Uniti e in altri paesi. Quando i tuoi dati lasciano lo Spazio economico europeo o il Regno Unito, ci affidiamo alle garanzie offerte da questi fornitori, come le clausole contrattuali tipo della Commissione europea o il Data Privacy Framework UE-USA."] },
+      { h: "Per quanto li conserviamo", li: [
+        "Richieste dal pianificatore che non diventano una prenotazione: cancellate dopo 2 anni. L'indirizzo IP salvato insieme viene rimosso dopo 30 giorni.",
+        "Prenotazioni: per il viaggio e poi per il tempo richiesto dalle norme fiscali e contabili.",
+        "Dati statistici: per il periodo impostato nel nostro account Google Analytics.",
+      ], after: ["Se ce lo chiedi, cancelliamo i tuoi dati prima, a meno che la legge non ci obblighi a conservarli."] },
+      { h: "I tuoi diritti", p: [
+        `Puoi chiedere di accedere ai tuoi dati, correggerli, cancellarli, limitarne l'uso o opporti, oppure riceverne una copia. Quando ci basiamo sul tuo consenso, puoi revocarlo in qualsiasi momento. Scrivi a ${mailA}; rispondiamo entro un mese.`,
+        "Se non sei soddisfatto di come trattiamo i tuoi dati, puoi presentare un reclamo all'autorità per la protezione dei dati del tuo paese (in Italia, il Garante per la protezione dei dati personali) o alla Personal Data Protection Commission della Tanzania.",
+      ] },
+      { h: "Sicurezza", p: ["Il sito usa connessioni cifrate (HTTPS). I tuoi dati sono visibili solo al nostro team, dietro un accesso protetto."] },
+      { h: "Bambini", p: ["I nostri safari sono prenotati da adulti. Dei bambini conserviamo solo i dati, come l'età, che i genitori ci forniscono per il viaggio della famiglia."] },
+      { h: "Modifiche", p: ["Se modifichiamo questa informativa, aggiorneremo la data in cima a questa pagina."] },
+    ],
+  },
+  es: {
+    title: "Política de privacidad | Golden Dust Safaris",
+    desc: "Cómo trata Golden Dust Safaris tus datos personales: qué recogemos a través de la web y el planificador de viajes, por qué, con quién los compartimos, cuánto tiempo los guardamos y cuáles son tus derechos.",
+    h1: "Política de privacidad",
+    nav: "Privacidad",
+    updated: "Última actualización: 29 de diciembre de 2026",
+    intro: "Esta política explica qué datos personales recogemos cuando visitas esta web, usas el planificador de viajes o preparas un safari con nosotros, por qué los usamos, con quién los compartimos y cuáles son tus derechos.",
+    s: [
+      { h: "Quiénes somos", p: [`${who} es responsable de tus datos personales. Puedes contactarnos en ${mailA} o por ${waA}.`] },
+      { h: "Qué recogemos", li: [
+        "<strong>Planificador de viajes:</strong> cuando envías tu itinerario o descargas el PDF: tu nombre, tu número de WhatsApp, tu correo electrónico (opcional), el viaje que has creado (fechas, número de viajeros, edades de los niños, parques y campamentos), tu idioma y la dirección IP de tu dispositivo.",
+        "<strong>Mensajes:</strong> lo que nos envías por WhatsApp, Instagram o correo electrónico.",
+        "<strong>Reservas:</strong> los datos que necesitamos para organizar y pagar tu safari, como los nombres de los viajeros, sus nacionalidades y los datos del pasaporte cuando los campamentos o las autoridades de los parques los piden, necesidades alimentarias o información de salud que decidas contarnos (por ejemplo alergias) y los justificantes de pago.",
+        "<strong>Uso de la web, solo si aceptas las cookies:</strong> Google Analytics mide qué páginas se visitan y cómo se usa el planificador, y Google Ads mide cuáles de nuestros anuncios llevan a una consulta. No se carga nada de Google hasta que aceptas. Tu elección se guarda en tu navegador.",
+        "<strong>Seguridad:</strong> nuestros servidores registran datos técnicos básicos (dirección IP, tipo de navegador) para que la web funcione y para impedir abusos.",
+      ] },
+      { h: "Para qué los usamos", li: [
+        "Para responder a tu consulta, preparar tu itinerario y organizar tu safari: pasos que nos pides dar y, después, nuestro contrato contigo.",
+        "Para llevar nuestra contabilidad y cumplir las normas fiscales y de licencias: una obligación legal.",
+        "La información de salud, como las alergias, solo con tu consentimiento explícito y solo para comunicarla a tus campamentos y a tu guía.",
+        "Las cookies de analítica y publicidad solo con tu consentimiento. Puedes cambiar tu elección cuando quieras en \"Configuración de cookies\", al pie de cada página.",
+        "Para mantener la web segura e impedir usos indebidos: nuestro interés legítimo.",
+      ], after: ["No vendemos tus datos ni tomamos decisiones automatizadas sobre ti."] },
+      { h: "Con quién los compartimos", li: [
+        "<strong>Campamentos, lodges, autoridades de los parques y otros proveedores</strong> de tu viaje (por ejemplo una aerolínea nacional), y solo lo que necesitan para recibirte.",
+        "<strong>Proveedores de servicios</strong> que tratan datos por nosotros: Cloudflare (alojamiento de la web y base de datos), Resend (nos envía un correo cuando usas el planificador), Google (Analytics y Ads con tu consentimiento, y Gemini, que ayuda a nuestro equipo a redactar propuestas a partir de los detalles del viaje), Meta (WhatsApp e Instagram, cuando nos escribes) y Behold (muestra nuestras publicaciones de Instagram en esta web y carga esas imágenes desde sus servidores).",
+        "<strong>Autoridades</strong>, cuando la ley lo exige.",
+      ] },
+      { h: "Transferencias fuera de Europa", p: ["Tenemos nuestra sede en Tanzania, y algunos de nuestros proveedores están en Estados Unidos y otros países. Cuando tus datos salen del Espacio Económico Europeo o del Reino Unido, nos basamos en las garantías que ofrecen estos proveedores, como las cláusulas contractuales tipo de la Comisión Europea o el Marco de Privacidad de Datos UE-EE. UU."] },
+      { h: "Cuánto tiempo los guardamos", li: [
+        "Consultas del planificador que no acaban en reserva: se borran a los 2 años. La dirección IP guardada con ellas se elimina a los 30 días.",
+        "Reservas: durante el viaje y, después, el tiempo que exijan las leyes fiscales y contables.",
+        "Datos de analítica: durante el plazo configurado en nuestra cuenta de Google Analytics.",
+      ], after: ["Si nos lo pides, borramos tus datos antes, salvo que la ley nos obligue a conservarlos."] },
+      { h: "Tus derechos", p: [
+        `Puedes pedir ver tus datos, corregirlos, borrarlos, limitar su uso u oponerte a él, o recibir una copia para llevártela. Cuando nos basamos en tu consentimiento, puedes retirarlo en cualquier momento. Escríbenos a ${mailA}; respondemos en el plazo de un mes.`,
+        "Si no estás conforme con cómo tratamos tus datos, puedes reclamar ante la autoridad de protección de datos de tu país (en España, la Agencia Española de Protección de Datos) o ante la Personal Data Protection Commission de Tanzania.",
+      ] },
+      { h: "Seguridad", p: ["La web usa conexiones cifradas (HTTPS). Tus datos solo los ve nuestro equipo, tras un inicio de sesión."] },
+      { h: "Niños", p: ["Nuestros safaris los reservan adultos. De los niños solo guardamos los datos, como su edad, que los padres nos dan para el viaje de su familia."] },
+      { h: "Cambios", p: ["Si cambiamos esta política, actualizaremos la fecha al principio de esta página."] },
+    ],
+  },
+};
+const D = T[lang] ?? T.en;
+---
+<Base title={D.title} description={D.desc} schema={[orgSchema, breadcrumbs([[w(lang, "home"), L("/")], [D.nav, L("/privacy")]])]}>
+  <section class="section">
+    <div class="wrap pv">
+      <h1>{D.h1}</h1>
+      <p class="muted">{D.updated}</p>
+      <div class="prose">
+        <p class="lede">{D.intro}</p>
+        {D.s.map((x) => (
+          <>
+            <h2>{x.h}</h2>
+            {(x.p || []).map((t) => <p set:html={t} />)}
+            {x.li && <ul>{x.li.map((t) => <li set:html={t} />)}</ul>}
+            {(x.after || []).map((t) => <p set:html={t} />)}
+          </>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .pv .lede { margin-top: 1.4rem; }
+  .pv li { margin-bottom: 0.55rem; }
+</style>

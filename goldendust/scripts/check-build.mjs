@@ -46,7 +46,7 @@ for (const p of english) {
     // links to other pages of the site must stay in the same language
     // (fine: the language menu, which carries hreflang, and images, files, the API and the admin)
     const real = [...html.matchAll(/href="(\/[^"]*)"(\s+hreflang=)?/g)].filter((m) => !m[2]).map((m) => m[1])
-      .filter((h) => !h.startsWith(`/${l}/`) && h !== `/${l}` && !h.startsWith(`/${l}#`) && !/^\/(images|media|api|_astro|admin)\b/.test(h));
+      .filter((h) => !h.startsWith(`/${l}/`) && h !== `/${l}` && !h.startsWith(`/${l}#`) && !/^\/(images|media|api|_astro|admin|fonts)\b/.test(h));
     must(real.length === 0, `/${l}/${p} links to English pages: ${[...new Set(real)].slice(0, 3).join(", ")}`);
     if (!/itinerary$/.test(p)) {
       for (const x of ["en", ...LANGS]) must(html.includes(`hreflang="${x}"`), `/${l}/${p} has no hreflang link for ${x}`);

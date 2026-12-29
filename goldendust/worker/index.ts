@@ -31,7 +31,7 @@ const ADMIN_HEADERS: Record<string, string> = {
   "referrer-policy": "no-referrer",
   "permissions-policy": "camera=(), microphone=(), geolocation=()",
   "content-security-policy":
-    "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
+    "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
 };
 
 function withAdminHeaders(res: Response) {
@@ -210,6 +210,12 @@ async function saveLead(req: Request, env: Env, ctx?: Ctx) {
   const mail = notifyLead(env, new URL(req.url).origin, { ref, token, name, phone, email, lang, source, summary: tripSummary(config, r), total: q.ok ? q.totals.total : null })
     .catch((e) => console.log("lead email failed", String(e)));
   if (ctx) ctx.waitUntil(mail); else await mail;
+  // Retention (privacy policy): enquiries that didn't become a booking go after 2 years; IP addresses after 30 days.
+  const prune = (async () => {
+    await env.DB.prepare("DELETE FROM leads WHERE created_at < datetime('now', '-2 years') AND status <> 'booked'").run();
+    await env.DB.prepare("UPDATE leads SET ip = NULL WHERE ip IS NOT NULL AND created_at < datetime('now', '-30 days')").run();
+  })().catch((e) => console.log("lead pruning failed", String(e)));
+  if (ctx) ctx.waitUntil(prune); else await prune;
   return json({ ok: true, ref, token });
 }
 
