@@ -63,14 +63,16 @@ async function loadVersion(env: Env, id: number | null): Promise<{ config: Confi
 }
 const loader = (env: Env): Loader => ({ live: () => loadConfig(env), version: (id) => loadVersion(env, id) });
 
+// Clamp numbers from the browser: a huge night count made the engine build huge date lists (slow, or a crash).
+const int = (v: unknown, max: number) => { const n = Math.trunc(Number(v)); return Number.isFinite(n) ? Math.min(Math.max(n, 0), max) : 0; };
 function toRequest(b: any): QuoteRequest {
   return {
-    startDate: String(b?.startDate || ""),
-    adults: Number(b?.adults) || 0,
-    childAges: Array.isArray(b?.childAges) ? b.childAges.map(Number).slice(0, 30) : [],
+    startDate: String(b?.startDate || "").slice(0, 10),
+    adults: int(b?.adults, 99),
+    childAges: Array.isArray(b?.childAges) ? b.childAges.slice(0, 30).map((a: unknown) => int(a, 99)) : [],
     category: b?.category,
-    totalNights: Number(b?.totalNights) || 0,
-    stops: Array.isArray(b?.stops) ? b.stops.slice(0, 20).map((s: any) => ({ areaId: String(s?.areaId || ""), nights: Number(s?.nights) || 0, lodgeId: String(s?.lodgeId || "") })) : [],
+    totalNights: int(b?.totalNights, 60),
+    stops: Array.isArray(b?.stops) ? b.stops.slice(0, 20).map((s: any) => ({ areaId: String(s?.areaId || "").slice(0, 60), nights: int(s?.nights, 60), lodgeId: String(s?.lodgeId || "").slice(0, 80) })) : [],
     crater: b?.crater === true,
     addons: Array.isArray(b?.addons) ? b.addons.slice(0, 10).map((x: any) => String(x).slice(0, 40)) : [],
   };
