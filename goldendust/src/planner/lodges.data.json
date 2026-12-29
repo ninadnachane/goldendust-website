@@ -2376,5 +2376,51 @@
    }
   ],
   "insidePark": true
+ },
+ {
+  "id": "angata-serengeti-camp",
+  "name": "Ang'ata Serengeti Camp",
+  "areaId": "central-serengeti",
+  "category": "premium",
+  "active": true,
+  "periods": [
+   {
+    "season": "High Season",
+    "from": "12-10",
+    "to": "03-31",
+    "single": 360,
+    "double": 257.5,
+    "triple": 205.0,
+    "child": 180.25
+   },
+   {
+    "season": "Low Season",
+    "from": "04-01",
+    "to": "06-14",
+    "single": 335,
+    "double": 207.5,
+    "triple": 171.6667,
+    "child": 145.25
+   },
+   {
+    "season": "High Season",
+    "from": "06-15",
+    "to": "09-14",
+    "single": 360,
+    "double": 257.5,
+    "triple": 205.0,
+    "child": 180.25
+   },
+   {
+    "season": "Low Season",
+    "from": "09-15",
+    "to": "12-09",
+    "single": 335,
+    "double": 207.5,
+    "triple": 171.6667,
+    "child": 145.25
+   }
+  ],
+  "insidePark": true
  }
 ]

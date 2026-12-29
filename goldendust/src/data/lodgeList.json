@@ -433,5 +433,10 @@
   "name": "Ang'ata Migration Camp (North Serengeti)",
   "area": "north-serengeti",
   "tier": "Premium"
+ },
+ {
+  "name": "Ang'ata Serengeti Camp",
+  "area": "central-serengeti",
+  "tier": "Premium"
  }
 ]
