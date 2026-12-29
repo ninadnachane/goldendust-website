@@ -34,6 +34,7 @@ export const TIER_NAME: Record<string, Dict> = {
   Budget: { en: "Budget", nl: "Budget", de: "Budget", fr: "Économique", it: "Economico", es: "Económico" },
   Comfort: { en: "Comfort", nl: "Comfort", de: "Komfort", fr: "Confort", it: "Comfort", es: "Confort" },
   Premium: { en: "Premium", nl: "Premium", de: "Premium", fr: "Premium", it: "Premium", es: "Premium" },
+  "High-end": { en: "High-end", nl: "High-end", de: "Gehoben", fr: "Très haut de gamme", it: "Alta gamma", es: "Alta gama" },
   Luxury: { en: "Luxury", nl: "Luxe", de: "Luxus", fr: "Luxe", it: "Lusso", es: "Lujo" },
 };
 export const tierName = (lang: Lang, tier: string) => TIER_NAME[tier]?.[lang] ?? tier;

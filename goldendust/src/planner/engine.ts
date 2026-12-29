@@ -13,14 +13,15 @@
 //  5. Vehicle entry fee per vehicle for each park day.
 
 // Every lodge/camp carries one of these tags. Guests don't pick a style: they see all options with their tag.
-export type Category = "budget" | "comfort" | "premium" | "luxury";
+export type Category = "budget" | "comfort" | "premium" | "highend" | "luxury";
 export const CATEGORIES: { id: Category; name: string; blurb: string }[] = [
   { id: "budget", name: "Budget", blurb: "Tents in public campsites, shared washrooms" },
   { id: "comfort", name: "Comfort", blurb: "Comfortable lodges and tented camps" },
   { id: "premium", name: "Premium", blurb: "Upmarket lodges and camps in the best spots" },
+  { id: "highend", name: "High-end", blurb: "High-end lodges and camps" },
   { id: "luxury", name: "Luxury", blurb: "The finest lodges and camps" },
 ];
-const RANK: Record<Category, number> = { budget: 0, comfort: 1, premium: 2, luxury: 3 };
+const RANK: Record<Category, number> = { budget: 0, comfort: 1, premium: 2, highend: 3, luxury: 4 };
 
 // The trip's overall style = the tag with the most safari nights (a tie goes to the higher tag).
 // Used for the Arusha arrival hotel and the "Style" line on the PDF.
@@ -231,7 +232,7 @@ export function upgradeConfig(cfg: Config): Config {
     const i = c.areas.findIndex((a) => a.id === after);
     c.areas.splice(i < 0 ? c.areas.length : i + 1, 0, area);
   }
-  c.arrival = { ...c.arrival, lodges: { ...c.arrival.lodges, premium: c.arrival.lodges.premium ?? c.arrival.lodges.luxury ?? c.arrival.lodges.comfort } };
+  c.arrival = { ...c.arrival, lodges: { ...c.arrival.lodges, premium: c.arrival.lodges.premium ?? c.arrival.lodges.luxury ?? c.arrival.lodges.comfort, highend: c.arrival.lodges.highend ?? c.arrival.lodges.luxury ?? c.arrival.lodges.premium ?? c.arrival.lodges.comfort } };
   const legacyCrater = Math.max(0, ...c.areas.map((a) => a.vehicleFee || 0));
   c.addons = c.addons ?? [
     { id: "crater", name: "Ngorongoro Crater game drive", blurb: "A half day on the crater floor, usually on the way back to Arusha. One of the best places in Tanzania to see rhino.", per: "vehicle", price: c.settings.craterFee || legacyCrater || 295, childPrice: 0, parkFee: true, active: true },

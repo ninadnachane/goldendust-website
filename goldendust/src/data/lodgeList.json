@@ -47,7 +47,7 @@
  {
   "name": "Olkambe Simba Lodge",
   "area": "tarangire",
-  "tier": "Luxury"
+  "tier": "Premium"
  },
  {
   "name": "Zuri Kilima Siri",
@@ -207,7 +207,7 @@
  {
   "name": "Arukore Simba Camp",
   "area": "central-serengeti",
-  "tier": "Luxury"
+  "tier": "Premium"
  },
  {
   "name": "Sound of Silence Serengeti Tented Camp",
@@ -232,7 +232,7 @@
  {
   "name": "Kubukubu Tented Lodge",
   "area": "central-serengeti",
-  "tier": "Luxury"
+  "tier": "Premium"
  },
  {
   "name": "Seronera Public Campsite (Central Serengeti)",
@@ -242,7 +242,7 @@
  {
   "name": "Serengeti Simba Lodge",
   "area": "western-serengeti",
-  "tier": "Premium"
+  "tier": "Comfort"
  },
  {
   "name": "Serengeti Classic View (Ndutu)",
@@ -257,7 +257,7 @@
  {
   "name": "Ang'ata Migration Camp",
   "area": "ndutu",
-  "tier": "Luxury"
+  "tier": "Premium"
  },
  {
   "name": "Ndutu Safari Lodge",
@@ -277,12 +277,12 @@
  {
   "name": "Canopy Migration Camp",
   "area": "ndutu",
-  "tier": "Premium"
+  "tier": "Comfort"
  },
  {
   "name": "Lamai Migration Camp",
   "area": "north-serengeti",
-  "tier": "Premium"
+  "tier": "Comfort"
  },
  {
   "name": "Tanzania Bush Camps Central Serengeti",
@@ -297,12 +297,12 @@
  {
   "name": "Tanzania Bush Camps Ndutu",
   "area": "ndutu",
-  "tier": "Premium"
+  "tier": "Comfort"
  },
  {
   "name": "Tanzania Bush Camps Mara River",
   "area": "north-serengeti",
-  "tier": "Premium"
+  "tier": "Comfort"
  },
  {
   "name": "Safari Haven Tarangire",
@@ -317,12 +317,12 @@
  {
   "name": "Safari Haven Migration Camp (Ndutu)",
   "area": "ndutu",
-  "tier": "Premium"
+  "tier": "Comfort"
  },
  {
   "name": "Safari Haven Migration Camp (Kogatende)",
   "area": "north-serengeti",
-  "tier": "Premium"
+  "tier": "Comfort"
  },
  {
   "name": "Kifaru Coffee Estate",
@@ -332,7 +332,7 @@
  {
   "name": "Lion's Paw",
   "area": "ngorongoro",
-  "tier": "Luxury"
+  "tier": "High-end"
  },
  {
   "name": "Mara River Camp",
@@ -342,7 +342,7 @@
  {
   "name": "Woodlands",
   "area": "ndutu",
-  "tier": "Luxury"
+  "tier": "Premium"
  },
  {
   "name": "Meliá Serengeti Lodge",
@@ -357,7 +357,7 @@
  {
   "name": "Ole Serai Luxury Camp Moru Kopjes",
   "area": "central-serengeti",
-  "tier": "Luxury"
+  "tier": "High-end"
  },
  {
   "name": "Tarangire Kuro Treetops Lodge",
@@ -367,12 +367,12 @@
  {
   "name": "Lake Manyara Kilimamoja Lodge",
   "area": "lake-manyara",
-  "tier": "Luxury"
+  "tier": "Premium"
  },
  {
   "name": "Ngorongoro Oldeani Mountain Lodge",
   "area": "karatu",
-  "tier": "Luxury"
+  "tier": "Premium"
  },
  {
   "name": "Serengeti Wild Camp",
@@ -387,7 +387,7 @@
  {
   "name": "Ngorongoro Safari Lodge",
   "area": "ngorongoro",
-  "tier": "Premium"
+  "tier": "Comfort"
  },
  {
   "name": "Highview Coffee Lodge",
@@ -412,7 +412,7 @@
  {
   "name": "Lemala Ewanjan",
   "area": "central-serengeti",
-  "tier": "Luxury"
+  "tier": "High-end"
  },
  {
   "name": "Lemala Ngorongoro",
@@ -422,11 +422,11 @@
  {
   "name": "Conserve Safari Tarangire",
   "area": "tarangire",
-  "tier": "Luxury"
+  "tier": "Premium"
  },
  {
   "name": "Conserve Safari Central Serengeti",
   "area": "central-serengeti",
-  "tier": "Luxury"
+  "tier": "Premium"
  }
 ]

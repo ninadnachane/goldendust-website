@@ -63,7 +63,7 @@ const i18n = JSON.stringify({ lang, locale: LOCALE[lang], t: P, areas: AREA_TEXT
             <button type="button" class="step__head" data-open="3"><span class="step__n">3</span><span class="step__t">{P.s3}</span><span class="step__sum" data-sum="3"></span><span class="step__edit">{P.change}</span></button>
             <div class="step__body">
               <p class="onus"><span class="onus__star" aria-hidden="true">★</span><span>{P.onus[0]}<strong data-arrival-name>Arusha</strong>{P.onus[1]}</span></p>
-              <p class="note">{P.areasNote[0]}<strong data-safari-nights></strong>{P.areasNote[1]}<span class="tagkey">{["budget", "comfort", "premium", "luxury"].map((c) => CATEGORY_TEXT[c].name[lang]).join(" · ")}</span>{P.areasNote[2]}</p>
+              <p class="note">{P.areasNote[0]}<strong data-safari-nights></strong>{P.areasNote[1]}<span class="tagkey">{["budget", "comfort", "premium", "highend", "luxury"].map((c) => CATEGORY_TEXT[c].name[lang]).join(" · ")}</span>{P.areasNote[2]}</p>
               <div class="chips" data-areas></div>
               <div class="stops" data-stops></div>
               <div class="addons" data-addons hidden><p class="addons__h">{P.addonsH} <small>{P.optional}</small></p><div class="addons__list" data-addon-list></div></div>
@@ -236,7 +236,7 @@ const i18n = JSON.stringify({ lang, locale: LOCALE[lang], t: P, areas: AREA_TEXT
     $("[data-stops]").innerHTML = st.stops.map((s, i) => {
       const a = O.areas.find((x) => x.id === s.areaId)!;
       const lodges = avail[i].sort((x, y) => rank(x.category) - rank(y.category));
-      if (!lodges.some((l) => l.id === s.lodgeId)) s.lodgeId = (["comfort", "premium", "luxury", "budget"].map((c) => lodges.find((l) => l.category === c)).find(Boolean) ?? lodges[0])?.id || "";
+      if (!lodges.some((l) => l.id === s.lodgeId)) s.lodgeId = (["comfort", "premium", "highend", "luxury", "budget"].map((c) => lodges.find((l) => l.category === c)).find(Boolean) ?? lodges[0])?.id || "";
       if (!lodges.length) return `<div class="stop">
         <div class="stop__top"><strong>${esc(aName(a))}</strong>
           <div class="count__c sm"><button type="button" data-sdec="${i}" aria-label="${esc(t("lessNight", { a: aName(a) }))}">−</button><output>${esc(t("nights", { n: s.nights }))}</output><button type="button" data-sinc="${i}" aria-label="${esc(t("moreNight", { a: aName(a) }))}">+</button></div></div>
@@ -684,6 +684,7 @@ const i18n = JSON.stringify({ lang, locale: LOCALE[lang], t: P, areas: AREA_TEXT
   .pl .lodge__txt .tag--budget { background: #e9eddc; color: #4c5a2c; }
   .pl .lodge__txt .tag--comfort { background: #f1e7d6; color: #7a5a2a; }
   .pl .lodge__txt .tag--premium { background: #c89a4b; color: #2e241b; }
+  .pl .lodge__txt .tag--highend { background: #7a5a2a; color: #f4ead8; }
   .pl .lodge__txt .tag--luxury { background: #2e241b; color: #e9cf9c; }
   .pl .tagkey { font-weight: 600; color: var(--ink); white-space: nowrap; }
   .pl .lodge__txt strong { font-size: 0.95rem; }

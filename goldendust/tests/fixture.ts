@@ -9,13 +9,14 @@ const base: Record<Category, R> = {
   budget: { single: 60, double: 80, triple: 110, child: 25 },
   comfort: { single: 250, double: 320, triple: 430, child: 90 },
   premium: { single: 450, double: 580, triple: 800, child: 160 },
+  highend: { single: 600, double: 760, triple: 1050, child: 210 },
   luxury: { single: 700, double: 900, triple: 1250, child: 250 },
 };
 const scale = (r: R, k: number): R => ({ single: Math.round(r.single * k), double: Math.round(r.double * k), triple: Math.round(r.triple * k), child: Math.round(r.child * k) });
 const pp = (season: string, from: string, to: string, r: R) => ({ season, from, to, single: r.single, double: r.double / 2, triple: r.triple / 3, child: r.child });
 const periods = (r: R, hi: number, lo: number) => [pp("Green season", "04-01", "05-31", scale(r, lo)), pp("High season", "06-01", "03-31", scale(r, hi))];
 const cats: Category[] = ["budget", "comfort", "premium", "luxury"];
-const catName: Record<Category, string> = { budget: "camp", comfort: "comfort lodge", premium: "premium lodge", luxury: "luxury lodge" };
+const catName: Record<Category, string> = { budget: "camp", comfort: "comfort lodge", premium: "premium lodge", highend: "high-end lodge", luxury: "luxury lodge" };
 
 const lodges: Lodge[] = [];
 for (const a of defaultConfig.areas) for (const c of cats)
@@ -27,5 +28,5 @@ export const sampleConfig: Config = {
   ...JSON.parse(JSON.stringify(defaultConfig)),
   lodges,
   settings: { ...defaultConfig.settings, arushaNightAdult: 96, arushaNightChild: 54, marginTierFrom: 0 }, // one 7% margin; the tier has its own tests // = the old sample comfort hotel, high season
-  arrival: { name: "Arusha", lodges: { budget: "arusha-budget", comfort: "arusha-comfort", premium: "arusha-premium", luxury: "arusha-luxury" } },
+  arrival: { name: "Arusha", lodges: { budget: "arusha-budget", comfort: "arusha-comfort", premium: "arusha-premium", highend: "arusha-luxury", luxury: "arusha-luxury" } },
 };

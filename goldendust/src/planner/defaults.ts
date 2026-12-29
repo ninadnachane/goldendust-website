@@ -40,7 +40,7 @@ export const defaultConfig: Config = {
   areas,
   lodges,
   // Arusha hotels aren't verified yet, so the arrival night isn't priced (pick hotels in /admin → Costs & rules once they are).
-  arrival: { name: "Arusha", lodges: { budget: "", comfort: "", premium: "", luxury: "" } },
+  arrival: { name: "Arusha", lodges: { budget: "", comfort: "", premium: "", highend: "", luxury: "" } },
   // Add-ons guests can tick. Prices incl. VAT. Balloon and breakfast prices are SAMPLES: set yours in /admin → Costs & rules.
   addons: [
     { id: "crater", name: "Ngorongoro Crater game drive", blurb: "A half day on the crater floor, usually on the way back to Arusha. One of the best places in Tanzania to see rhino.", per: "vehicle", price: 295, childPrice: 0, parkFee: true, active: true },

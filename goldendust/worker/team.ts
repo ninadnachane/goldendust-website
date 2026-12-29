@@ -161,7 +161,7 @@ The proposal:
 - trip.stops are the nights after that, in order: {areaId, nights, lodgeId, rate?, text?}. The nights of all stops must add up to trip.totalNights - 1. If staff add or remove nights, change totalNights to match.
 - trip.adults, trip.childAges (ages of children), trip.addons (ids from planner.addons), trip.extraLines.
 - customAreas: places that are not in planner.areas, e.g. {id:"x-zanzibar", name:"Zanzibar", feeZoneId:"", side:"east", blurb:"..."}. feeZoneId is "" when no park fees apply there, otherwise an id from planner.feeZones. side: "east" (by road: Arusha, Tarangire, Manyara, Karatu, Lake Natron, Lake Eyasi), "nca" (Ngorongoro Conservation Area, incl. Ndutu), "west" (Serengeti), "away" (reached by flight, off the safari route, no safari vehicle there: Zanzibar, Mafia, Ruaha, Nyerere/Selous).
-- customLodges: camps or hotels that are not in planner.lodges: {id:"x-...", name, areaId, category:"budget"|"comfort"|"premium"|"luxury", insidePark:true|false, rate:{single,double,triple,child}, childBands:[{from,to,pct}], description}.
+- customLodges: camps or hotels that are not in planner.lodges: {id:"x-...", name, areaId, category:"budget"|"comfort"|"premium"|"highend"|"luxury", insidePark:true|false, rate:{single,double,triple,child}, childBands:[{from,to,pct}], description}.
 - letter: the postcard paragraphs from the guide, Joshua (empty = standard text). notes: extra lines for the price page.
 - lastDay {title, text}: replaces the standard last day ("back to Arusha"). Fill it when the trip doesn't end in Arusha, e.g. {title:"Fly home from Zanzibar", text:"..."}; otherwise leave it empty.
 

@@ -94,7 +94,7 @@ export const themes: Theme[] = [
         "June to October is dry and the wildlife is easy to see. January to March is quieter, green and the calving season in the south. Our <a href=\"/great-migration-serengeti\">Great Migration guide</a> helps you pick.",
       ] },
     ],
-    tours: (t) => t.tier === "Premium" || t.tier === "Luxury",
+    tours: (t) => t.tier === "Premium" || t.tier === "High-end" || t.tier === "Luxury",
     faqs: [
       { q: "How many days for a honeymoon safari?", a: "Five to seven days lets you include the Serengeti and Ngorongoro without long drives every day." },
     ],

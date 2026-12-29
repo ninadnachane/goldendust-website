@@ -89,7 +89,7 @@
   "id": "olkambe-simba-lodge",
   "name": "Olkambe Simba Lodge",
   "areaId": "tarangire",
-  "category": "luxury",
+  "category": "premium",
   "active": true,
   "periods": [
    {
@@ -396,7 +396,7 @@
   "id": "arukore-simba-camp",
   "name": "Arukore Simba Camp",
   "areaId": "central-serengeti",
-  "category": "luxury",
+  "category": "premium",
   "active": true,
   "periods": [
    {
@@ -561,7 +561,7 @@
   "id": "serengeti-simba-lodge",
   "name": "Serengeti Simba Lodge",
   "areaId": "west-serengeti",
-  "category": "premium",
+  "category": "comfort",
   "active": true,
   "periods": [
    {
@@ -636,7 +636,7 @@
   "id": "canopy-migration-camp",
   "name": "Canopy Migration Camp",
   "areaId": "ndutu",
-  "category": "premium",
+  "category": "comfort",
   "active": true,
   "periods": [
    {
@@ -662,7 +662,7 @@
   "id": "lamai-migration-camp",
   "name": "Lamai Migration Camp",
   "areaId": "north-serengeti",
-  "category": "premium",
+  "category": "comfort",
   "active": true,
   "periods": [
    {
@@ -812,7 +812,7 @@
   "id": "tanzania-bush-camps-ndutu",
   "name": "Tanzania Bush Camps Ndutu",
   "areaId": "ndutu",
-  "category": "premium",
+  "category": "comfort",
   "active": true,
   "periods": [
    {
@@ -838,7 +838,7 @@
   "id": "tanzania-bush-camps-mara-river",
   "name": "Tanzania Bush Camps Mara River",
   "areaId": "north-serengeti",
-  "category": "premium",
+  "category": "comfort",
   "active": true,
   "periods": [
    {
@@ -956,7 +956,7 @@
   "id": "safari-haven-migration-camp-ndutu",
   "name": "Safari Haven Migration Camp (Ndutu)",
   "areaId": "ndutu",
-  "category": "premium",
+  "category": "comfort",
   "active": true,
   "periods": [
    {
@@ -975,7 +975,7 @@
   "id": "safari-haven-migration-camp-kogatende",
   "name": "Safari Haven Migration Camp (Kogatende)",
   "areaId": "north-serengeti",
-  "category": "premium",
+  "category": "comfort",
   "active": true,
   "periods": [
    {
@@ -1040,7 +1040,7 @@
   "id": "angata-migration-camp",
   "name": "Ang'ata Migration Camp",
   "areaId": "ndutu",
-  "category": "luxury",
+  "category": "premium",
   "active": true,
   "periods": [
    {
@@ -1068,7 +1068,7 @@
   "id": "lions-paw",
   "name": "Lion's Paw",
   "areaId": "ngorongoro",
-  "category": "luxury",
+  "category": "highend",
   "active": true,
   "periods": [
    {
@@ -1174,7 +1174,7 @@
   "id": "woodlands",
   "name": "Woodlands",
   "areaId": "ndutu",
-  "category": "luxury",
+  "category": "premium",
   "active": true,
   "periods": [
    {
@@ -1209,7 +1209,7 @@
   "id": "kubukubu-tented-lodge",
   "name": "Kubukubu Tented Lodge",
   "areaId": "central-serengeti",
-  "category": "luxury",
+  "category": "premium",
   "active": true,
   "periods": [
    {
@@ -1441,7 +1441,7 @@
   "id": "ole-serai-luxury-camp-moru-kopjes",
   "name": "Ole Serai Luxury Camp Moru Kopjes",
   "areaId": "central-serengeti",
-  "category": "luxury",
+  "category": "highend",
   "active": true,
   "periods": [
    {
@@ -1593,7 +1593,7 @@
   "id": "lake-manyara-kilimamoja-lodge",
   "name": "Lake Manyara Kilimamoja Lodge",
   "areaId": "manyara",
-  "category": "luxury",
+  "category": "premium",
   "active": true,
   "periods": [
    {
@@ -1669,7 +1669,7 @@
   "id": "ngorongoro-oldeani-mountain-lodge",
   "name": "Ngorongoro Oldeani Mountain Lodge",
   "areaId": "karatu",
-  "category": "luxury",
+  "category": "premium",
   "active": true,
   "periods": [
    {
@@ -1797,7 +1797,7 @@
   "id": "ngorongoro-safari-lodge",
   "name": "Ngorongoro Safari Lodge",
   "areaId": "ngorongoro",
-  "category": "premium",
+  "category": "comfort",
   "active": true,
   "periods": [
    {
@@ -2032,7 +2032,7 @@
   "id": "lemala-ewanjan",
   "name": "Lemala Ewanjan",
   "areaId": "central-serengeti",
-  "category": "luxury",
+  "category": "highend",
   "active": true,
   "periods": [
    {
@@ -2165,7 +2165,7 @@
   "id": "conserve-safari-tarangire",
   "name": "Conserve Safari Tarangire",
   "areaId": "tarangire",
-  "category": "luxury",
+  "category": "premium",
   "active": true,
   "periods": [
    {
@@ -2259,7 +2259,7 @@
   "id": "conserve-safari-central-serengeti",
   "name": "Conserve Safari Central Serengeti",
   "areaId": "central-serengeti",
-  "category": "luxury",
+  "category": "premium",
   "active": true,
   "periods": [
    {

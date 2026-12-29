@@ -119,6 +119,7 @@ p { margin: 0 0 1em; }
 .tierpill--budget { background: #6f7d3c; }
 .tierpill--comfort { background: #9a6a2f; }
 .tierpill--premium { background: #c89a4b; }
+.tierpill--high-end { background: #7a5a2a; }
 .tierpill--luxury { background: #2e241b; }
 
 /* guide pages (parks, themes, migration, lodges) */
