@@ -1856,10 +1856,10 @@
     "season": "High Season",
     "from": "01-01",
     "to": "03-14",
-    "single": 508.5,
-    "double": 339,
-    "triple": 310.75,
-    "child": 169.5
+    "single": 405,
+    "double": 270,
+    "triple": 247.5,
+    "child": 135
    },
    {
     "season": "Low Season",
@@ -1874,10 +1874,10 @@
     "season": "High Season",
     "from": "05-16",
     "to": "12-31",
-    "single": 508.5,
-    "double": 339,
-    "triple": 310.75,
-    "child": 169.5
+    "single": 405,
+    "double": 270,
+    "triple": 247.5,
+    "child": 135
    }
   ],
   "childBands": [
