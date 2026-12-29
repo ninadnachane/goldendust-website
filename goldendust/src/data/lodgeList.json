@@ -418,5 +418,15 @@
   "name": "Lemala Ngorongoro",
   "area": "ngorongoro",
   "tier": "Luxury"
+ },
+ {
+  "name": "Conserve Safari Tarangire",
+  "area": "tarangire",
+  "tier": "Luxury"
+ },
+ {
+  "name": "Conserve Safari Central Serengeti",
+  "area": "central-serengeti",
+  "tier": "Luxury"
  }
 ]

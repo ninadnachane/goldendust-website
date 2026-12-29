@@ -2160,5 +2160,193 @@
    }
   ],
   "insidePark": true
+ },
+ {
+  "id": "conserve-safari-tarangire",
+  "name": "Conserve Safari Tarangire",
+  "areaId": "tarangire",
+  "category": "luxury",
+  "active": true,
+  "periods": [
+   {
+    "season": "High Season",
+    "from": "01-01",
+    "to": "01-05",
+    "single": 375,
+    "double": 275,
+    "triple": 275,
+    "child": 137.5
+   },
+   {
+    "season": "Shoulder Season",
+    "from": "01-06",
+    "to": "02-29",
+    "single": 325,
+    "double": 225,
+    "triple": 225,
+    "child": 112.5
+   },
+   {
+    "season": "Low Season",
+    "from": "03-01",
+    "to": "05-31",
+    "single": 250,
+    "double": 150,
+    "triple": 150,
+    "child": 75
+   },
+   {
+    "season": "Shoulder Season",
+    "from": "06-01",
+    "to": "06-30",
+    "single": 325,
+    "double": 225,
+    "triple": 225,
+    "child": 112.5
+   },
+   {
+    "season": "High Season",
+    "from": "07-01",
+    "to": "09-30",
+    "single": 375,
+    "double": 275,
+    "triple": 275,
+    "child": 137.5
+   },
+   {
+    "season": "Shoulder Season",
+    "from": "10-01",
+    "to": "10-31",
+    "single": 325,
+    "double": 225,
+    "triple": 225,
+    "child": 112.5
+   },
+   {
+    "season": "Low Season",
+    "from": "11-01",
+    "to": "12-15",
+    "single": 250,
+    "double": 150,
+    "triple": 150,
+    "child": 75
+   },
+   {
+    "season": "High Season",
+    "from": "12-16",
+    "to": "12-31",
+    "single": 375,
+    "double": 275,
+    "triple": 275,
+    "child": 137.5
+   }
+  ],
+  "childBands": [
+   {
+    "from": 0,
+    "to": 4,
+    "pct": 0
+   },
+   {
+    "from": 5,
+    "to": 12,
+    "pct": 50
+   }
+  ],
+  "insidePark": true
+ },
+ {
+  "id": "conserve-safari-central-serengeti",
+  "name": "Conserve Safari Central Serengeti",
+  "areaId": "central-serengeti",
+  "category": "luxury",
+  "active": true,
+  "periods": [
+   {
+    "season": "High Season",
+    "from": "01-01",
+    "to": "01-05",
+    "single": 375,
+    "double": 275,
+    "triple": 275,
+    "child": 137.5
+   },
+   {
+    "season": "Shoulder Season",
+    "from": "01-06",
+    "to": "02-29",
+    "single": 325,
+    "double": 225,
+    "triple": 225,
+    "child": 112.5
+   },
+   {
+    "season": "Low Season",
+    "from": "03-01",
+    "to": "05-31",
+    "single": 250,
+    "double": 150,
+    "triple": 150,
+    "child": 75
+   },
+   {
+    "season": "Shoulder Season",
+    "from": "06-01",
+    "to": "06-30",
+    "single": 325,
+    "double": 225,
+    "triple": 225,
+    "child": 112.5
+   },
+   {
+    "season": "High Season",
+    "from": "07-01",
+    "to": "09-30",
+    "single": 375,
+    "double": 275,
+    "triple": 275,
+    "child": 137.5
+   },
+   {
+    "season": "Shoulder Season",
+    "from": "10-01",
+    "to": "10-31",
+    "single": 325,
+    "double": 225,
+    "triple": 225,
+    "child": 112.5
+   },
+   {
+    "season": "Low Season",
+    "from": "11-01",
+    "to": "12-15",
+    "single": 250,
+    "double": 150,
+    "triple": 150,
+    "child": 75
+   },
+   {
+    "season": "High Season",
+    "from": "12-16",
+    "to": "12-31",
+    "single": 375,
+    "double": 275,
+    "triple": 275,
+    "child": 137.5
+   }
+  ],
+  "childBands": [
+   {
+    "from": 0,
+    "to": 4,
+    "pct": 0
+   },
+   {
+    "from": 5,
+    "to": 12,
+    "pct": 50
+   }
+  ],
+  "insidePark": true
  }
 ]
