@@ -2422,5 +2422,103 @@
    }
   ],
   "insidePark": true
+ },
+ {
+  "id": "warangi-ridge",
+  "name": "Warangi Ridge",
+  "areaId": "central-serengeti",
+  "category": "luxury",
+  "active": true,
+  "periods": [
+   {
+    "season": "Mid Season",
+    "from": "01-06",
+    "to": "01-31",
+    "single": 588,
+    "double": 588,
+    "triple": 441,
+    "child": 147
+   },
+   {
+    "season": "High Season",
+    "from": "02-01",
+    "to": "02-29",
+    "single": 1408.75,
+    "double": 1127,
+    "triple": 845.25,
+    "child": 281.75
+   },
+   {
+    "season": "Mid Season",
+    "from": "03-01",
+    "to": "03-31",
+    "single": 588,
+    "double": 588,
+    "triple": 441,
+    "child": 147
+   },
+   {
+    "season": "Low Season",
+    "from": "04-01",
+    "to": "05-31",
+    "single": 385,
+    "double": 385,
+    "triple": 288.75,
+    "child": 96.25
+   },
+   {
+    "season": "High Season",
+    "from": "06-01",
+    "to": "09-30",
+    "single": 1408.75,
+    "double": 1127,
+    "triple": 845.25,
+    "child": 281.75
+   },
+   {
+    "season": "Mid Season",
+    "from": "10-01",
+    "to": "10-31",
+    "single": 588,
+    "double": 588,
+    "triple": 441,
+    "child": 147
+   },
+   {
+    "season": "Low Season",
+    "from": "11-01",
+    "to": "12-20",
+    "single": 385,
+    "double": 385,
+    "triple": 288.75,
+    "child": 96.25
+   },
+   {
+    "season": "High Season",
+    "from": "12-21",
+    "to": "12-31",
+    "single": 1408.75,
+    "double": 1127,
+    "triple": 845.25,
+    "child": 281.75
+   },
+   {
+    "season": "High Season",
+    "from": "01-01",
+    "to": "01-05",
+    "single": 1408.75,
+    "double": 1127,
+    "triple": 845.25,
+    "child": 281.75
+   }
+  ],
+  "childBands": [
+   {
+    "from": 5,
+    "to": 15,
+    "pct": 25
+   }
+  ],
+  "insidePark": true
  }
 ]
